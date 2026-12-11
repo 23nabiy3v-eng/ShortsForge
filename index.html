@@ -3,27 +3,31 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ShortsForge – Viral Shorts Studio</title>
+<title>ShortsForge – Viral Shorts &amp; AI Video Editor</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg-top:#07132A;
-  --bg-mid:#0B2559;
-  --bg-bot:#0E3A8A;
-  --surface:rgba(255,255,255,0.96);
-  --surface-soft:#F0F6FF;
-  --ink:#0B1736;
-  --muted:#4D6185;
-  --line:#C9DCF8;
-  --blue:#1D63FF;
-  --blue-d:#1246C7;
-  --cyan:#00C2FF;
-  --coral:#FF3B6B;
-  --coral-bg:#FFF0F4;
+  --bg-1:#081A3D;
+  --bg-2:#0D2E6E;
+  --bg-3:#13429E;
+  --card:#FFFFFF;
+  --soft:#EFF5FF;
+  --ink:#0A1938;
+  --muted:#49608A;
+  --line:#C5DAFA;
+  --blue:#1664FF;
+  --blue-dark:#0F49C4;
+  --cyan:#19B5FE;
+  --coral:#F43F6E;
+  --coral-soft:#FFF1F5;
   --ok:#0B7A57;
   --err:#C61E3C;
+  --r-sm:12px;
+  --r-md:16px;
+  --r-lg:20px;
+  --r-pill:999px;
   --head:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
   --body:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
 }
@@ -33,92 +37,82 @@ html{color-scheme:light}
 body{
   margin:0;
   min-height:100vh;
-  background:
-    radial-gradient(circle at 12% 8%, rgba(0,194,255,0.28), transparent 42%),
-    radial-gradient(circle at 88% 15%, rgba(59,130,246,0.35), transparent 45%),
-    linear-gradient(160deg, var(--bg-top) 0%, var(--bg-mid) 48%, var(--bg-bot) 100%);
+  background:linear-gradient(155deg,var(--bg-1) 0%,var(--bg-2) 52%,var(--bg-3) 100%);
   color:var(--ink);
   font:15.5px/1.58 var(--body);
 }
-.wrap{max-width:1240px;margin:0 auto;padding:26px 20px 68px}
+.wrap{max-width:1240px;margin:0 auto;padding:24px 20px 64px}
 
-/* Top Quota & Pricing Banner */
-.quota-bar{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:16px;
-  flex-wrap:wrap;
-  background:rgba(9,24,56,0.72);
-  backdrop-filter:blur(14px);
-  border:1px solid rgba(125,180,255,0.28);
-  border-radius:18px;
+/* Top Limit & Subscription Bar */
+.top-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  background:rgba(255,255,255,0.11);
+  border:1px solid rgba(186,216,255,0.32);
+  border-radius:var(--r-lg);
   padding:14px 18px;
   color:#fff;
   margin-bottom:22px;
-  box-shadow:0 12px 32px rgba(3,10,27,0.35);
 }
-.quota-left{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.plan-badge{
-  display:inline-flex;align-items:center;gap:7px;
-  background:linear-gradient(135deg,#00C2FF,#1D63FF);
-  color:#fff;font-weight:700;font-size:12.5px;letter-spacing:.03em;
-  text-transform:uppercase;padding:5px 12px;border-radius:999px;
+.top-left{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.limit-pill{
+  background:var(--blue);
+  color:#fff;
+  font-weight:700;
+  font-size:12.5px;
+  padding:6px 12px;
+  border-radius:var(--r-pill);
+  letter-spacing:.02em;
 }
-.quota-copy strong{font-size:15px;display:block;color:#fff}
-.quota-copy span{font-size:13px;color:#B8D2FF}
-.quota-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top-copy strong{display:block;font-size:15px;color:#fff}
+.top-copy span{font-size:13px;color:#CFE2FF}
+.top-right{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .meter{
-  min-width:175px;
-  background:rgba(255,255,255,0.12);
-  border-radius:999px;
-  height:9px;
+  width:150px;height:10px;
+  background:rgba(255,255,255,0.18);
+  border-radius:var(--r-pill);
   overflow:hidden;
 }
 .meter > i{
-  display:block;height:100%;width:0%;
-  background:linear-gradient(90deg,#00E5FF,#38BDF8);
-  transition:width .3s ease;
+  display:block;height:100%;width:100%;
+  background:var(--cyan);
+  border-radius:var(--r-pill);
+  transition:width .25s ease;
 }
-.meter.pro > i{background:linear-gradient(90deg,#34D399,#00C2FF)}
-.price-btn{
-  background:linear-gradient(135deg,#00C2FF 0%,#1D63FF 100%);
-  border:0;color:#fff;font-weight:700;font-size:13.5px;
-  padding:9px 15px;border-radius:11px;cursor:pointer;
-  box-shadow:0 6px 18px rgba(0,194,255,0.28);
+.upgrade-btn{
+  background:#fff;
+  color:var(--bg-1);
+  border:0;
+  border-radius:var(--r-sm);
+  padding:10px 16px;
+  font-weight:700;
+  font-size:13.5px;
+  cursor:pointer;
 }
-.price-btn:hover{filter:brightness(1.07)}
-.ghost-btn{
-  background:rgba(255,255,255,0.08);
-  border:1px solid rgba(165,204,255,0.35);
-  color:#E6F0FF;font-weight:600;font-size:12.5px;
-  padding:8px 12px;border-radius:11px;cursor:pointer;
-}
-.ghost-btn:hover{background:rgba(255,255,255,0.16);color:#fff}
+.upgrade-btn:hover{background:#E8F1FF;color:var(--bg-1)}
 
 /* Header */
-header{display:flex;align-items:center;gap:16px;margin-bottom:24px;color:#fff}
-.logo-box{
-  width:52px;height:64px;border-radius:14px;
-  background:linear-gradient(155deg,#00C2FF 0%,#1D63FF 55%,#0B2559 100%);
+header{display:flex;align-items:center;gap:16px;margin-bottom:22px;color:#fff}
+.brand-mark{
+  width:52px;height:52px;
+  border-radius:var(--r-md);
+  background:var(--blue);
+  border:1px solid rgba(255,255,255,0.25);
   display:grid;place-items:center;flex:none;
-  box-shadow:0 12px 26px rgba(0,194,255,0.25), inset 0 1px 1px rgba(255,255,255,0.45);
 }
-h1{font:800 clamp(30px,4.2vw,44px)/1.04 var(--head);margin:0;letter-spacing:-.025em;color:#fff}
-h1 span{color:#5CE1FF}
-header p{margin:4px 0 0;color:#C6DCFF;max-width:62ch;font-size:15px}
+h1{font:800 clamp(28px,4vw,42px)/1.06 var(--head);margin:0;letter-spacing:-.02em;color:#fff}
+h1 span{color:#7AD6FF}
+header p{margin:5px 0 0;color:#D2E4FF;max-width:66ch;font-size:15px}
 
-/* Layout */
+/* Grid */
 .layout{display:grid;gap:22px;grid-template-columns:1fr}
 @media(min-width:990px){
-  .layout{grid-template-columns:430px 1fr;align-items:start}
+  .layout{grid-template-columns:435px 1fr;align-items:start}
   .panel{position:sticky;top:18px}
 }
-.panel,.card,.empty{
-  background:var(--surface);
+.panel,.card,.empty,.router-box{
+  background:var(--card);
   border:1px solid var(--line);
-  border-radius:20px;
-  box-shadow:0 16px 38px rgba(4,15,40,0.24);
+  border-radius:var(--r-lg);
 }
 .panel{padding:22px}
 .field{margin-bottom:16px}
@@ -126,50 +120,66 @@ label{display:block;font-weight:700;font-size:13.5px;margin-bottom:6px;color:var
 .note{font-size:12.5px;color:var(--muted);margin:5px 0 0}
 input,select,textarea{
   width:100%;font:inherit;color:var(--ink);
-  background:var(--surface-soft);
+  background:var(--soft);
   border:1.5px solid var(--line);
-  border-radius:12px;padding:10.5px 13px;
-  transition:border-color .15s, box-shadow .15s, background .15s;
+  border-radius:var(--r-sm);
+  padding:10.5px 13px;
 }
-input:hover,select:hover,textarea:hover{border-color:#8FB6F2}
-textarea{resize:vertical;min-height:88px}
-#transcript{min-height:175px}
+textarea{resize:vertical;min-height:84px}
+#editPrompt{min-height:92px}
+#transcript{min-height:155px}
 input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{
-  outline:3px solid rgba(0,194,255,0.65);
+  outline:3px solid rgba(25,181,254,0.65);
   border-color:var(--blue);
   outline-offset:1px;
   background:#fff;
 }
-.row{display:flex;gap:8px}
-.row>*{min-width:0}
-.row .grow{flex:1}
+.row{display:flex;gap:8px;flex-wrap:wrap}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(max-width:520px){.two{grid-template-columns:1fr}}
 
 button{
-  font:inherit;cursor:pointer;border-radius:11px;
-  border:1.5px solid var(--line);background:#fff;color:var(--ink);
+  font:inherit;cursor:pointer;
+  border-radius:var(--r-sm);
+  border:1.5px solid var(--line);
+  background:#fff;color:var(--ink);
   padding:9px 14px;font-weight:700;
-  transition:transform .12s ease, border-color .15s, background .15s, color .15s;
 }
-button:hover:not(:disabled){border-color:var(--blue);color:var(--blue);transform:translateY(-1px)}
-button:disabled{opacity:.52;cursor:not-allowed;transform:none}
+button:hover:not(:disabled){border-color:var(--blue);color:var(--blue)}
+button:disabled{opacity:.5;cursor:not-allowed}
 
-#generate{
+#runAction{
   width:100%;
-  background:linear-gradient(135deg,#00B4FF 0%,#1D63FF 55%,#123FD4 100%);
-  border:0;color:#fff;font-size:17px;padding:14px 16px;
-  font-family:var(--head);font-weight:800;letter-spacing:.01em;
-  box-shadow:0 10px 24px rgba(29,99,255,0.38);
+  background:var(--blue);
+  border:0;color:#fff;
+  font-size:16.5px;padding:13px 16px;
+  font-family:var(--head);font-weight:800;
+  border-radius:var(--r-md);
 }
-#generate:hover:not(:disabled){
-  background:linear-gradient(135deg,#00C8FF 0%,#266EFF 55%,#1547E6 100%);
-  color:#fff;
-}
+#runAction:hover:not(:disabled){background:var(--blue-dark);color:#fff}
 #status{margin-top:12px;min-height:22px;font-size:13.5px;font-weight:700;word-break:break-word}
 #status.info{color:var(--blue)}
 #status.ok{color:var(--ok)}
 #status.error{color:var(--err)}
+
+/* Router Banner */
+.router-box{
+  padding:14px 18px;
+  margin-bottom:16px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.router-tag{
+  display:inline-block;
+  background:var(--soft);
+  color:var(--blue-dark);
+  border:1px solid var(--line);
+  border-radius:var(--r-pill);
+  padding:4px 11px;
+  font-size:12.5px;
+  font-weight:700;
+}
+.router-copy{font-size:13.5px;color:var(--muted)}
+.router-copy strong{color:var(--ink)}
 
 /* Results */
 .toolbar{
@@ -177,31 +187,31 @@ button:disabled{opacity:.52;cursor:not-allowed;transform:none}
   gap:12px;flex-wrap:wrap;margin-bottom:14px;
 }
 .toolbar h2{font:800 23px/1.15 var(--head);margin:0;color:#fff}
-.empty{padding:44px 26px;color:var(--muted);text-align:center;font-weight:500}
+.empty{padding:42px 24px;color:var(--muted);text-align:center}
 #results{display:grid;gap:16px}
 .card{padding:20px}
-.card-head{display:flex;align-items:flex-start;gap:13px}
+.card-head{display:flex;align-items:center;gap:13px}
 .num{
-  flex:none;font:800 32px/1 var(--head);
-  color:#fff;background:linear-gradient(135deg,#00C2FF,#1D63FF);
-  width:42px;height:42px;border-radius:12px;
+  flex:none;font:800 22px/1 var(--head);
+  color:#fff;background:var(--blue);
+  width:40px;height:40px;border-radius:var(--r-sm);
   display:grid;place-items:center;
 }
-.card-head h3{font:800 19px/1.25 var(--head);margin:4px 0 0;flex:1;color:var(--ink)}
+.card-head h3{font:800 18.5px/1.25 var(--head);margin:0;flex:1;color:var(--ink)}
 .chip{
-  display:inline-block;background:#0B2559;color:#7CE4FF;
-  border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:700;
-  margin:10px 0 0 55px;
+  display:inline-block;background:var(--bg-2);color:#fff;
+  border-radius:var(--r-pill);padding:4px 12px;font-size:12.5px;font-weight:700;
+  margin:10px 0 0 53px;
 }
 .hook{
   margin:14px 0 0;padding:11px 15px;
-  background:var(--coral-bg);border-left:5px solid var(--coral);
-  border-radius:6px 12px 12px 6px;
+  background:var(--coral-soft);border-left:4px solid var(--coral);
+  border-radius:var(--r-sm);
 }
-.hook b,.blk b{display:block;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px}
+.hook b,.blk b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px}
 .hook b{color:var(--coral)}
-.blk{margin-top:14px;background:var(--surface-soft);padding:11px 14px;border-radius:12px;border:1px solid #DCE8FC}
-.blk b{color:#295296}
+.blk{margin-top:12px;background:var(--soft);padding:11px 14px;border-radius:var(--r-sm);border:1px solid var(--line)}
+.blk b{color:var(--blue-dark)}
 .txt{white-space:pre-wrap;word-break:break-word}
 .actions{margin-top:14px;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
 .actions button{padding:7px 14px;font-size:13.5px}
@@ -211,82 +221,89 @@ button:disabled{opacity:.52;cursor:not-allowed;transform:none}
 .clip{margin-top:12px}
 .clip progress{width:100%;height:8px;accent-color:var(--blue)}
 .clip .msg{font-size:13px;color:var(--muted);margin:5px 0}
-.clip video{display:block;width:100%;max-width:260px;aspect-ratio:9/16;background:#000;border-radius:14px;margin:10px 0}
+.clip video{display:block;width:100%;max-width:270px;aspect-ratio:9/16;background:#000;border-radius:var(--r-md);margin:10px 0}
 .clip a{display:inline-block;font-weight:700;color:var(--blue);text-decoration:none}
 .clip a:hover{text-decoration:underline}
 
 /* Modal */
 .modal-backdrop{
-  position:fixed;inset:0;background:rgba(4,12,28,0.72);
-  backdrop-filter:blur(6px);display:grid;place-items:center;
-  padding:18px;z-index:50;
+  position:fixed;inset:0;background:rgba(5,15,36,0.72);
+  display:grid;place-items:center;padding:18px;z-index:50;
 }
 .modal{
-  width:100%;max-width:460px;background:#fff;border-radius:22px;
-  padding:24px;border:1px solid var(--line);
-  box-shadow:0 24px 60px rgba(0,0,0,0.45);
+  width:100%;max-width:450px;background:#fff;
+  border-radius:var(--r-lg);padding:24px;border:1px solid var(--line);
 }
-.modal h3{font:800 24px/1.15 var(--head);margin:0 0 8px;color:var(--ink)}
+.modal h3{font:800 23px/1.15 var(--head);margin:0 0 8px}
 .modal p{margin:0 0 16px;color:var(--muted);font-size:14.5px}
-.tier-box{
-  background:linear-gradient(145deg,#EAF3FF 0%,#DCEBFF 100%);
-  border:1.5px solid #9CC2FF;border-radius:16px;padding:16px;margin-bottom:18px;
+.plan-card{
+  background:var(--soft);border:1.5px solid var(--line);
+  border-radius:var(--r-md);padding:15px;margin-bottom:18px;
 }
-.tier-price{font:800 30px/1.1 var(--head);color:var(--blue)}
-.tier-price span{font-size:14px;font-weight:600;color:var(--muted)}
-.tier-list{margin:10px 0 0;padding-left:18px;font-size:13.5px;color:var(--ink)}
-.tier-list li{margin-bottom:4px}
+.plan-price{font:800 28px/1.1 var(--head);color:var(--blue)}
+.plan-price span{font-size:14px;font-weight:600;color:var(--muted)}
+.plan-card ul{margin:10px 0 0;padding-left:18px;font-size:13.5px}
 .modal-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
-.primary-solid{
-  background:linear-gradient(135deg,#00B4FF,#1D63FF);
-  border:0;color:#fff;padding:10px 18px;font-weight:700;
-}
-.primary-solid:hover{filter:brightness(1.06);color:#fff}
+.btn-solid{background:var(--blue);border:0;color:#fff;padding:10px 18px}
+.btn-solid:hover{background:var(--blue-dark);color:#fff}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="quota-bar" role="region" aria-label="Usage and pricing plan">
-    <div class="quota-left">
-      <span class="plan-badge" id="planBadge">FREE STARTER</span>
-      <div class="quota-copy">
-        <strong id="quotaTitle">3 free generations included • $3.99/month after</strong>
-        <span id="quotaDetail">3 of 3 free generations remaining on your starter allowance.</span>
+  <!-- Limit = 3 & Upgrade your subscription -->
+  <div class="top-bar" role="region" aria-label="Usage limit and subscription">
+    <div class="top-left">
+      <span class="limit-pill" id="limitBadge">LIMIT: 3 FREE</span>
+      <div class="top-copy">
+        <strong id="limitTitle">3 free generations included • Monthly subscription after</strong>
+        <span id="limitSub">3 of 3 free generations remaining.</span>
       </div>
     </div>
-    <div class="quota-right">
-      <div>
-        <div class="meter" id="quotaMeter"><i id="quotaBar" style="width:100%"></i></div>
-      </div>
-      <button class="price-btn" id="openPricing" type="button">Pro Plan • $3.99/mo</button>
-      <button class="ghost-btn" id="resetDemoQuota" type="button" title="Reset local free trial counter">Reset Trial</button>
+    <div class="top-right">
+      <div class="meter" aria-hidden="true"><i id="limitBar"></i></div>
+      <button class="upgrade-btn" id="upgradeBtn" type="button">Upgrade your subscription</button>
     </div>
   </div>
 
   <header>
-    <div class="logo-box" aria-hidden="true">
-      <svg width="28" height="34" viewBox="0 0 28 34">
-        <path d="M8 7l15 10-15 10z" fill="#fff"/>
+    <div class="brand-mark" aria-hidden="true">
+      <svg width="26" height="26" viewBox="0 0 28 28">
+        <path d="M8 6l15 8-15 8z" fill="#fff"/>
       </svg>
     </div>
     <div>
       <h1>Shorts<span>Forge</span></h1>
-      <p>Paste a video link, notes, or transcript and generate 5–6 high-retention vertical Shorts concepts, hooks, scripts, and 9:16 clips.</p>
+      <p>Generate viral vertical Shorts plans or describe what you want done to your uploaded video—the backend automatically routes your request to the right AI &amp; editing engine.</p>
     </div>
   </header>
 
   <div class="layout">
-    <section class="panel" aria-label="Generator inputs">
+    <section class="panel" aria-label="Studio controls">
       <div class="field">
-        <label for="lang">Output language &amp; tone</label>
-        <select id="lang">
-          <option value="en">English – punchy, high-retention Shorts style</option>
-          <option value="az">Azerbaijani – dynamic, energetic Shorts style</option>
+        <label for="workflowMode">Workflow</label>
+        <select id="workflowMode">
+          <option value="auto">Auto-detect from description (Shorts + Video Edit)</option>
+          <option value="shorts">Shorts Blueprint &amp; Clips</option>
+          <option value="video_editor">AI Video Editor (Speed, Restyle, Scene Edit)</option>
         </select>
       </div>
 
       <div class="field">
-        <label for="url">Video link</label>
+        <label for="lang">Output language &amp; style</label>
+        <select id="lang">
+          <option value="en">English – punchy, high-retention style</option>
+          <option value="az">Azerbaijani – dynamic, energetic style</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="editPrompt">What do you want to do with the video?</label>
+        <textarea id="editPrompt" placeholder="Example: Speed up this 15s clip to 1.75x and keep it punchy, OR restyle the scene with dramatic lighting and hooks."></textarea>
+        <p class="note">Backend router checks your instructions (e.g., speed up, restyle/edit, or Shorts plan) and selects the matching model/engine.</p>
+      </div>
+
+      <div class="field">
+        <label for="url">Video link &amp; platform</label>
         <div class="two">
           <input id="url" type="url" inputmode="url" placeholder="https://..." autocomplete="off">
           <select id="platform" aria-label="Platform">
@@ -303,61 +320,77 @@ button:disabled{opacity:.52;cursor:not-allowed;transform:none}
       </div>
 
       <div class="field">
-        <label for="context">Creative direction / custom prompt</label>
-        <textarea id="context" placeholder="e.g. Fast-paced highlights, 30–50s per Short, scroll-stopping 3s hook, energetic pacing."></textarea>
+        <label for="transcript">Transcript or scene notes</label>
+        <textarea id="transcript" placeholder="Paste transcript with timestamps or describe what happens in your video (e.g. 00:00-00:15 running/gameplay/demo)."></textarea>
       </div>
 
       <div class="field">
-        <label for="transcript">Video transcript or key notes</label>
-        <textarea id="transcript" placeholder="Paste the video transcript with timestamps or write key scenes, moments, and talking points."></textarea>
-        <p class="note">For best accuracy, paste the transcript or main events and timestamps from your video.</p>
-      </div>
-
-      <div class="field">
-        <label for="videoFile">Source video file (for 9:16 clip rendering)</label>
+        <label for="videoFile">Upload video file</label>
         <input id="videoFile" type="file" accept="video/*">
-        <p class="note">Select a local video file to cut and render vertical 9:16 clips directly in your browser.</p>
-        <label for="frameMode" style="margin-top:10px">Framing mode</label>
-        <select id="frameMode">
-          <option value="blur">Blurred background fit (9:16)</option>
-          <option value="crop">Center crop (9:16)</option>
-        </select>
+        <p class="note">Upload a video (e.g., a 15s clip) to render 9:16 output or apply playback speed changes in the browser.</p>
+        <div class="two" style="margin-top:10px">
+          <div>
+            <label for="frameMode">Framing mode</label>
+            <select id="frameMode">
+              <option value="blur">Blurred background (9:16)</option>
+              <option value="crop">Center crop (9:16)</option>
+            </select>
+          </div>
+          <div>
+            <label for="speedRate">Playback speed</label>
+            <select id="speedRate">
+              <option value="1">1.0x (Normal)</option>
+              <option value="1.5">1.5x (Faster)</option>
+              <option value="1.75">1.75x (Fast)</option>
+              <option value="2">2.0x (Double speed)</option>
+              <option value="0.75">0.75x (Slower)</option>
+            </select>
+          </div>
+        </div>
       </div>
 
-      <button id="generate" type="button">Generate 5–6 Shorts</button>
+      <button id="runAction" type="button">Run AI Studio</button>
       <div id="status" role="status" aria-live="polite"></div>
     </section>
 
-    <section aria-label="Generated plan">
+    <section aria-label="Output workspace">
+      <div class="router-box" id="routerBox">
+        <div class="router-copy">
+          <span class="router-tag" id="routerIntent">Router: Ready</span>
+          <strong id="routerModel" style="margin-left:8px">Awaiting prompt</strong>
+          <div id="routerReason" style="margin-top:4px">Enter a video description or notes to see how the backend routes your edit/Shorts request.</div>
+        </div>
+      </div>
+
       <div class="toolbar">
-        <h2>Shorts Blueprint</h2>
+        <h2>Output Blueprint</h2>
         <div class="row">
           <button id="renderAll" type="button" disabled>Render All Clips</button>
           <button id="download" type="button" disabled>Download Plan (.txt)</button>
         </div>
       </div>
-      <div class="empty" id="empty">No blueprint yet. Add your video notes or transcript and click “Generate 5–6 Shorts”.</div>
+      <div class="empty" id="empty">No output yet. Add your instructions or notes and click “Run AI Studio”.</div>
       <div id="results"></div>
     </section>
   </div>
 </div>
 
-<!-- Upgrade Modal ($3.99/month after 3 free generations) -->
-<div class="modal-backdrop" id="paywallModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+<!-- Subscription Modal -->
+<div class="modal-backdrop" id="subModal" hidden role="dialog" aria-modal="true" aria-labelledby="subTitle">
   <div class="modal">
-    <h3 id="modalTitle">Unlock ShortsForge Pro</h3>
-    <p id="modalDesc">You have used all 3 free starter generations. Upgrade to ShortsForge Pro for $3.99/month to keep generating Shorts plans and clips.</p>
-    <div class="tier-box">
-      <div class="tier-price">$3.99 <span>/ month</span></div>
-      <ul class="tier-list">
-        <li>First 3 generations are completely free on every new session</li>
-        <li>$3.99/month Pro access for continued Shorts generation</li>
-        <li>9:16 vertical clip rendering &amp; instant `.txt` blueprint export</li>
+    <h3 id="subTitle">Upgrade your subscription</h3>
+    <p id="subDesc">You have a limit of 3 free generations. Upgrade your subscription to continue generating Shorts plans and AI video edits.</p>
+    <div class="plan-card">
+      <div class="plan-price">$3.99 <span>/ month</span></div>
+      <ul>
+        <li>3 free generations included before upgrade</li>
+        <li>Shorts planning + AI video editing routing</li>
+        <li>Browser 9:16 clip &amp; speed rendering + `.txt` export</li>
       </ul>
     </div>
     <div class="modal-actions">
-      <button type="button" id="closeModal">Maybe Later</button>
-      <button type="button" class="primary-solid" id="activatePro">Activate Pro ($3.99/mo)</button>
+      <button type="button" id="closeSubModal">Close</button>
+      <button type="button" class="btn-solid" id="goPaymentPage">Continue to Payment</button>
     </div>
   </div>
 </div>
@@ -367,19 +400,21 @@ button:disabled{opacity:.52;cursor:not-allowed;transform:none}
   'use strict';
 
   var ENDPOINT = '/api/generate';
-  var LANG_STORE = 'shortsforge_lang';
-  var USED_STORE = 'shortsforge_free_used_v1';
-  var PRO_STORE = 'shortsforge_pro_active_v1';
-  var FREE_LIMIT = 3;
+  // Paste your Paddle Checkout / Payment Link URL below when ready:
+  var PAYMENT_CHECKOUT_URL = '';
+
+  var LIMIT_MAX = 3;
+  var USED_KEY = 'shortsforge_used_limit_3_v1';
+  var PAID_KEY = 'shortsforge_sub_upgraded_v1';
   var MAX_INPUT = 120000;
 
   var LBL = {
     en: {
       plan: 'ShortsForge Blueprint',
       time: 'Timestamp range',
-      hook: '3-Second Hook',
-      script: 'Script & Voiceover',
-      edit: 'Editing & Pacing Note',
+      hook: '3-Second Hook & Edit Goal',
+      script: 'Script / Edit Breakdown',
+      edit: 'AI & Montaging Direction',
       copy: 'Copy',
       copied: 'Copied',
       fail: 'Copy failed',
@@ -394,9 +429,9 @@ button:disabled{opacity:.52;cursor:not-allowed;transform:none}
     az: {
       plan: 'ShortsForge planı',
       time: 'Vaxt aralığı',
-      hook: 'Hook (ilk 3 saniyə)',
-      script: 'Ssenari',
-      edit: 'Montaj qeydi',
+      hook: 'Hook və redaktə hədəfi',
+      script: 'Ssenari / Redaktə planı',
+      edit: 'AI və montaj təlimatı',
       copy: 'Kopyala',
       copied: 'Kopyalandı',
       fail: 'Kopyalanmadı',
@@ -428,71 +463,63 @@ button:disabled{opacity:.52;cursor:not-allowed;transform:none}
     s.className = type || '';
   }
 
-  function store(get, key, val) {
-    try {
-      if (get) return localStorage.getItem(key);
-      localStorage.setItem(key, val);
-    } catch (e) { console.error('Storage error:', e); }
-    return null;
+  function readStorage(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
   }
 
-  function getUsedCount() {
-    var n = Number(store(true, USED_STORE) || 0);
-    return Number.isFinite(n) && n >= 0 ? Math.min(FREE_LIMIT, Math.floor(n)) : 0;
+  function writeStorage(key, val) {
+    try { localStorage.setItem(key, val); } catch (e) {}
   }
 
-  function setUsedCount(n) {
-    store(false, USED_STORE, String(Math.max(0, Math.floor(n))));
+  function getUsed() {
+    var n = Number(readStorage(USED_KEY) || 0);
+    return Number.isFinite(n) && n >= 0 ? Math.min(LIMIT_MAX, Math.floor(n)) : 0;
   }
 
-  function isPro() {
-    return store(true, PRO_STORE) === '1';
+  function setUsed(n) {
+    writeStorage(USED_KEY, String(Math.max(0, Math.min(LIMIT_MAX, Math.floor(n)))));
   }
 
-  function setPro(v) {
-    store(false, PRO_STORE, v ? '1' : '0');
+  function isUpgraded() {
+    return readStorage(PAID_KEY) === '1';
   }
 
-  function canGenerate() {
-    return isPro() || getUsedCount() < FREE_LIMIT;
+  function remainingFree() {
+    return Math.max(0, LIMIT_MAX - getUsed());
   }
 
-  function updateQuotaUI() {
-    var pro = isPro();
-    var used = getUsedCount();
-    var left = Math.max(0, FREE_LIMIT - used);
-    var badge = $('planBadge');
-    var title = $('quotaTitle');
-    var detail = $('quotaDetail');
-    var bar = $('quotaBar');
-    var meter = $('quotaMeter');
-    var openBtn = $('openPricing');
+  function canRun() {
+    return isUpgraded() || remainingFree() > 0;
+  }
 
-    if (pro) {
-      badge.textContent = 'PRO • $3.99/MO';
-      title.textContent = 'ShortsForge Pro Active ($3.99/month)';
-      detail.textContent = 'Unlimited generation enabled after your 3 free starter runs.';
-      bar.style.width = '100%';
-      meter.classList.add('pro');
-      openBtn.textContent = 'Pro Active ($3.99/mo)';
-    } else {
-      badge.textContent = 'FREE STARTER';
-      title.textContent = 'First 3 generations free • $3.99/month after';
-      detail.textContent = left > 0
-        ? (left + ' of ' + FREE_LIMIT + ' free generations remaining (' + used + '/' + FREE_LIMIT + ' used).')
-        : ('Free limit reached (' + FREE_LIMIT + '/' + FREE_LIMIT + ' used). Upgrade to $3.99/month to continue.');
-      bar.style.width = Math.round((left / FREE_LIMIT) * 100) + '%';
-      meter.classList.remove('pro');
-      openBtn.textContent = 'Upgrade • $3.99/mo';
+  function syncLimitBar() {
+    var rem = remainingFree();
+    var upgraded = isUpgraded();
+    $('limitBadge').textContent = upgraded ? 'PLAN: PRO ACTIVE' : ('LIMIT: ' + rem + '/' + LIMIT_MAX + ' FREE');
+    $('limitTitle').textContent = upgraded
+      ? 'Subscription active • Continue using ShortsForge'
+      : ('Limit is ' + LIMIT_MAX + ' free generations • Upgrade your subscription to continue');
+    $('limitSub').textContent = upgraded
+      ? 'Subscription unlocked on this browser.'
+      : (rem + ' of ' + LIMIT_MAX + ' free generations remaining.');
+    $('limitBar').style.width = (upgraded ? 100 : Math.round((rem / LIMIT_MAX) * 100)) + '%';
+  }
+
+  function openUpgradeModal() {
+    $('subModal').hidden = false;
+  }
+
+  function closeUpgradeModal() {
+    $('subModal').hidden = true;
+  }
+
+  function goToPaymentPage() {
+    if (PAYMENT_CHECKOUT_URL) {
+      window.location.href = PAYMENT_CHECKOUT_URL;
+      return;
     }
-  }
-
-  function openPaywall() {
-    $('paywallModal').hidden = false;
-  }
-
-  function closePaywall() {
-    $('paywallModal').hidden = true;
+    setStatus('Set PAYMENT_CHECKOUT_URL in index.html to your Paddle checkout/payment link to redirect automatically.', 'info');
+    closeUpgradeModal();
   }
 
   function detectPlatform(raw) {
@@ -521,31 +548,46 @@ button:disabled{opacity:.52;cursor:not-allowed;transform:none}
     hint.textContent = d ? 'Detected platform: ' + d : 'Platform is detected automatically from the URL.';
   }
 
+  function applyRoutingBanner(routing) {
+    if (!routing) return;
+    $('routerIntent').textContent = 'Intent: ' + (routing.intent || 'shorts_blueprint');
+    $('routerModel').textContent = 'Model: ' + (routing.selectedModel || 'gemini-3.5-flash-lite') +
+      (routing.suggestedSpeed && routing.suggestedSpeed !== 1 ? (' • Speed: ' + routing.suggestedSpeed + 'x') : '');
+    $('routerReason').textContent = routing.reason || '';
+    if (routing.suggestedSpeed && routing.suggestedSpeed !== 1 && $('speedRate')) {
+      var opts = Array.prototype.slice.call($('speedRate').options);
+      var closest = opts.reduce(function (best, opt) {
+        return Math.abs(Number(opt.value) - routing.suggestedSpeed) < Math.abs(Number(best.value) - routing.suggestedSpeed) ? opt : best;
+      }, opts[0]);
+      if (closest) $('speedRate').value = closest.value;
+    }
+  }
+
   function buildPrompt(o) {
     var outLang = o.lang === 'az'
-      ? 'Azerbaijani (natural, dynamic, short punchy sentences, energetic Shorts/Reels voice)'
-      : 'English (natural, punchy, short sentences, energetic Shorts/Reels voice)';
+      ? 'Azerbaijani (clear, energetic, natural)'
+      : 'English (clear, punchy, energetic)';
     return [
-      'You are an expert short-form video editor and viral content strategist for YouTube Shorts, TikTok and Instagram Reels.',
-      'Plan 5 or 6 distinct, high-retention vertical clips from the source material below.',
+      'You are an AI short-form video strategist and video editor.',
+      'Analyze the user edit/Shorts instructions and source notes, then produce a structured plan of 1 to 6 items.',
+      'If the user asks to edit/speed up/restyle a video (such as a short clip), adapt the plan to those exact editing instructions.',
+      'If the user wants viral Shorts from longer material, create distinct clips with timestamps.',
       '',
       'Rules:',
-      '- Return 5 or 6 clips that cover different moments and do not overlap much, unless the user instructions ask for a different number or for one single compiled video.',
-      '- Each clip should be about 30-50 seconds unless the user instructions say otherwise.',
-      '- Use only what exists in the transcript/notes. Never invent facts, quotes or timestamps.',
-      '- time_range: ALWAYS exact timestamps in the format mm:ss-mm:ss (or h:mm:ss-h:mm:ss). One clip may be built from SEVERAL non-contiguous moments: list them in time order separated by commas, e.g. 01:05-01:20, 04:10-04:35, 09:00-09:25.',
-      '- hook: the opening line and visual for the first 3 seconds, built to stop the scroll.',
-      '- script: the spoken / voice-over flow in order, short lines, ending with a payoff, loop or call to action.',
-      '- editing_note: concrete montage guidance (cuts, zooms, captions, sound effects, b-roll, pacing, emphasis).',
-      '- Optimize for the platform: ' + (o.platform || 'general short-form video') + '.',
-      '- Write all values in ' + outLang + '. Keep the JSON keys in English exactly as given.',
+      '- Use ONLY facts/timestamps present in the notes/transcript. Never invent quotes or timestamps.',
+      '- time_range: use mm:ss-mm:ss if timestamps are given; if none are given for a short clip, use e.g. 00:00-00:15 or describe the segment clearly.',
+      '- hook: opening line or visual focus.',
+      '- script: voiceover / dialogue / action sequence.',
+      '- editing_note: concrete speed, framing, cuts, captions, color/style or AI video edit instructions.',
+      '- Write all values in ' + outLang + '. Keep JSON keys exact.',
       '',
-      'Output: ONLY a valid JSON array, no markdown fences, no extra text, in this exact shape:',
+      'Output ONLY a valid JSON array in this exact shape:',
       '[{"number":1,"title":"...","time_range":"...","hook":"...","script":"...","editing_note":"..."}]',
       '',
+      'Workflow mode: ' + o.workflowMode,
+      'Edit / creative instruction: ' + (o.editPrompt || '(none)'),
+      'Platform: ' + (o.platform || 'general'),
       'Video link: ' + (o.url || '(not provided)'),
-      'User instructions: ' + (o.context || '(none)'),
-      '',
       'Transcript / notes:',
       o.transcript || '(not provided)'
     ].join('\n');
@@ -589,9 +631,7 @@ button:disabled{opacity:.52;cursor:not-allowed;transform:none}
         depth--;
         if (depth === 0 && start >= 0) {
           var parsed = tryParse(raw.slice(start, i + 1));
-          if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
-            out.push(parsed);
-          }
+          if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) out.push(parsed);
           start = -1;
         }
       }
@@ -610,7 +650,6 @@ button:disabled{opacity:.52;cursor:not-allowed;transform:none}
       var i = s.indexOf('{'), j = s.lastIndexOf('}');
       if (i >= 0 && j > i) obj = tryParse(s.slice(i, j + 1));
     }
-
     var arr = null;
     if (obj !== undefined) {
       arr = Array.isArray(obj)
@@ -624,7 +663,6 @@ button:disabled{opacity:.52;cursor:not-allowed;transform:none}
     if (!Array.isArray(arr) || !arr.length) {
       throw new Error('Could not parse response as JSON.');
     }
-
     return arr.slice(0, 6).map(function (x, idx) {
       x = x || {};
       return {
@@ -660,7 +698,7 @@ button:disabled{opacity:.52;cursor:not-allowed;transform:none}
     document.body.appendChild(ta);
     ta.select();
     var ok = false;
-    try { ok = document.execCommand('copy'); } catch (e) { console.error('Copy error:', e); }
+    try { ok = document.execCommand('copy'); } catch (e) {}
     document.body.removeChild(ta);
     return ok;
   }
@@ -670,9 +708,7 @@ button:disabled{opacity:.52;cursor:not-allowed;transform:none}
     try {
       if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(t); ok = true; }
       else ok = fallbackCopy(t);
-    } catch (e) {
-      ok = fallbackCopy(t);
-    }
+    } catch (e) { ok = fallbackCopy(t); }
     btn.textContent = ok ? L.copied : L.fail;
     btn.classList.toggle('done', ok);
     setTimeout(function () { btn.textContent = L.copy; btn.classList.remove('done'); }, 1600);
@@ -709,7 +745,6 @@ button:disabled{opacity:.52;cursor:not-allowed;transform:none}
       var mk = el('button', '', L.renderBtn);
       mk.type = 'button';
       mk.disabled = !videoFile || busy;
-      mk.title = videoFile ? '' : 'Select a video file first';
       var clip = el('div', 'clip');
       var ref = { s: s, mk: mk, clip: clip };
       cardRefs.push(ref);
@@ -745,35 +780,46 @@ button:disabled{opacity:.52;cursor:not-allowed;transform:none}
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
   }
 
-  async function generate() {
-    var btn = $('generate');
+  async function runStudio() {
+    var btn = $('runAction');
     try {
-      if (!canGenerate()) {
-        openPaywall();
-        throw new Error('Free limit reached (3/3 used). Upgrade to $3.99/month to continue.');
+      if (!canRun()) {
+        openUpgradeModal();
+        throw new Error('Free limit of ' + LIMIT_MAX + ' reached. Upgrade your subscription to continue.');
       }
 
+      var workflowMode = $('workflowMode').value;
+      var editPrompt = $('editPrompt').value.trim();
       var url = $('url').value.trim();
-      var context = $('context').value.trim();
       var transcript = $('transcript').value.trim();
       var lang = $('lang').value;
       var platform = effectivePlatform();
 
-      if (!url && !transcript && !context) {
-        throw new Error('Please enter a video link, transcript/notes, or creative direction.');
+      if (!editPrompt && !url && !transcript && !videoFile) {
+        throw new Error('Please enter an edit instruction, video link, transcript/notes, or select a video file.');
       }
       if (transcript.length > MAX_INPUT) transcript = transcript.slice(0, MAX_INPUT);
 
       btn.disabled = true;
-      setStatus('Generating Shorts blueprint...', 'info');
+      setStatus('Routing request & generating plan...', 'info');
 
-      var promptText = buildPrompt({ lang: lang, platform: platform, url: url, context: context, transcript: transcript });
+      var promptText = buildPrompt({
+        workflowMode: workflowMode,
+        editPrompt: editPrompt,
+        lang: lang,
+        platform: platform,
+        url: url,
+        transcript: transcript
+      });
+
       var res = await fetch(ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          mode: workflowMode,
+          editInstruction: editPrompt,
           contents: [{ role: 'user', parts: [{ text: promptText }] }],
-          generationConfig: { temperature: 0.9, maxOutputTokens: 8192, responseMimeType: 'application/json' }
+          generationConfig: { temperature: 0.85, maxOutputTokens: 8192, responseMimeType: 'application/json' }
         })
       });
 
@@ -785,26 +831,26 @@ button:disabled{opacity:.52;cursor:not-allowed;transform:none}
       }
       if (data === undefined) throw new Error('Could not parse server response.');
 
+      if (data.routing) applyRoutingBanner(data.routing);
+
       var list = parseShorts(extractText(data));
       shorts = list;
       meta = { lang: lang, platform: platform, url: url };
 
-      if (!isPro()) {
-        setUsedCount(getUsedCount() + 1);
-        updateQuotaUI();
+      if (!isUpgraded()) {
+        setUsed(getUsed() + 1);
+        syncLimitBar();
       }
 
       render();
-      setStatus(list.length + ' Shorts concepts ready.', 'ok');
+      setStatus(list.length + ' item(s) generated.', 'ok');
     } catch (err) {
-      console.error('ShortsForge error:', err);
       setStatus('Error: ' + ((err && err.message) || String(err)), 'error');
     } finally {
       btn.disabled = false;
     }
   }
 
-  /* ---------- Browser 9:16 Clip Renderer ---------- */
   function toSec(t) { return t.split(':').reduce(function (a, b) { return a * 60 + Number(b); }, 0); }
 
   function parseRanges(t) {
@@ -830,31 +876,31 @@ button:disabled{opacity:.52;cursor:not-allowed;transform:none}
     var vw = v.videoWidth, vh = v.videoHeight;
     if (!vw || !vh) return;
     var cover = Math.max(W / vw, H / vh);
-    ctx.fillStyle = '#07132A';
+    ctx.fillStyle = '#081A3D';
     ctx.fillRect(0, 0, W, H);
     if (mode === 'crop') {
       ctx.drawImage(v, (W - vw * cover) / 2, (H - vh * cover) / 2, vw * cover, vh * cover);
     } else {
       ctx.save();
-      ctx.filter = 'blur(26px) brightness(.55)';
+      ctx.filter = 'blur(24px) brightness(.55)';
       ctx.drawImage(v, (W - vw * cover) / 2, (H - vh * cover) / 2, vw * cover, vh * cover);
       ctx.restore();
       var f = Math.min(W / vw, H / vh);
       ctx.drawImage(v, (W - vw * f) / 2, (H - vh * f) / 2, vw * f, vh * f);
     }
     if (hook && t < 3) {
-      ctx.font = '800 44px system-ui, "Segoe UI", Arial, sans-serif';
+      ctx.font = '800 42px system-ui, "Segoe UI", Arial, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'top';
-      var lines = wrapLines(ctx, hook, W - 120).slice(0, 4), lh = 56, y = 150;
-      ctx.fillStyle = 'rgba(7,19,42,.82)';
-      ctx.fillRect(40, y, W - 80, lines.length * lh + 36);
+      var lines = wrapLines(ctx, hook, W - 120).slice(0, 4), lh = 54, y = 140;
+      ctx.fillStyle = 'rgba(8,26,61,.84)';
+      ctx.fillRect(40, y, W - 80, lines.length * lh + 34);
       ctx.fillStyle = '#fff';
-      lines.forEach(function (ln, i) { ctx.fillText(ln, W / 2, y + 18 + i * lh); });
+      lines.forEach(function (ln, i) { ctx.fillText(ln, W / 2, y + 17 + i * lh); });
     }
   }
 
-  async function renderClip(src, ranges, hook, mode, onProgress) {
+  async function renderClip(src, ranges, hook, mode, rate, onProgress) {
     var v = document.createElement('video');
     v.src = src; v.playsInline = true; v.preload = 'auto';
     await new Promise(function (ok, bad) {
@@ -891,12 +937,14 @@ button:disabled{opacity:.52;cursor:not-allowed;transform:none}
     rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
     var stopped = new Promise(function (ok) { rec.onstop = ok; });
 
+    v.playbackRate = rate || 1;
     drawFrame(ctx, v, W, H, mode, hook, 0);
     rec.start(500);
     var done = 0;
     for (var i = 0; i < segs.length; i++) {
       var sg = segs[i];
       await seek(sg.start);
+      v.playbackRate = rate || 1;
       drawFrame(ctx, v, W, H, mode, hook, done);
       await v.play();
       await new Promise(function (ok) {
@@ -932,7 +980,8 @@ button:disabled{opacity:.52;cursor:not-allowed;transform:none}
     clip.appendChild(bar);
     clip.appendChild(el('p', 'msg', L.rendering));
     try {
-      var out = await renderClip(videoURL, ranges, s.hook, $('frameMode').value, function (p) { bar.value = p; });
+      var rate = Number($('speedRate').value) || 1;
+      var out = await renderClip(videoURL, ranges, s.hook, $('frameMode').value, rate, function (p) { bar.value = p; });
       var url = URL.createObjectURL(out.blob);
       clip.textContent = '';
       var pv = document.createElement('video');
@@ -974,38 +1023,17 @@ button:disabled{opacity:.52;cursor:not-allowed;transform:none}
     }
   }
 
-  var savedLang = store(true, LANG_STORE);
-  if (savedLang && LBL[savedLang]) $('lang').value = savedLang;
-
-  $('lang').addEventListener('change', function () {
-    store(false, LANG_STORE, this.value);
-    if (shorts.length) {
-      meta.lang = this.value;
-      render();
-    }
-  });
   $('url').addEventListener('input', updateHint);
   $('platform').addEventListener('change', updateHint);
-  $('generate').addEventListener('click', generate);
+  $('runAction').addEventListener('click', runStudio);
   $('download').addEventListener('click', downloadPlan);
   $('renderAll').addEventListener('click', runAll);
 
-  $('openPricing').addEventListener('click', openPaywall);
-  $('closeModal').addEventListener('click', closePaywall);
-  $('paywallModal').addEventListener('click', function (e) {
-    if (e.target === $('paywallModal')) closePaywall();
-  });
-  $('activatePro').addEventListener('click', function () {
-    setPro(true);
-    updateQuotaUI();
-    closePaywall();
-    setStatus('ShortsForge Pro ($3.99/month) activated.', 'ok');
-  });
-  $('resetDemoQuota').addEventListener('click', function () {
-    setUsedCount(0);
-    setPro(false);
-    updateQuotaUI();
-    setStatus('Starter allowance reset: 3 free generations available.', 'info');
+  $('upgradeBtn').addEventListener('click', openUpgradeModal);
+  $('closeSubModal').addEventListener('click', closeUpgradeModal);
+  $('goPaymentPage').addEventListener('click', goToPaymentPage);
+  $('subModal').addEventListener('click', function (e) {
+    if (e.target === $('subModal')) closeUpgradeModal();
   });
 
   $('videoFile').addEventListener('change', function () {
@@ -1016,7 +1044,7 @@ button:disabled{opacity:.52;cursor:not-allowed;transform:none}
     if (videoFile) setStatus('Video loaded: ' + videoFile.name, 'ok');
   });
 
-  updateQuotaUI();
+  syncLimitBar();
   updateHint();
   render();
 })();
