@@ -1,3 +1,5 @@
+import { createClient } from '@supabase/supabase-js';
+
 const ALLOWED_GEMINI_MODELS = new Set([
   'gemini-3.5-flash-lite',
   'gemini-omni-1.2-flash'
@@ -167,6 +169,61 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed. Use POST.' });
   }
 
+  const supabaseUrl = process.env.SUPABASE_URL;
+  const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!supabaseUrl || !supabaseServiceKey) {
+    return res.status(500).json({
+      error: 'Server auth configuration error: SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY missing.'
+    });
+  }
+
+  const authHeader = req.headers.authorization || req.headers.Authorization || '';
+  const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
+  if (!token) {
+    return res.status(401).json({
+      error: 'Authentication required. Please sign in to use AI generation.'
+    });
+  }
+
+  const supabaseAdmin = createClient(supabaseUrl, supabaseServiceKey, {
+    auth: { persistSession: false, autoRefreshToken: false }
+  });
+
+  const { data: userData, error: userErr } = await supabaseAdmin.auth.getUser(token);
+  const user = userData?.user;
+  if (userErr || !user) {
+    return res.status(401).json({
+      error: 'Invalid or expired session. Please sign in again.'
+    });
+  }
+
+  const { data: creditRows, error: rpcErr } = await supabaseAdmin.rpc(
+    'consume_generation_credit',
+    {
+      p_user_id: user.id,
+      p_email: user.email || null
+    }
+  );
+
+  if (rpcErr) {
+    return res.status(500).json({
+      error: 'Usage check failed: ' + rpcErr.message
+    });
+  }
+
+  const credit = Array.isArray(creditRows) ? creditRows[0] : creditRows;
+  if (!credit || !credit.allowed) {
+    return res.status(402).json({
+      error: 'Free limit of 3 generations reached. Upgrade your subscription to continue.',
+      usage: {
+        used: credit?.used_count ?? 3,
+        limit: credit?.limit_count ?? 3,
+        remaining: 0,
+        isSubscribed: Boolean(credit?.is_sub)
+      }
+    });
+  }
+
   const geminiKey = process.env.GEMINI_API_KEY;
   const openaiKey = process.env.OPENAI_API_KEY;
 
@@ -181,11 +238,19 @@ export default async function handler(req, res) {
     const routing = detectIntent(body);
     const promptText = getPromptFromGeminiContents(body.contents);
 
+    const usagePayload = {
+      used: credit.used_count,
+      limit: credit.limit_count,
+      remaining: Math.max(0, credit.limit_count - credit.used_count),
+      isSubscribed: Boolean(credit.is_sub)
+    };
+
     if (routing.provider === 'openai' && openaiKey && promptText) {
       try {
         const openaiData = await callOpenAI(promptText, openaiKey);
         return res.status(200).json({
           ...openaiData,
+          usage: usagePayload,
           routing: {
             ...routing,
             providerUsed: 'openai'
@@ -195,6 +260,7 @@ export default async function handler(req, res) {
         if (!geminiKey) {
           return res.status(502).json({
             error: openaiErr?.message || 'OpenAI request failed',
+            usage: usagePayload,
             routing
           });
         }
@@ -217,6 +283,7 @@ export default async function handler(req, res) {
     const geminiData = await callGemini(geminiModel, body, geminiKey);
     return res.status(200).json({
       ...geminiData,
+      usage: usagePayload,
       routing: {
         ...routing,
         providerUsed: 'gemini',

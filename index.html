@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{
   --bg-1:#081A3D;
@@ -43,7 +44,7 @@ body{
 }
 .wrap{max-width:1240px;margin:0 auto;padding:24px 20px 64px}
 
-/* Top Limit & Subscription Bar */
+/* Top Limit & Auth Bar */
 .top-bar{
   display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
   background:rgba(255,255,255,0.11);
@@ -65,19 +66,30 @@ body{
 }
 .top-copy strong{display:block;font-size:15px;color:#fff}
 .top-copy span{font-size:13px;color:#CFE2FF}
-.top-right{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .meter{
-  width:150px;height:10px;
+  width:130px;height:10px;
   background:rgba(255,255,255,0.18);
   border-radius:var(--r-pill);
   overflow:hidden;
 }
 .meter > i{
-  display:block;height:100%;width:100%;
+  display:block;height:100%;width:0%;
   background:var(--cyan);
   border-radius:var(--r-pill);
   transition:width .25s ease;
 }
+.auth-btn{
+  background:rgba(255,255,255,0.16);
+  color:#fff;
+  border:1px solid rgba(255,255,255,0.35);
+  border-radius:var(--r-sm);
+  padding:9px 14px;
+  font-weight:700;
+  font-size:13px;
+  cursor:pointer;
+}
+.auth-btn:hover{background:rgba(255,255,255,0.25);color:#fff}
 .upgrade-btn{
   background:#fff;
   color:var(--bg-1);
@@ -282,17 +294,32 @@ button:disabled{opacity:.5;cursor:not-allowed}
   color:var(--muted);
 }
 
-/* Modal */
+/* Modals */
 .modal-backdrop{
   position:fixed;inset:0;background:rgba(5,15,36,0.72);
   display:grid;place-items:center;padding:18px;z-index:50;
 }
 .modal{
-  width:100%;max-width:450px;background:#fff;
+  width:100%;max-width:460px;background:#fff;
   border-radius:var(--r-lg);padding:24px;border:1px solid var(--line);
 }
 .modal h3{font:800 23px/1.15 var(--head);margin:0 0 8px}
-.modal p{margin:0 0 16px;color:var(--muted);font-size:14.5px}
+.modal p{margin:0 0 14px;color:var(--muted);font-size:14.5px}
+.auth-tabs{display:flex;gap:8px;margin-bottom:14px}
+.auth-tab{flex:1;padding:8px 10px;font-size:13.5px}
+.auth-tab.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.auth-msg{min-height:20px;font-size:13px;font-weight:700;margin-bottom:10px}
+.auth-msg.ok{color:var(--ok)}
+.auth-msg.err{color:var(--err)}
+.google-btn{
+  width:100%;
+  background:#fff;
+  border:1.5px solid var(--line);
+  color:var(--ink);
+  padding:10px 14px;
+  margin-bottom:12px;
+}
+.google-btn:hover{border-color:var(--blue);color:var(--blue)}
 .plan-card{
   background:var(--soft);border:1.5px solid var(--line);
   border-radius:var(--r-md);padding:15px;margin-bottom:18px;
@@ -307,17 +334,19 @@ button:disabled{opacity:.5;cursor:not-allowed}
 </head>
 <body>
 <div class="wrap">
-  <!-- Limit = 3 & Upgrade your subscription -->
-  <div class="top-bar" role="region" aria-label="Usage limit and subscription">
+  <!-- Server-Backed Limit & Account Bar -->
+  <div class="top-bar" role="region" aria-label="Account, usage limit and subscription">
     <div class="top-left">
-      <span class="limit-pill" id="limitBadge">LIMIT: 3 FREE</span>
+      <span class="limit-pill" id="limitBadge">SIGN IN FOR 3 FREE</span>
       <div class="top-copy">
-        <strong id="limitTitle">3 free generations included • Monthly subscription after</strong>
-        <span id="limitSub">3 of 3 free generations remaining.</span>
+        <strong id="limitTitle">Sign in with Google or verified email to unlock 3 free generations</strong>
+        <span id="limitSub">Guest mode has 0 AI credits. Verified accounts get 3 free generations.</span>
       </div>
     </div>
     <div class="top-right">
       <div class="meter" aria-hidden="true"><i id="limitBar"></i></div>
+      <button class="auth-btn" id="openAuthBtn" type="button">Sign in / Sign up</button>
+      <button class="auth-btn" id="signOutBtn" type="button" hidden>Sign out</button>
       <button class="upgrade-btn" id="upgradeBtn" type="button">Upgrade your subscription</button>
     </div>
   </div>
@@ -426,7 +455,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
           <button id="download" type="button" disabled>Download Plan (.txt)</button>
         </div>
       </div>
-      <div class="empty" id="empty">No output yet. Add your instructions or notes and click “Run AI Studio”.</div>
+      <div class="empty" id="empty">No output yet. Sign in, add your instructions or notes, and click “Run AI Studio”.</div>
       <div id="results"></div>
     </section>
   </div>
@@ -445,7 +474,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
     <div class="legal-grid">
       <article class="policy-box" id="pricing">
         <h3>Pricing</h3>
-        <p>New users receive 3 free generations to try ShortsForge plans and browser editing tools. Continued access is offered through the monthly subscription plan ($3.99/month or the price displayed at checkout), processed via Paddle as Merchant of Record.</p>
+        <p>Verified accounts receive 3 free AI generations enforced server-side to prevent abuse. Continued access is offered through the monthly subscription plan ($3.99/month or the price displayed at checkout), processed via Paddle as Merchant of Record.</p>
       </article>
       <article class="policy-box" id="terms">
         <h3>Terms of Service</h3>
@@ -453,7 +482,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
       </article>
       <article class="policy-box" id="privacy">
         <h3>Privacy Policy</h3>
-        <p>Prompts, transcripts, links, and configuration choices you submit are processed to generate blueprints and route requests. Uploaded videos and rendered clips are handled in your browser rather than stored permanently by this frontend. Checkout and tax details are managed by Paddle.</p>
+        <p>Account authentication, usage counts, prompts, transcripts, and links are processed to provide your account and generate blueprints. Uploaded videos and rendered clips are handled in your browser. Checkout and tax details are managed by Paddle.</p>
       </article>
       <article class="policy-box" id="refund">
         <h3>Refund Policy</h3>
@@ -463,15 +492,46 @@ button:disabled{opacity:.5;cursor:not-allowed}
   </section>
 </div>
 
+<!-- Auth Modal (Google + Email Verification) -->
+<div class="modal-backdrop" id="authModal" hidden role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <div class="modal">
+    <h3 id="authTitle">Sign in to ShortsForge</h3>
+    <p>Sign in with Google or create an account with email verification to claim your 3 free server-tracked generations.</p>
+
+    <button type="button" class="google-btn" id="googleSignInBtn">Continue with Google</button>
+
+    <div class="auth-tabs">
+      <button type="button" class="auth-tab active" id="tabSignIn">Sign In</button>
+      <button type="button" class="auth-tab" id="tabSignUp">Create Account (Verify Email)</button>
+    </div>
+
+    <div class="field">
+      <label for="authEmail">Email address</label>
+      <input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com">
+    </div>
+    <div class="field">
+      <label for="authPassword">Password (min 6 chars)</label>
+      <input id="authPassword" type="password" autocomplete="current-password" placeholder="••••••••">
+    </div>
+
+    <div class="auth-msg" id="authMsg" role="status"></div>
+
+    <div class="modal-actions">
+      <button type="button" id="closeAuthBtn">Close</button>
+      <button type="button" class="btn-solid" id="submitAuthBtn">Sign In</button>
+    </div>
+  </div>
+</div>
+
 <!-- Subscription Modal -->
 <div class="modal-backdrop" id="subModal" hidden role="dialog" aria-modal="true" aria-labelledby="subTitle">
   <div class="modal">
     <h3 id="subTitle">Upgrade your subscription</h3>
-    <p id="subDesc">You have a limit of 3 free generations. Upgrade your subscription to continue generating Shorts plans and AI video edits.</p>
+    <p id="subDesc">Each verified account includes 3 free generations. Upgrade your subscription to continue generating Shorts plans and AI video edits.</p>
     <div class="plan-card">
       <div class="plan-price">$3.99 <span>/ month</span></div>
       <ul>
-        <li>3 free generations included before upgrade</li>
+        <li>3 free generations per account tracked on server</li>
         <li>Shorts planning + AI video editing routing</li>
         <li>Browser 9:16 clip &amp; speed rendering + .txt export</li>
       </ul>
@@ -488,13 +548,15 @@ button:disabled{opacity:.5;cursor:not-allowed}
   'use strict';
 
   var ENDPOINT = '/api/generate';
-  // Paste your approved Paddle Checkout / Payment Link URL below when ready:
   var PAYMENT_CHECKOUT_URL = '';
 
-  var LIMIT_MAX = 3;
-  var USED_KEY = 'shortsforge_used_limit_3_v1';
-  var PAID_KEY = 'shortsforge_sub_upgraded_v1';
+  var SUPABASE_URL = 'https://pvwnaxksbpwbvuvrsjas.supabase.co';
+  var SUPABASE_ANON_KEY = 'sb_publishable_ytazeIqRBm46kMULWXDrGw_wTIPMdwN';
+
   var MAX_INPUT = 120000;
+  var sb = (window.supabase && SUPABASE_URL && SUPABASE_ANON_KEY)
+    ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+    : null;
 
   var LBL = {
     en: {
@@ -544,6 +606,9 @@ button:disabled{opacity:.5;cursor:not-allowed}
   var shorts = [];
   var videoFile = null, videoURL = '', cardRefs = [], busy = false;
   var meta = { lang: 'en', platform: '', url: '' };
+  var session = null;
+  var usageState = { used: 0, limit: 3, remaining: 0, isSubscribed: false, loaded: false };
+  var authMode = 'signin';
 
   function setStatus(msg, type) {
     var s = $('status');
@@ -551,46 +616,151 @@ button:disabled{opacity:.5;cursor:not-allowed}
     s.className = type || '';
   }
 
-  function readStorage(key) {
-    try { return localStorage.getItem(key); } catch (e) { return null; }
+  function setAuthMsg(msg, isErr) {
+    var m = $('authMsg');
+    m.textContent = msg || '';
+    m.className = 'auth-msg ' + (msg ? (isErr ? 'err' : 'ok') : '');
   }
 
-  function writeStorage(key, val) {
-    try { localStorage.setItem(key, val); } catch (e) {}
+  function syncUsageUI() {
+    var user = session && session.user;
+    $('openAuthBtn').hidden = Boolean(user);
+    $('signOutBtn').hidden = !user;
+
+    if (!user) {
+      $('limitBadge').textContent = 'SIGN IN FOR 3 FREE';
+      $('limitTitle').textContent = 'Sign in with Google or verified email to unlock 3 free generations';
+      $('limitSub').textContent = 'Guest mode has 0 AI credits. Verified accounts get 3 free generations.';
+      $('limitBar').style.width = '0%';
+      return;
+    }
+
+    if (usageState.isSubscribed) {
+      $('limitBadge').textContent = 'PLAN: PRO ACTIVE';
+      $('limitTitle').textContent = user.email || 'Signed in';
+      $('limitSub').textContent = 'Subscription active • Unlimited AI generations.';
+      $('limitBar').style.width = '100%';
+      return;
+    }
+
+    var rem = usageState.loaded ? usageState.remaining : usageState.limit;
+    var lim = usageState.limit || 3;
+    $('limitBadge').textContent = 'LIMIT: ' + rem + '/' + lim + ' FREE';
+    $('limitTitle').textContent = user.email || 'Signed in';
+    $('limitSub').textContent = usageState.loaded
+      ? (rem + ' of ' + lim + ' free generations remaining (server-tracked).')
+      : ('Up to ' + lim + ' free generations per account (checked on run).');
+    $('limitBar').style.width = Math.max(0, Math.min(100, Math.round((rem / lim) * 100))) + '%';
   }
 
-  function getUsed() {
-    var n = Number(readStorage(USED_KEY) || 0);
-    return Number.isFinite(n) && n >= 0 ? Math.min(LIMIT_MAX, Math.floor(n)) : 0;
+  async function refreshUserUsage() {
+    if (!sb || !session || !session.user) {
+      usageState = { used: 0, limit: 3, remaining: 0, isSubscribed: false, loaded: false };
+      syncUsageUI();
+      return;
+    }
+    try {
+      var res = await sb
+        .from('user_usage')
+        .select('used_generations, free_limit, is_subscribed')
+        .eq('user_id', session.user.id)
+        .maybeSingle();
+      if (!res.error && res.data) {
+        var lim = Number(res.data.free_limit) || 3;
+        var used = Number(res.data.used_generations) || 0;
+        var isSub = Boolean(res.data.is_subscribed);
+        usageState = {
+          used: used,
+          limit: lim,
+          remaining: Math.max(0, lim - used),
+          isSubscribed: isSub,
+          loaded: true
+        };
+      } else {
+        usageState = { used: 0, limit: 3, remaining: 3, isSubscribed: false, loaded: true };
+      }
+    } catch (e) {
+      usageState.loaded = false;
+    }
+    syncUsageUI();
   }
 
-  function setUsed(n) {
-    writeStorage(USED_KEY, String(Math.max(0, Math.min(LIMIT_MAX, Math.floor(n)))));
+  function openAuthModal() {
+    setAuthMsg('', false);
+    $('authModal').hidden = false;
   }
 
-  function isUpgraded() {
-    return readStorage(PAID_KEY) === '1';
+  function closeAuthModal() {
+    $('authModal').hidden = true;
   }
 
-  function remainingFree() {
-    return Math.max(0, LIMIT_MAX - getUsed());
+  function setAuthTab(mode) {
+    authMode = mode;
+    $('tabSignIn').classList.toggle('active', mode === 'signin');
+    $('tabSignUp').classList.toggle('active', mode === 'signup');
+    $('submitAuthBtn').textContent = mode === 'signin' ? 'Sign In' : 'Create & Send Verification';
+    setAuthMsg('', false);
   }
 
-  function canRun() {
-    return isUpgraded() || remainingFree() > 0;
+  async function signInWithGoogle() {
+    if (!sb) {
+      setAuthMsg('Supabase client is not initialized.', true);
+      return;
+    }
+    var res = await sb.auth.signInWithOAuth({
+      provider: 'google',
+      options: { redirectTo: window.location.origin }
+    });
+    if (res.error) setAuthMsg(res.error.message, true);
   }
 
-  function syncLimitBar() {
-    var rem = remainingFree();
-    var upgraded = isUpgraded();
-    $('limitBadge').textContent = upgraded ? 'PLAN: PRO ACTIVE' : ('LIMIT: ' + rem + '/' + LIMIT_MAX + ' FREE');
-    $('limitTitle').textContent = upgraded
-      ? 'Subscription active • Continue using ShortsForge'
-      : ('Limit is ' + LIMIT_MAX + ' free generations • Upgrade your subscription to continue');
-    $('limitSub').textContent = upgraded
-      ? 'Subscription unlocked on this browser.'
-      : (rem + ' of ' + LIMIT_MAX + ' free generations remaining.');
-    $('limitBar').style.width = (upgraded ? 100 : Math.round((rem / LIMIT_MAX) * 100)) + '%';
+  async function submitEmailAuth() {
+    if (!sb) {
+      setAuthMsg('Supabase client is not initialized.', true);
+      return;
+    }
+    var email = $('authEmail').value.trim();
+    var password = $('authPassword').value;
+    if (!email || !password || password.length < 6) {
+      setAuthMsg('Enter a valid email and password (at least 6 characters).', true);
+      return;
+    }
+    $('submitAuthBtn').disabled = true;
+    setAuthMsg('Please wait...', false);
+    try {
+      if (authMode === 'signup') {
+        var up = await sb.auth.signUp({
+          email: email,
+          password: password,
+          options: { emailRedirectTo: window.location.origin }
+        });
+        if (up.error) throw up.error;
+        if (up.session) {
+          setAuthMsg('Account created and signed in.', false);
+          closeAuthModal();
+        } else {
+          setAuthMsg('Verification link/code sent to ' + email + '. Verify your email, then sign in.', false);
+        }
+      } else {
+        var inn = await sb.auth.signInWithPassword({ email: email, password: password });
+        if (inn.error) throw inn.error;
+        setAuthMsg('Signed in successfully.', false);
+        closeAuthModal();
+      }
+    } catch (err) {
+      setAuthMsg(err.message || 'Authentication error.', true);
+    } finally {
+      $('submitAuthBtn').disabled = false;
+    }
+  }
+
+  async function signOutUser() {
+    if (!sb) return;
+    await sb.auth.signOut();
+    session = null;
+    usageState = { used: 0, limit: 3, remaining: 0, isSubscribed: false, loaded: false };
+    syncUsageUI();
+    setStatus('Signed out.', 'info');
   }
 
   function openUpgradeModal() {
@@ -606,7 +776,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
       window.location.href = PAYMENT_CHECKOUT_URL;
       return;
     }
-    setStatus('Set PAYMENT_CHECKOUT_URL in index.html to your Paddle checkout/payment link to redirect automatically.', 'info');
+    setStatus('Set PAYMENT_CHECKOUT_URL in index.html once your Paddle checkout link is approved.', 'info');
     closeUpgradeModal();
   }
 
@@ -871,9 +1041,14 @@ button:disabled{opacity:.5;cursor:not-allowed}
   async function runStudio() {
     var btn = $('runAction');
     try {
-      if (!canRun()) {
+      if (!session || !session.access_token) {
+        openAuthModal();
+        throw new Error('Please sign in first. Guest mode has 0 AI credits.');
+      }
+
+      if (!usageState.isSubscribed && usageState.loaded && usageState.remaining <= 0) {
         openUpgradeModal();
-        throw new Error('Free limit of ' + LIMIT_MAX + ' reached. Upgrade your subscription to continue.');
+        throw new Error('Free limit of ' + usageState.limit + ' reached for this account. Upgrade your subscription to continue.');
       }
 
       var workflowMode = $('workflowMode').value;
@@ -889,7 +1064,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
       if (transcript.length > MAX_INPUT) transcript = transcript.slice(0, MAX_INPUT);
 
       btn.disabled = true;
-      setStatus('Routing request & generating plan...', 'info');
+      setStatus('Verifying account credit & generating plan...', 'info');
 
       var promptText = buildPrompt({
         workflowMode: workflowMode,
@@ -902,7 +1077,10 @@ button:disabled{opacity:.5;cursor:not-allowed}
 
       var res = await fetch(ENDPOINT, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + session.access_token
+        },
         body: JSON.stringify({
           mode: workflowMode,
           editInstruction: editPrompt,
@@ -914,21 +1092,32 @@ button:disabled{opacity:.5;cursor:not-allowed}
       var raw = await res.text();
       var data = tryParse(raw);
       if (!res.ok) {
+        if (res.status === 402) {
+          usageState.remaining = 0;
+          syncUsageUI();
+          openUpgradeModal();
+        }
         var msg = (data && data.error && data.error.message) || (data && data.error) || raw.slice(0, 300) || res.statusText;
         throw new Error('Server error (' + res.status + '): ' + msg);
       }
       if (data === undefined) throw new Error('Could not parse server response.');
+
+      if (data.usage) {
+        usageState = {
+          used: Number(data.usage.used) || 0,
+          limit: Number(data.usage.limit) || 3,
+          remaining: Number(data.usage.remaining) || 0,
+          isSubscribed: Boolean(data.usage.isSubscribed),
+          loaded: true
+        };
+        syncUsageUI();
+      }
 
       if (data.routing) applyRoutingBanner(data.routing);
 
       var list = parseShorts(extractText(data));
       shorts = list;
       meta = { lang: lang, platform: platform, url: url };
-
-      if (!isUpgraded()) {
-        setUsed(getUsed() + 1);
-        syncLimitBar();
-      }
 
       render();
       setStatus(list.length + ' item(s) generated.', 'ok');
@@ -1117,6 +1306,17 @@ button:disabled{opacity:.5;cursor:not-allowed}
   $('download').addEventListener('click', downloadPlan);
   $('renderAll').addEventListener('click', runAll);
 
+  $('openAuthBtn').addEventListener('click', openAuthModal);
+  $('closeAuthBtn').addEventListener('click', closeAuthModal);
+  $('tabSignIn').addEventListener('click', function () { setAuthTab('signin'); });
+  $('tabSignUp').addEventListener('click', function () { setAuthTab('signup'); });
+  $('googleSignInBtn').addEventListener('click', signInWithGoogle);
+  $('submitAuthBtn').addEventListener('click', submitEmailAuth);
+  $('signOutBtn').addEventListener('click', signOutUser);
+  $('authModal').addEventListener('click', function (e) {
+    if (e.target === $('authModal')) closeAuthModal();
+  });
+
   $('upgradeBtn').addEventListener('click', openUpgradeModal);
   $('closeSubModal').addEventListener('click', closeUpgradeModal);
   $('goPaymentPage').addEventListener('click', goToPaymentPage);
@@ -1132,7 +1332,18 @@ button:disabled{opacity:.5;cursor:not-allowed}
     if (videoFile) setStatus('Video loaded: ' + videoFile.name, 'ok');
   });
 
-  syncLimitBar();
+  if (sb) {
+    sb.auth.getSession().then(function (r) {
+      session = (r && r.data && r.data.session) || null;
+      refreshUserUsage();
+    });
+    sb.auth.onAuthStateChange(function (_ev, newSession) {
+      session = newSession || null;
+      refreshUserUsage();
+    });
+  }
+
+  syncUsageUI();
   updateHint();
   render();
 })();
