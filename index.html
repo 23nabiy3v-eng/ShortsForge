@@ -33,7 +33,7 @@
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html{color-scheme:light}
+html{color-scheme:light;scroll-behavior:smooth}
 body{
   margin:0;
   min-height:100vh;
@@ -109,7 +109,7 @@ header p{margin:5px 0 0;color:#D2E4FF;max-width:66ch;font-size:15px}
   .layout{grid-template-columns:435px 1fr;align-items:start}
   .panel{position:sticky;top:18px}
 }
-.panel,.card,.empty,.router-box{
+.panel,.card,.empty,.router-box,.legal-section{
   background:var(--card);
   border:1px solid var(--line);
   border-radius:var(--r-lg);
@@ -128,7 +128,7 @@ input,select,textarea{
 textarea{resize:vertical;min-height:84px}
 #editPrompt{min-height:92px}
 #transcript{min-height:155px}
-input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{
   outline:3px solid rgba(25,181,254,0.65);
   border-color:var(--blue);
   outline-offset:1px;
@@ -224,6 +224,63 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .clip video{display:block;width:100%;max-width:270px;aspect-ratio:9/16;background:#000;border-radius:var(--r-md);margin:10px 0}
 .clip a{display:inline-block;font-weight:700;color:var(--blue);text-decoration:none}
 .clip a:hover{text-decoration:underline}
+
+/* Pricing & Legal Sections */
+.legal-section{
+  margin-top:28px;
+  padding:24px;
+}
+.legal-header{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin-bottom:18px;
+}
+.legal-header h2{
+  font:800 24px/1.15 var(--head);
+  margin:0;
+  color:var(--ink);
+}
+.legal-nav{
+  display:flex;gap:8px;flex-wrap:wrap;
+}
+.legal-nav a{
+  text-decoration:none;
+  background:var(--soft);
+  color:var(--blue-dark);
+  border:1px solid var(--line);
+  border-radius:var(--r-pill);
+  padding:6px 13px;
+  font-size:13px;
+  font-weight:700;
+}
+.legal-nav a:hover{
+  background:var(--blue);
+  color:#fff;
+  border-color:var(--blue);
+}
+.legal-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+}
+@media(max-width:760px){
+  .legal-grid{grid-template-columns:1fr}
+}
+.policy-box{
+  background:var(--soft);
+  border:1px solid var(--line);
+  border-radius:var(--r-md);
+  padding:16px;
+}
+.policy-box h3{
+  font:800 18px/1.2 var(--head);
+  margin:0 0 8px;
+  color:var(--ink);
+}
+.policy-box p{
+  margin:0;
+  font-size:14px;
+  color:var(--muted);
+}
 
 /* Modal */
 .modal-backdrop{
@@ -373,6 +430,37 @@ button:disabled{opacity:.5;cursor:not-allowed}
       <div id="results"></div>
     </section>
   </div>
+
+  <!-- Pricing & Legal Policies -->
+  <section class="legal-section" aria-label="Pricing and legal policies">
+    <div class="legal-header">
+      <h2>Pricing &amp; Policies</h2>
+      <nav class="legal-nav" aria-label="Policy sections">
+        <a href="#pricing">Pricing</a>
+        <a href="#terms">Terms of Service</a>
+        <a href="#privacy">Privacy Policy</a>
+        <a href="#refund">Refund Policy</a>
+      </nav>
+    </div>
+    <div class="legal-grid">
+      <article class="policy-box" id="pricing">
+        <h3>Pricing</h3>
+        <p>New users receive 3 free generations to try ShortsForge plans and browser editing tools. Continued access is offered through the monthly subscription plan ($3.99/month or the price displayed at checkout), processed via Paddle as Merchant of Record.</p>
+      </article>
+      <article class="policy-box" id="terms">
+        <h3>Terms of Service</h3>
+        <p>ShortsForge assists creators with short-form video blueprints, hooks, scripts, and browser-based clip/speed rendering. You confirm you have rights to any links, notes, transcripts, or media you use, and you review outputs before publishing. Subscriptions renew monthly unless canceled beforehand.</p>
+      </article>
+      <article class="policy-box" id="privacy">
+        <h3>Privacy Policy</h3>
+        <p>Prompts, transcripts, links, and configuration choices you submit are processed to generate blueprints and route requests. Uploaded videos and rendered clips are handled in your browser rather than stored permanently by this frontend. Checkout and tax details are managed by Paddle.</p>
+      </article>
+      <article class="policy-box" id="refund">
+        <h3>Refund Policy</h3>
+        <p>You may cancel your recurring subscription anytime to stop future billing. For refund requests or billing questions on a recent charge, reach out with your transaction details so your request can be reviewed under Paddle's purchase and subscription terms.</p>
+      </article>
+    </div>
+  </section>
 </div>
 
 <!-- Subscription Modal -->
@@ -385,7 +473,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
       <ul>
         <li>3 free generations included before upgrade</li>
         <li>Shorts planning + AI video editing routing</li>
-        <li>Browser 9:16 clip &amp; speed rendering + `.txt` export</li>
+        <li>Browser 9:16 clip &amp; speed rendering + .txt export</li>
       </ul>
     </div>
     <div class="modal-actions">
@@ -400,7 +488,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
   'use strict';
 
   var ENDPOINT = '/api/generate';
-  // Paste your Paddle Checkout / Payment Link URL below when ready:
+  // Paste your approved Paddle Checkout / Payment Link URL below when ready:
   var PAYMENT_CHECKOUT_URL = '';
 
   var LIMIT_MAX = 3;
