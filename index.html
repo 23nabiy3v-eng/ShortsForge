@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShortsForge – Viral Shorts generatoru</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EDF0F7; --ink:#14182B; --muted:#5B627D; --line:#D5DAE8; --card:#fff;
+  --brand:#3B2BFF; --brand-d:#2619D6; --hook:#FF4D6D; --hook-bg:#FFF0F3;
+  --ok:#0E7A55; --err:#C2203F;
+  --head:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
+  --body:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body)}
+.wrap{max-width:1200px;margin:0 auto;padding:28px 20px 60px}
+header{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+header svg{flex:none}
+h1{font:800 clamp(28px,4vw,40px)/1.05 var(--head);margin:0;letter-spacing:-.02em}
+header p{margin:2px 0 0;color:var(--muted);max-width:60ch}
+.layout{display:grid;gap:22px;grid-template-columns:1fr}
+@media(min-width:980px){.layout{grid-template-columns:420px 1fr;align-items:start}.panel{position:sticky;top:20px}}
+.panel,.card,.empty{background:var(--card);border:1px solid var(--line);border-radius:16px}
+.panel{padding:20px}
+.field{margin-bottom:16px}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.note{font-size:13px;color:var(--muted);margin:5px 0 0}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:#F8F9FD;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+textarea{resize:vertical;min-height:90px}
+#transcript{min-height:190px}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--brand);outline-offset:1px}
+.row{display:flex;gap:8px}
+.row>*{min-width:0}
+.row .grow{flex:1}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.two{grid-template-columns:1fr}}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 14px;font-weight:600}
+button:hover:not(:disabled){border-color:var(--brand);color:var(--brand)}
+button:disabled{opacity:.55;cursor:not-allowed}
+#generate{width:100%;background:var(--brand);border-color:var(--brand);color:#fff;font-size:17px;padding:13px;font-family:var(--head);font-weight:800;letter-spacing:.01em}
+#generate:hover:not(:disabled){background:var(--brand-d);border-color:var(--brand-d);color:#fff}
+#status{margin-top:12px;min-height:24px;font-size:14px;font-weight:600;word-break:break-word}
+#status.info{color:var(--brand)} #status.ok{color:var(--ok)} #status.error{color:var(--err)}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.toolbar h2{font:800 22px/1.1 var(--head);margin:0}
+.empty{padding:36px 24px;color:var(--muted);text-align:center}
+#results{display:grid;gap:16px}
+.card{padding:18px 18px 16px}
+.card-head{display:flex;align-items:flex-start;gap:12px}
+.num{flex:none;font:800 34px/1 var(--head);color:var(--brand);min-width:30px}
+.card-head h3{font:800 19px/1.25 var(--head);margin:3px 0 0;flex:1}
+.chip{display:inline-block;background:var(--ink);color:#fff;border-radius:999px;padding:3px 11px;font-size:13px;font-weight:600;margin:10px 0 0 42px}
+.hook{margin:14px 0 0;padding:10px 14px;background:var(--hook-bg);border-left:5px solid var(--hook);border-radius:4px 10px 10px 4px}
+.hook b,.blk b{display:block;font-size:13px;margin-bottom:2px}
+.hook b{color:#B3213F}
+.blk{margin-top:14px}
+.blk b{color:var(--muted)}
+.txt{white-space:pre-wrap;word-break:break-word}
+.actions{margin-top:14px;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.actions button{padding:7px 14px;font-size:14px}
+.actions button.done{border-color:var(--ok);color:var(--ok)}
+.clip:empty{display:none}
+.clip{margin-top:12px}
+.clip progress{width:100%;height:8px;accent-color:var(--brand)}
+.clip .msg{font-size:13px;color:var(--muted);margin:4px 0}
+.clip video{display:block;width:100%;max-width:260px;aspect-ratio:9/16;background:#000;border-radius:12px;margin:8px 0}
+.clip a{display:inline-block;font-weight:600;color:var(--brand)}
+.chk{display:flex;gap:8px;align-items:flex-start;font-weight:500;font-size:14px;margin-top:8px}
+.chk input{width:auto;margin-top:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <svg width="44" height="56" viewBox="0 0 44 56" aria-hidden="true">
+      <rect x="2" y="2" width="40" height="52" rx="9" fill="#3B2BFF"/>
+      <path d="M17 19l14 9-14 9z" fill="#fff"/>
+      <rect x="10" y="45" width="24" height="3" rx="1.5" fill="#FF4D6D"/>
+    </svg>
+    <div>
+      <h1>ShortsForge</h1>
+      <p>Videonun linkini və mətnini daxil edin, 5–6 yüksək saxlanmalı Shorts klip planı alın.</p>
+    </div>
+  </header>
+
+  <div class="layout">
+    <section class="panel" aria-label="Giriş sahələri">
+      <div class="field">
+        <label for="lang">Çıxış dili və üslubu</label>
+        <select id="lang">
+          <option value="az">Azərbaycanca – dinamik, Shorts üslubunda</option>
+          <option value="en">English – punchy Shorts style</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="url">Video linki</label>
+        <div class="two">
+          <input id="url" type="url" inputmode="url" placeholder="https://..." autocomplete="off">
+          <select id="platform" aria-label="Platforma">
+            <option value="auto">Avtomatik aşkarla</option>
+            <option>YouTube</option><option>TikTok</option><option>Instagram</option>
+            <option>X</option><option>Facebook</option><option>Digər</option>
+          </select>
+        </div>
+        <p class="note" id="platformHint">Platforma linkdən avtomatik aşkarlanır.</p>
+      </div>
+
+      <div class="field">
+        <label for="context">Kontekst / xüsusi təlimat</label>
+        <textarea id="context" placeholder="Məs: ən maraqlı və adrenalinli hissələr, hər klip 30–50 saniyə, ilk 3 saniyədə güclü hook, sürətli montaj vurğuları."></textarea>
+      </div>
+
+      <div class="field">
+        <label for="transcript">Video mətni (transcript) və ya qeydlər</label>
+        <textarea id="transcript" placeholder="Videonun mətnini, vaxt kodları ilə birlikdə yapışdırın və ya əsas hadisə/mövzu qeydlərini yazın."></textarea>
+        <p class="note">Ən dəqiq nəticə üçün videonun transkriptini və ya əsas məqamlarını buraya yapışdırın.</p>
+      </div>
+
+      <div class="field">
+        <label for="videoFile">Video faylı (klipləri hazırlamaq üçün)</label>
+        <input id="videoFile" type="file" accept="video/*">
+        <p class="note">Klipləri brauzerdə 9:16 formatında kəsmək üçün lokal video faylı seçə bilərsiniz.</p>
+        <label for="frameMode" style="margin-top:10px">Kadr rejimi</label>
+        <select id="frameMode">
+          <option value="blur">Blur fonla sığdır (9:16)</option>
+          <option value="crop">Mərkəzdən kəs (9:16)</option>
+        </select>
+      </div>
+
+      <button id="generate" type="button">5–6 Shorts Yarat</button>
+      <div id="status" role="status" aria-live="polite"></div>
+    </section>
+
+    <section aria-label="Nəticə">
+      <div class="toolbar">
+        <h2>Shorts planı</h2>
+        <div class="row">
+          <button id="renderAll" type="button" disabled>Bütün klipləri hazırla</button>
+          <button id="download" type="button" disabled>Planı Yüklə (.txt)</button>
+        </div>
+      </div>
+      <div class="empty" id="empty">Hələ plan yoxdur. Mətni əlavə edin və “5–6 Shorts Yarat” düyməsinə basın.</div>
+      <div id="results"></div>
+    </section>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var ENDPOINT = '/api/generate';
+  var LANG_STORE = 'shortsforge_lang';
+  var MAX_INPUT = 120000;
+
+  var LBL = {
+    az: { plan: 'ShortsForge planı', time: 'Vaxt aralığı', hook: 'Hook (ilk 3 saniyə)', script: 'Ssenari', edit: 'Montaj qeydi',
+          copy: 'Kopyala', copied: 'Kopyalandı', fail: 'Kopyalanmadı', platform: 'Platforma', link: 'Link', date: 'Tarix' },
+    en: { plan: 'ShortsForge plan', time: 'Time range', hook: 'Hook (first 3 seconds)', script: 'Script', edit: 'Editing note',
+          copy: 'Copy', copied: 'Copied', fail: 'Copy failed', platform: 'Platform', link: 'Link', date: 'Date' }
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var el = function (tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  };
+
+  var shorts = [];
+  var videoFile = null, videoURL = '', cardRefs = [], busy = false;
+  var meta = { lang: 'az', platform: '', url: '' };
+
+  function setStatus(msg, type) {
+    var s = $('status');
+    s.textContent = msg || '';
+    s.className = type || '';
+  }
+
+  function store(get, key, val) {
+    try {
+      if (get) return localStorage.getItem(key);
+      localStorage.setItem(key, val);
+    } catch (e) { console.error('localStorage xətası:', e); }
+    return null;
+  }
+
+  function detectPlatform(raw) {
+    raw = (raw || '').trim();
+    if (!raw) return null;
+    var host;
+    try { host = new URL(/^https?:\/\//i.test(raw) ? raw : 'https://' + raw).hostname.toLowerCase(); }
+    catch (e) { return 'Digər'; }
+    if (/(^|\.)(youtube\.com|youtu\.be)$/.test(host)) return 'YouTube';
+    if (/(^|\.)tiktok\.com$/.test(host)) return 'TikTok';
+    if (/(^|\.)(instagram\.com|instagr\.am)$/.test(host)) return 'Instagram';
+    if (/(^|\.)(x\.com|twitter\.com|t\.co)$/.test(host)) return 'X';
+    if (/(^|\.)(facebook\.com|fb\.watch|fb\.com)$/.test(host)) return 'Facebook';
+    return 'Digər';
+  }
+
+  function effectivePlatform() {
+    var sel = $('platform').value;
+    return sel === 'auto' ? (detectPlatform($('url').value) || '') : sel;
+  }
+
+  function updateHint() {
+    var sel = $('platform').value, hint = $('platformHint');
+    if (sel !== 'auto') { hint.textContent = 'Platforma əl ilə seçilib: ' + sel; return; }
+    var d = detectPlatform($('url').value);
+    hint.textContent = d ? 'Aşkarlandı: ' + d : 'Platforma linkdən avtomatik aşkarlanır.';
+  }
+
+  function buildPrompt(o) {
+    var outLang = o.lang === 'az'
+      ? 'Azerbaijani (natural, dynamic, short punchy sentences, energetic Shorts/Reels voice)'
+      : 'English (natural, punchy, short sentences, energetic Shorts/Reels voice)';
+    return [
+      'You are an expert short-form video editor and viral content strategist for YouTube Shorts, TikTok and Instagram Reels.',
+      'Plan 5 or 6 distinct, high-retention vertical clips from the source material below.',
+      '',
+      'Rules:',
+      '- Return 5 or 6 clips that cover different moments and do not overlap much, unless the user instructions ask for a different number or for one single compiled video.',
+      '- Each clip should be about 30-50 seconds unless the user instructions say otherwise.',
+      '- Use only what exists in the transcript/notes. Never invent facts, quotes or timestamps.',
+      '- time_range: ALWAYS exact timestamps in the format mm:ss-mm:ss (or h:mm:ss-h:mm:ss). One clip may be built from SEVERAL non-contiguous moments: list them in time order separated by commas, e.g. 01:05-01:20, 04:10-04:35, 09:00-09:25.',
+      '- hook: the opening line and visual for the first 3 seconds, built to stop the scroll.',
+      '- script: the spoken / voice-over flow in order, short lines, ending with a payoff, loop or call to action.',
+      '- editing_note: concrete montage guidance (cuts, zooms, captions, sound effects, b-roll, pacing, emphasis).',
+      '- Optimize for the platform: ' + (o.platform || 'general short-form video') + '.',
+      '- Write all values in ' + outLang + '. Keep the JSON keys in English exactly as given.',
+      '',
+      'Output: ONLY a JSON array, no markdown, no commentary, in this shape:',
+      '[{"number":1,"title":"...","time_range":"...","hook":"...","script":"...","editing_note":"..."}]',
+      '',
+      'Video link: ' + (o.url || '(not provided)'),
+      'User instructions: ' + (o.context || '(none)'),
+      '',
+      'Transcript / notes:',
+      o.transcript || '(not provided)'
+    ].join('\n');
+  }
+
+  function extractText(data) {
+    if (data && data.promptFeedback && data.promptFeedback.blockReason) {
+      throw new Error('Sorğu model tərəfindən bloklandı (' + data.promptFeedback.blockReason + ').');
+    }
+    var c = data && data.candidates && data.candidates[0];
+    if (!c) throw new Error('Modeldən cavab gəlmədi.');
+    var parts = (c.content && c.content.parts) || [];
+    var text = parts.filter(function (p) { return typeof p.text === 'string' && !p.thought; })
+                    .map(function (p) { return p.text; }).join('').trim();
+    if (!text) throw new Error('Model boş cavab qaytardı.');
+    return text;
+  }
+
+  function tryParse(s) { try { return JSON.parse(s); } catch (e) { return undefined; } }
+
+  function str(v) {
+    if (v == null) return '';
+    if (Array.isArray(v)) return v.map(str).join('\n');
+    if (typeof v === 'object') return JSON.stringify(v);
+    return String(v).trim();
+  }
+
+  function parseShorts(text) {
+    var s = text.replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/, '').trim();
+    var obj = tryParse(s);
+    if (obj === undefined) {
+      var a = s.indexOf('['), b = s.lastIndexOf(']');
+      if (a >= 0 && b > a) obj = tryParse(s.slice(a, b + 1));
+    }
+    if (obj === undefined) {
+      var i = s.indexOf('{'), j = s.lastIndexOf('}');
+      if (i >= 0 && j > i) obj = tryParse(s.slice(i, j + 1));
+    }
+    if (obj === undefined) throw new Error('Cavabı JSON kimi oxumaq mümkün olmadı.');
+    var arr = Array.isArray(obj) ? obj : (obj.shorts || obj.clips || obj.items || Object.keys(obj).map(function (k) { return obj[k]; }).find(Array.isArray));
+    if (!Array.isArray(arr) || !arr.length) throw new Error('JSON-da Shorts siyahısı tapılmadı.');
+    return arr.slice(0, 6).map(function (x, i) {
+      x = x || {};
+      return {
+        number: Number(x.number) || i + 1,
+        title: str(x.title),
+        time_range: str(x.time_range),
+        hook: str(x.hook),
+        script: str(x.script),
+        editing_note: str(x.editing_note)
+      };
+    });
+  }
+
+  function fmt(s, L) {
+    return [
+      '#' + s.number + ' – ' + (s.title || ''),
+      L.time + ': ' + s.time_range,
+      '',
+      L.hook + ': ' + s.hook,
+      '',
+      L.script + ':',
+      s.script,
+      '',
+      L.edit + ': ' + s.editing_note
+    ].join('\n');
+  }
+
+  function fallbackCopy(t) {
+    var ta = document.createElement('textarea');
+    ta.value = t;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { console.error('Kopyalama xətası:', e); }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  async function copyText(t, btn, L) {
+    var ok = false;
+    try {
+      if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(t); ok = true; }
+      else ok = fallbackCopy(t);
+    } catch (e) {
+      ok = fallbackCopy(t);
+    }
+    btn.textContent = ok ? L.copied : L.fail;
+    btn.classList.toggle('done', ok);
+    setTimeout(function () { btn.textContent = L.copy; btn.classList.remove('done'); }, 1600);
+  }
+
+  function section(cls, label, text) {
+    var d = el('div', cls);
+    d.appendChild(el('b', '', label));
+    d.appendChild(el('div', 'txt', text || '—'));
+    return d;
+  }
+
+  function render() {
+    var box = $('results'), L = LBL[meta.lang];
+    box.textContent = '';
+    $('empty').hidden = shorts.length > 0;
+    $('download').disabled = shorts.length === 0;
+    $('renderAll').disabled = !shorts.length || !videoFile || busy;
+    cardRefs = [];
+    shorts.forEach(function (s) {
+      var card = el('article', 'card');
+      var head = el('div', 'card-head');
+      head.appendChild(el('span', 'num', String(s.number)));
+      head.appendChild(el('h3', '', s.title || '—'));
+      card.appendChild(head);
+      if (s.time_range) card.appendChild(el('span', 'chip', s.time_range));
+      card.appendChild(section('hook', L.hook, s.hook));
+      card.appendChild(section('blk', L.script, s.script));
+      card.appendChild(section('blk', L.edit, s.editing_note));
+      var act = el('div', 'actions');
+      var cp = el('button', '', L.copy);
+      cp.type = 'button';
+      cp.addEventListener('click', function () { copyText(fmt(s, L), cp, L); });
+      var mk = el('button', '', 'Videonu hazırla');
+      mk.type = 'button';
+      mk.disabled = !videoFile || busy;
+      mk.title = videoFile ? '' : 'Əvvəlcə video faylı seçin';
+      var clip = el('div', 'clip');
+      var ref = { s: s, mk: mk, clip: clip };
+      cardRefs.push(ref);
+      mk.addEventListener('click', function () { runOne(ref); });
+      act.appendChild(mk);
+      act.appendChild(cp);
+      card.appendChild(act);
+      card.appendChild(clip);
+      box.appendChild(card);
+    });
+  }
+
+  function downloadPlan() {
+    if (!shorts.length) return;
+    var L = LBL[meta.lang], d = new Date();
+    var head = [
+      L.plan,
+      L.platform + ': ' + (meta.platform || '—'),
+      L.link + ': ' + (meta.url || '—'),
+      L.date + ': ' + d.toLocaleString(),
+      '='.repeat(40)
+    ].join('\n');
+    var body = shorts.map(function (s) { return fmt(s, L); }).join('\n\n' + '-'.repeat(40) + '\n\n');
+    var blob = new Blob(['\uFEFF' + head + '\n\n' + body + '\n'], { type: 'text/plain;charset=utf-8' });
+    var p = function (n) { return String(n).padStart(2, '0'); };
+    var name = 'shortsforge-plan-' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '-' + p(d.getHours()) + p(d.getMinutes()) + '.txt';
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  }
+
+  async function generate() {
+    var btn = $('generate');
+    try {
+      var url = $('url').value.trim();
+      var context = $('context').value.trim();
+      var transcript = $('transcript').value.trim();
+      var lang = $('lang').value;
+      var platform = effectivePlatform();
+
+      if (!url && !transcript && !context) {
+        throw new Error('Video linki, mətni və ya kontekst daxil edin.');
+      }
+      if (transcript.length > MAX_INPUT) transcript = transcript.slice(0, MAX_INPUT);
+
+      btn.disabled = true;
+      setStatus('Sorğu göndərilir...', 'info');
+
+      var promptText = buildPrompt({ lang: lang, platform: platform, url: url, context: context, transcript: transcript });
+      var res = await fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ role: 'user', parts: [{ text: promptText }] }],
+          generationConfig: { temperature: 0.9, maxOutputTokens: 8192, responseMimeType: 'application/json' }
+        })
+      });
+
+      var raw = await res.text();
+      var data = tryParse(raw);
+      if (!res.ok) {
+        var msg = (data && data.error && data.error.message) || (data && data.error) || raw.slice(0, 300) || res.statusText;
+        throw new Error('Server xətası (' + res.status + '): ' + msg);
+      }
+      if (data === undefined) throw new Error('Server cavabı oxuna bilmədi.');
+
+      var list = parseShorts(extractText(data));
+      shorts = list;
+      meta = { lang: lang, platform: platform, url: url };
+      render();
+      setStatus(list.length + ' Shorts ideyası hazırdır.', 'ok');
+    } catch (err) {
+      console.error('ShortsForge xətası:', err);
+      setStatus('Xəta: ' + ((err && err.message) || String(err)), 'error');
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  /* ---------- Klip render (brauzerdə: canvas + MediaRecorder) ---------- */
+  function toSec(t) { return t.split(':').reduce(function (a, b) { return a * 60 + Number(b); }, 0); }
+
+  function parseRanges(t) {
+    var re = /(\d{1,2}(?::\d{2}){1,2})\s*(?:-|–|—|to)\s*(\d{1,2}(?::\d{2}){1,2})/gi, m, out = [], src = String(t || '');
+    while ((m = re.exec(src)) !== null) {
+      var a = toSec(m[1]), b = toSec(m[2]);
+      if (b > a) out.push({ start: a, end: b });
+    }
+    return out;
+  }
+
+  function wrapLines(ctx, text, maxW) {
+    var words = text.split(/\s+/), lines = [], cur = '';
+    words.forEach(function (w) {
+      var t = cur ? cur + ' ' + w : w;
+      if (ctx.measureText(t).width > maxW && cur) { lines.push(cur); cur = w; } else cur = t;
+    });
+    if (cur) lines.push(cur);
+    return lines;
+  }
+
+  function drawFrame(ctx, v, W, H, mode, hook, t) {
+    var vw = v.videoWidth, vh = v.videoHeight;
+    if (!vw || !vh) return;
+    var cover = Math.max(W / vw, H / vh);
+    ctx.fillStyle = '#000';
+    ctx.fillRect(0, 0, W, H);
+    if (mode === 'crop') {
+      ctx.drawImage(v, (W - vw * cover) / 2, (H - vh * cover) / 2, vw * cover, vh * cover);
+    } else {
+      ctx.save();
+      ctx.filter = 'blur(26px) brightness(.55)';
+      ctx.drawImage(v, (W - vw * cover) / 2, (H - vh * cover) / 2, vw * cover, vh * cover);
+      ctx.restore();
+      var f = Math.min(W / vw, H / vh);
+      ctx.drawImage(v, (W - vw * f) / 2, (H - vh * f) / 2, vw * f, vh * f);
+    }
+    if (hook && t < 3) {
+      ctx.font = '800 46px system-ui, "Segoe UI", Arial, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      var lines = wrapLines(ctx, hook, W - 120).slice(0, 4), lh = 58, y = 150;
+      ctx.fillStyle = 'rgba(20,24,43,.78)';
+      ctx.fillRect(40, y, W - 80, lines.length * lh + 36);
+      ctx.fillStyle = '#fff';
+      lines.forEach(function (ln, i) { ctx.fillText(ln, W / 2, y + 18 + i * lh); });
+    }
+  }
+
+  async function renderClip(src, ranges, hook, mode, onProgress) {
+    var v = document.createElement('video');
+    v.src = src; v.playsInline = true; v.preload = 'auto';
+    await new Promise(function (ok, bad) {
+      v.onloadedmetadata = ok;
+      v.onerror = function () { bad(new Error('Video faylı açıla bilmədi.')); };
+    });
+    var segs = ranges.map(function (r) { return { start: r.start, end: Math.min(r.end, v.duration) }; })
+      .filter(function (r) { return r.start < v.duration && r.end > r.start; });
+    if (!segs.length) throw new Error('Vaxt aralıqları video müddətindən kənardadır.');
+    var total = segs.reduce(function (a, r) { return a + (r.end - r.start); }, 0);
+    var seek = function (t) {
+      return new Promise(function (ok) {
+        if (Math.abs(v.currentTime - t) < 0.05) return ok();
+        v.onseeked = ok; v.currentTime = t;
+      });
+    };
+    await seek(segs[0].start);
+
+    var W = 720, H = 1280, cv = document.createElement('canvas');
+    cv.width = W; cv.height = H;
+    var ctx = cv.getContext('2d');
+    var AC = window.AudioContext || window.webkitAudioContext;
+    var ac = new AC(), dest = ac.createMediaStreamDestination();
+    ac.createMediaElementSource(v).connect(dest);
+    await ac.resume();
+
+    var stream = cv.captureStream(30);
+    dest.stream.getAudioTracks().forEach(function (t) { stream.addTrack(t); });
+    var mime = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm']
+      .find(function (m) { return window.MediaRecorder && MediaRecorder.isTypeSupported(m); });
+    if (!mime) throw new Error('Brauzer video yazmağı dəstəkləmir.');
+
+    var rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 5000000 }), chunks = [];
+    rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+    var stopped = new Promise(function (ok) { rec.onstop = ok; });
+
+    drawFrame(ctx, v, W, H, mode, hook, 0);
+    rec.start(500);
+    var done = 0;
+    for (var i = 0; i < segs.length; i++) {
+      var sg = segs[i];
+      await seek(sg.start);
+      drawFrame(ctx, v, W, H, mode, hook, done);
+      await v.play();
+      await new Promise(function (ok) {
+        (function tick() {
+          var elapsed = done + Math.max(0, v.currentTime - sg.start);
+          drawFrame(ctx, v, W, H, mode, hook, elapsed);
+          onProgress(Math.min(1, elapsed / total));
+          if (v.currentTime >= sg.end || v.ended) return ok();
+          requestAnimationFrame(tick);
+        })();
+      });
+      v.pause();
+      done += sg.end - sg.start;
+    }
+    rec.stop();
+    await stopped;
+    ac.close();
+    v.removeAttribute('src'); v.load();
+    return { blob: new Blob(chunks, { type: mime.split(';')[0] }), ext: mime.indexOf('mp4') >= 0 ? 'mp4' : 'webm' };
+  }
+
+  async function makeClip(ref) {
+    var s = ref.s, clip = ref.clip;
+    clip.textContent = '';
+    var ranges = parseRanges(s.time_range);
+    if (!ranges.length) {
+      clip.appendChild(el('p', 'msg', 'Vaxt aralığı oxunmadı (' + (s.time_range || 'boş') + ').'));
+      return;
+    }
+    var bar = document.createElement('progress');
+    bar.max = 1; bar.value = 0;
+    clip.appendChild(bar);
+    clip.appendChild(el('p', 'msg', 'Klip hazırlanır, tabı açıq saxlayın...'));
+    try {
+      var out = await renderClip(videoURL, ranges, s.hook, $('frameMode').value, function (p) { bar.value = p; });
+      var url = URL.createObjectURL(out.blob);
+      clip.textContent = '';
+      var pv = document.createElement('video');
+      pv.src = url; pv.controls = true; pv.playsInline = true;
+      var a = el('a', '', 'Klipi yüklə (' + out.ext + ')');
+      a.href = url; a.download = 'short-' + s.number + '.' + out.ext;
+      clip.appendChild(pv); clip.appendChild(a);
+    } catch (err) {
+      clip.textContent = '';
+      clip.appendChild(el('p', 'msg', 'Xəta: ' + ((err && err.message) || err)));
+    }
+  }
+
+  function setBusy(b) {
+    busy = b;
+    cardRefs.forEach(function (r) { r.mk.disabled = b || !videoFile; });
+    $('renderAll').disabled = b || !videoFile || !shorts.length;
+  }
+
+  async function runOne(ref) {
+    if (busy) return;
+    setBusy(true);
+    try { await makeClip(ref); } finally { setBusy(false); }
+  }
+
+  async function runAll() {
+    if (busy) return;
+    setBusy(true);
+    try {
+      for (var i = 0; i < cardRefs.length; i++) {
+        setStatus('Klip ' + (i + 1) + '/' + cardRefs.length + ' hazırlanır...', 'info');
+        await makeClip(cardRefs[i]);
+      }
+      setStatus('Klipləri hazırlama bitdi.', 'ok');
+    } catch (err) {
+      setStatus('Xəta: ' + ((err && err.message) || err), 'error');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  var savedLang = store(true, LANG_STORE);
+  if (savedLang && LBL[savedLang]) $('lang').value = savedLang;
+
+  $('lang').addEventListener('change', function () { store(false, LANG_STORE, this.value); });
+  $('url').addEventListener('input', updateHint);
+  $('platform').addEventListener('change', updateHint);
+  $('generate').addEventListener('click', generate);
+  $('download').addEventListener('click', downloadPlan);
+  $('renderAll').addEventListener('click', runAll);
+  $('videoFile').addEventListener('change', function () {
+    if (videoURL) URL.revokeObjectURL(videoURL);
+    videoFile = (this.files && this.files[0]) || null;
+    videoURL = videoFile ? URL.createObjectURL(videoFile) : '';
+    setBusy(busy);
+    if (videoFile) setStatus('Video seçildi: ' + videoFile.name, 'ok');
+  });
+
+  updateHint();
+  render();
+})();
+</script>
+</body>
+</html>
