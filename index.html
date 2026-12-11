@@ -1,154 +1,364 @@
 <!DOCTYPE html>
-<html lang="az">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ShortsForge – Viral Shorts generatoru</title>
+<title>ShortsForge – Viral Shorts Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#EDF0F7; --ink:#14182B; --muted:#5B627D; --line:#D5DAE8; --card:#fff;
-  --brand:#3B2BFF; --brand-d:#2619D6; --hook:#FF4D6D; --hook-bg:#FFF0F3;
-  --ok:#0E7A55; --err:#C2203F;
+  --bg-top:#07132A;
+  --bg-mid:#0B2559;
+  --bg-bot:#0E3A8A;
+  --surface:rgba(255,255,255,0.96);
+  --surface-soft:#F0F6FF;
+  --ink:#0B1736;
+  --muted:#4D6185;
+  --line:#C9DCF8;
+  --blue:#1D63FF;
+  --blue-d:#1246C7;
+  --cyan:#00C2FF;
+  --coral:#FF3B6B;
+  --coral-bg:#FFF0F4;
+  --ok:#0B7A57;
+  --err:#C61E3C;
   --head:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
-  --body:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --body:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{color-scheme:light}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body)}
-.wrap{max-width:1200px;margin:0 auto;padding:28px 20px 60px}
-header{display:flex;align-items:center;gap:14px;margin-bottom:26px}
-header svg{flex:none}
-h1{font:800 clamp(28px,4vw,40px)/1.05 var(--head);margin:0;letter-spacing:-.02em}
-header p{margin:2px 0 0;color:var(--muted);max-width:60ch}
+body{
+  margin:0;
+  min-height:100vh;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(0,194,255,0.28), transparent 42%),
+    radial-gradient(circle at 88% 15%, rgba(59,130,246,0.35), transparent 45%),
+    linear-gradient(160deg, var(--bg-top) 0%, var(--bg-mid) 48%, var(--bg-bot) 100%);
+  color:var(--ink);
+  font:15.5px/1.58 var(--body);
+}
+.wrap{max-width:1240px;margin:0 auto;padding:26px 20px 68px}
+
+/* Top Quota & Pricing Banner */
+.quota-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+  background:rgba(9,24,56,0.72);
+  backdrop-filter:blur(14px);
+  border:1px solid rgba(125,180,255,0.28);
+  border-radius:18px;
+  padding:14px 18px;
+  color:#fff;
+  margin-bottom:22px;
+  box-shadow:0 12px 32px rgba(3,10,27,0.35);
+}
+.quota-left{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.plan-badge{
+  display:inline-flex;align-items:center;gap:7px;
+  background:linear-gradient(135deg,#00C2FF,#1D63FF);
+  color:#fff;font-weight:700;font-size:12.5px;letter-spacing:.03em;
+  text-transform:uppercase;padding:5px 12px;border-radius:999px;
+}
+.quota-copy strong{font-size:15px;display:block;color:#fff}
+.quota-copy span{font-size:13px;color:#B8D2FF}
+.quota-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.meter{
+  min-width:175px;
+  background:rgba(255,255,255,0.12);
+  border-radius:999px;
+  height:9px;
+  overflow:hidden;
+}
+.meter > i{
+  display:block;height:100%;width:0%;
+  background:linear-gradient(90deg,#00E5FF,#38BDF8);
+  transition:width .3s ease;
+}
+.meter.pro > i{background:linear-gradient(90deg,#34D399,#00C2FF)}
+.price-btn{
+  background:linear-gradient(135deg,#00C2FF 0%,#1D63FF 100%);
+  border:0;color:#fff;font-weight:700;font-size:13.5px;
+  padding:9px 15px;border-radius:11px;cursor:pointer;
+  box-shadow:0 6px 18px rgba(0,194,255,0.28);
+}
+.price-btn:hover{filter:brightness(1.07)}
+.ghost-btn{
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(165,204,255,0.35);
+  color:#E6F0FF;font-weight:600;font-size:12.5px;
+  padding:8px 12px;border-radius:11px;cursor:pointer;
+}
+.ghost-btn:hover{background:rgba(255,255,255,0.16);color:#fff}
+
+/* Header */
+header{display:flex;align-items:center;gap:16px;margin-bottom:24px;color:#fff}
+.logo-box{
+  width:52px;height:64px;border-radius:14px;
+  background:linear-gradient(155deg,#00C2FF 0%,#1D63FF 55%,#0B2559 100%);
+  display:grid;place-items:center;flex:none;
+  box-shadow:0 12px 26px rgba(0,194,255,0.25), inset 0 1px 1px rgba(255,255,255,0.45);
+}
+h1{font:800 clamp(30px,4.2vw,44px)/1.04 var(--head);margin:0;letter-spacing:-.025em;color:#fff}
+h1 span{color:#5CE1FF}
+header p{margin:4px 0 0;color:#C6DCFF;max-width:62ch;font-size:15px}
+
+/* Layout */
 .layout{display:grid;gap:22px;grid-template-columns:1fr}
-@media(min-width:980px){.layout{grid-template-columns:420px 1fr;align-items:start}.panel{position:sticky;top:20px}}
-.panel,.card,.empty{background:var(--card);border:1px solid var(--line);border-radius:16px}
-.panel{padding:20px}
+@media(min-width:990px){
+  .layout{grid-template-columns:430px 1fr;align-items:start}
+  .panel{position:sticky;top:18px}
+}
+.panel,.card,.empty{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:20px;
+  box-shadow:0 16px 38px rgba(4,15,40,0.24);
+}
+.panel{padding:22px}
 .field{margin-bottom:16px}
-label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
-.note{font-size:13px;color:var(--muted);margin:5px 0 0}
-input,select,textarea{width:100%;font:inherit;color:var(--ink);background:#F8F9FD;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
-textarea{resize:vertical;min-height:90px}
-#transcript{min-height:190px}
-input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--brand);outline-offset:1px}
+label{display:block;font-weight:700;font-size:13.5px;margin-bottom:6px;color:var(--ink)}
+.note{font-size:12.5px;color:var(--muted);margin:5px 0 0}
+input,select,textarea{
+  width:100%;font:inherit;color:var(--ink);
+  background:var(--surface-soft);
+  border:1.5px solid var(--line);
+  border-radius:12px;padding:10.5px 13px;
+  transition:border-color .15s, box-shadow .15s, background .15s;
+}
+input:hover,select:hover,textarea:hover{border-color:#8FB6F2}
+textarea{resize:vertical;min-height:88px}
+#transcript{min-height:175px}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{
+  outline:3px solid rgba(0,194,255,0.65);
+  border-color:var(--blue);
+  outline-offset:1px;
+  background:#fff;
+}
 .row{display:flex;gap:8px}
 .row>*{min-width:0}
 .row .grow{flex:1}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(max-width:520px){.two{grid-template-columns:1fr}}
-button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 14px;font-weight:600}
-button:hover:not(:disabled){border-color:var(--brand);color:var(--brand)}
-button:disabled{opacity:.55;cursor:not-allowed}
-#generate{width:100%;background:var(--brand);border-color:var(--brand);color:#fff;font-size:17px;padding:13px;font-family:var(--head);font-weight:800;letter-spacing:.01em}
-#generate:hover:not(:disabled){background:var(--brand-d);border-color:var(--brand-d);color:#fff}
-#status{margin-top:12px;min-height:24px;font-size:14px;font-weight:600;word-break:break-word}
-#status.info{color:var(--brand)} #status.ok{color:var(--ok)} #status.error{color:var(--err)}
-.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-.toolbar h2{font:800 22px/1.1 var(--head);margin:0}
-.empty{padding:36px 24px;color:var(--muted);text-align:center}
+
+button{
+  font:inherit;cursor:pointer;border-radius:11px;
+  border:1.5px solid var(--line);background:#fff;color:var(--ink);
+  padding:9px 14px;font-weight:700;
+  transition:transform .12s ease, border-color .15s, background .15s, color .15s;
+}
+button:hover:not(:disabled){border-color:var(--blue);color:var(--blue);transform:translateY(-1px)}
+button:disabled{opacity:.52;cursor:not-allowed;transform:none}
+
+#generate{
+  width:100%;
+  background:linear-gradient(135deg,#00B4FF 0%,#1D63FF 55%,#123FD4 100%);
+  border:0;color:#fff;font-size:17px;padding:14px 16px;
+  font-family:var(--head);font-weight:800;letter-spacing:.01em;
+  box-shadow:0 10px 24px rgba(29,99,255,0.38);
+}
+#generate:hover:not(:disabled){
+  background:linear-gradient(135deg,#00C8FF 0%,#266EFF 55%,#1547E6 100%);
+  color:#fff;
+}
+#status{margin-top:12px;min-height:22px;font-size:13.5px;font-weight:700;word-break:break-word}
+#status.info{color:var(--blue)}
+#status.ok{color:var(--ok)}
+#status.error{color:var(--err)}
+
+/* Results */
+.toolbar{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;flex-wrap:wrap;margin-bottom:14px;
+}
+.toolbar h2{font:800 23px/1.15 var(--head);margin:0;color:#fff}
+.empty{padding:44px 26px;color:var(--muted);text-align:center;font-weight:500}
 #results{display:grid;gap:16px}
-.card{padding:18px 18px 16px}
-.card-head{display:flex;align-items:flex-start;gap:12px}
-.num{flex:none;font:800 34px/1 var(--head);color:var(--brand);min-width:30px}
-.card-head h3{font:800 19px/1.25 var(--head);margin:3px 0 0;flex:1}
-.chip{display:inline-block;background:var(--ink);color:#fff;border-radius:999px;padding:3px 11px;font-size:13px;font-weight:600;margin:10px 0 0 42px}
-.hook{margin:14px 0 0;padding:10px 14px;background:var(--hook-bg);border-left:5px solid var(--hook);border-radius:4px 10px 10px 4px}
-.hook b,.blk b{display:block;font-size:13px;margin-bottom:2px}
-.hook b{color:#B3213F}
-.blk{margin-top:14px}
-.blk b{color:var(--muted)}
+.card{padding:20px}
+.card-head{display:flex;align-items:flex-start;gap:13px}
+.num{
+  flex:none;font:800 32px/1 var(--head);
+  color:#fff;background:linear-gradient(135deg,#00C2FF,#1D63FF);
+  width:42px;height:42px;border-radius:12px;
+  display:grid;place-items:center;
+}
+.card-head h3{font:800 19px/1.25 var(--head);margin:4px 0 0;flex:1;color:var(--ink)}
+.chip{
+  display:inline-block;background:#0B2559;color:#7CE4FF;
+  border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:700;
+  margin:10px 0 0 55px;
+}
+.hook{
+  margin:14px 0 0;padding:11px 15px;
+  background:var(--coral-bg);border-left:5px solid var(--coral);
+  border-radius:6px 12px 12px 6px;
+}
+.hook b,.blk b{display:block;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px}
+.hook b{color:var(--coral)}
+.blk{margin-top:14px;background:var(--surface-soft);padding:11px 14px;border-radius:12px;border:1px solid #DCE8FC}
+.blk b{color:#295296}
 .txt{white-space:pre-wrap;word-break:break-word}
 .actions{margin-top:14px;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
-.actions button{padding:7px 14px;font-size:14px}
-.actions button.done{border-color:var(--ok);color:var(--ok)}
+.actions button{padding:7px 14px;font-size:13.5px}
+.actions button.done{border-color:var(--ok);color:var(--ok);background:#ECFDF5}
+
 .clip:empty{display:none}
 .clip{margin-top:12px}
-.clip progress{width:100%;height:8px;accent-color:var(--brand)}
-.clip .msg{font-size:13px;color:var(--muted);margin:4px 0}
-.clip video{display:block;width:100%;max-width:260px;aspect-ratio:9/16;background:#000;border-radius:12px;margin:8px 0}
-.clip a{display:inline-block;font-weight:600;color:var(--brand)}
-.chk{display:flex;gap:8px;align-items:flex-start;font-weight:500;font-size:14px;margin-top:8px}
-.chk input{width:auto;margin-top:4px}
+.clip progress{width:100%;height:8px;accent-color:var(--blue)}
+.clip .msg{font-size:13px;color:var(--muted);margin:5px 0}
+.clip video{display:block;width:100%;max-width:260px;aspect-ratio:9/16;background:#000;border-radius:14px;margin:10px 0}
+.clip a{display:inline-block;font-weight:700;color:var(--blue);text-decoration:none}
+.clip a:hover{text-decoration:underline}
+
+/* Modal */
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(4,12,28,0.72);
+  backdrop-filter:blur(6px);display:grid;place-items:center;
+  padding:18px;z-index:50;
+}
+.modal{
+  width:100%;max-width:460px;background:#fff;border-radius:22px;
+  padding:24px;border:1px solid var(--line);
+  box-shadow:0 24px 60px rgba(0,0,0,0.45);
+}
+.modal h3{font:800 24px/1.15 var(--head);margin:0 0 8px;color:var(--ink)}
+.modal p{margin:0 0 16px;color:var(--muted);font-size:14.5px}
+.tier-box{
+  background:linear-gradient(145deg,#EAF3FF 0%,#DCEBFF 100%);
+  border:1.5px solid #9CC2FF;border-radius:16px;padding:16px;margin-bottom:18px;
+}
+.tier-price{font:800 30px/1.1 var(--head);color:var(--blue)}
+.tier-price span{font-size:14px;font-weight:600;color:var(--muted)}
+.tier-list{margin:10px 0 0;padding-left:18px;font-size:13.5px;color:var(--ink)}
+.tier-list li{margin-bottom:4px}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.primary-solid{
+  background:linear-gradient(135deg,#00B4FF,#1D63FF);
+  border:0;color:#fff;padding:10px 18px;font-weight:700;
+}
+.primary-solid:hover{filter:brightness(1.06);color:#fff}
 </style>
 </head>
 <body>
 <div class="wrap">
+  <div class="quota-bar" role="region" aria-label="Usage and pricing plan">
+    <div class="quota-left">
+      <span class="plan-badge" id="planBadge">FREE STARTER</span>
+      <div class="quota-copy">
+        <strong id="quotaTitle">3 free generations included • $3.99/month after</strong>
+        <span id="quotaDetail">3 of 3 free generations remaining on your starter allowance.</span>
+      </div>
+    </div>
+    <div class="quota-right">
+      <div>
+        <div class="meter" id="quotaMeter"><i id="quotaBar" style="width:100%"></i></div>
+      </div>
+      <button class="price-btn" id="openPricing" type="button">Pro Plan • $3.99/mo</button>
+      <button class="ghost-btn" id="resetDemoQuota" type="button" title="Reset local free trial counter">Reset Trial</button>
+    </div>
+  </div>
+
   <header>
-    <svg width="44" height="56" viewBox="0 0 44 56" aria-hidden="true">
-      <rect x="2" y="2" width="40" height="52" rx="9" fill="#3B2BFF"/>
-      <path d="M17 19l14 9-14 9z" fill="#fff"/>
-      <rect x="10" y="45" width="24" height="3" rx="1.5" fill="#FF4D6D"/>
-    </svg>
+    <div class="logo-box" aria-hidden="true">
+      <svg width="28" height="34" viewBox="0 0 28 34">
+        <path d="M8 7l15 10-15 10z" fill="#fff"/>
+      </svg>
+    </div>
     <div>
-      <h1>ShortsForge</h1>
-      <p>Videonun linkini və mətnini daxil edin, 5–6 yüksək saxlanmalı Shorts klip planı alın.</p>
+      <h1>Shorts<span>Forge</span></h1>
+      <p>Paste a video link, notes, or transcript and generate 5–6 high-retention vertical Shorts concepts, hooks, scripts, and 9:16 clips.</p>
     </div>
   </header>
 
   <div class="layout">
-    <section class="panel" aria-label="Giriş sahələri">
+    <section class="panel" aria-label="Generator inputs">
       <div class="field">
-        <label for="lang">Çıxış dili və üslubu</label>
+        <label for="lang">Output language &amp; tone</label>
         <select id="lang">
-          <option value="az">Azərbaycanca – dinamik, Shorts üslubunda</option>
-          <option value="en">English – punchy Shorts style</option>
+          <option value="en">English – punchy, high-retention Shorts style</option>
+          <option value="az">Azerbaijani – dynamic, energetic Shorts style</option>
         </select>
       </div>
 
       <div class="field">
-        <label for="url">Video linki</label>
+        <label for="url">Video link</label>
         <div class="two">
           <input id="url" type="url" inputmode="url" placeholder="https://..." autocomplete="off">
-          <select id="platform" aria-label="Platforma">
-            <option value="auto">Avtomatik aşkarla</option>
-            <option>YouTube</option><option>TikTok</option><option>Instagram</option>
-            <option>X</option><option>Facebook</option><option>Digər</option>
+          <select id="platform" aria-label="Platform">
+            <option value="auto">Auto-detect</option>
+            <option>YouTube</option>
+            <option>TikTok</option>
+            <option>Instagram</option>
+            <option>X</option>
+            <option>Facebook</option>
+            <option>Other</option>
           </select>
         </div>
-        <p class="note" id="platformHint">Platforma linkdən avtomatik aşkarlanır.</p>
+        <p class="note" id="platformHint">Platform is detected automatically from the URL.</p>
       </div>
 
       <div class="field">
-        <label for="context">Kontekst / xüsusi təlimat</label>
-        <textarea id="context" placeholder="Məs: ən maraqlı və adrenalinli hissələr, hər klip 30–50 saniyə, ilk 3 saniyədə güclü hook, sürətli montaj vurğuları."></textarea>
+        <label for="context">Creative direction / custom prompt</label>
+        <textarea id="context" placeholder="e.g. Fast-paced highlights, 30–50s per Short, scroll-stopping 3s hook, energetic pacing."></textarea>
       </div>
 
       <div class="field">
-        <label for="transcript">Video mətni (transcript) və ya qeydlər</label>
-        <textarea id="transcript" placeholder="Videonun mətnini, vaxt kodları ilə birlikdə yapışdırın və ya əsas hadisə/mövzu qeydlərini yazın."></textarea>
-        <p class="note">Ən dəqiq nəticə üçün videonun transkriptini və ya əsas məqamlarını buraya yapışdırın.</p>
+        <label for="transcript">Video transcript or key notes</label>
+        <textarea id="transcript" placeholder="Paste the video transcript with timestamps or write key scenes, moments, and talking points."></textarea>
+        <p class="note">For best accuracy, paste the transcript or main events and timestamps from your video.</p>
       </div>
 
       <div class="field">
-        <label for="videoFile">Video faylı (klipləri hazırlamaq üçün)</label>
+        <label for="videoFile">Source video file (for 9:16 clip rendering)</label>
         <input id="videoFile" type="file" accept="video/*">
-        <p class="note">Klipləri brauzerdə 9:16 formatında kəsmək üçün lokal video faylı seçə bilərsiniz.</p>
-        <label for="frameMode" style="margin-top:10px">Kadr rejimi</label>
+        <p class="note">Select a local video file to cut and render vertical 9:16 clips directly in your browser.</p>
+        <label for="frameMode" style="margin-top:10px">Framing mode</label>
         <select id="frameMode">
-          <option value="blur">Blur fonla sığdır (9:16)</option>
-          <option value="crop">Mərkəzdən kəs (9:16)</option>
+          <option value="blur">Blurred background fit (9:16)</option>
+          <option value="crop">Center crop (9:16)</option>
         </select>
       </div>
 
-      <button id="generate" type="button">5–6 Shorts Yarat</button>
+      <button id="generate" type="button">Generate 5–6 Shorts</button>
       <div id="status" role="status" aria-live="polite"></div>
     </section>
 
-    <section aria-label="Nəticə">
+    <section aria-label="Generated plan">
       <div class="toolbar">
-        <h2>Shorts planı</h2>
+        <h2>Shorts Blueprint</h2>
         <div class="row">
-          <button id="renderAll" type="button" disabled>Bütün klipləri hazırla</button>
-          <button id="download" type="button" disabled>Planı Yüklə (.txt)</button>
+          <button id="renderAll" type="button" disabled>Render All Clips</button>
+          <button id="download" type="button" disabled>Download Plan (.txt)</button>
         </div>
       </div>
-      <div class="empty" id="empty">Hələ plan yoxdur. Mətni əlavə edin və “5–6 Shorts Yarat” düyməsinə basın.</div>
+      <div class="empty" id="empty">No blueprint yet. Add your video notes or transcript and click “Generate 5–6 Shorts”.</div>
       <div id="results"></div>
     </section>
+  </div>
+</div>
+
+<!-- Upgrade Modal ($3.99/month after 3 free generations) -->
+<div class="modal-backdrop" id="paywallModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h3 id="modalTitle">Unlock ShortsForge Pro</h3>
+    <p id="modalDesc">You have used all 3 free starter generations. Upgrade to ShortsForge Pro for $3.99/month to keep generating Shorts plans and clips.</p>
+    <div class="tier-box">
+      <div class="tier-price">$3.99 <span>/ month</span></div>
+      <ul class="tier-list">
+        <li>First 3 generations are completely free on every new session</li>
+        <li>$3.99/month Pro access for continued Shorts generation</li>
+        <li>9:16 vertical clip rendering &amp; instant `.txt` blueprint export</li>
+      </ul>
+    </div>
+    <div class="modal-actions">
+      <button type="button" id="closeModal">Maybe Later</button>
+      <button type="button" class="primary-solid" id="activatePro">Activate Pro ($3.99/mo)</button>
+    </div>
   </div>
 </div>
 
@@ -158,13 +368,46 @@ button:disabled{opacity:.55;cursor:not-allowed}
 
   var ENDPOINT = '/api/generate';
   var LANG_STORE = 'shortsforge_lang';
+  var USED_STORE = 'shortsforge_free_used_v1';
+  var PRO_STORE = 'shortsforge_pro_active_v1';
+  var FREE_LIMIT = 3;
   var MAX_INPUT = 120000;
 
   var LBL = {
-    az: { plan: 'ShortsForge planı', time: 'Vaxt aralığı', hook: 'Hook (ilk 3 saniyə)', script: 'Ssenari', edit: 'Montaj qeydi',
-          copy: 'Kopyala', copied: 'Kopyalandı', fail: 'Kopyalanmadı', platform: 'Platforma', link: 'Link', date: 'Tarix' },
-    en: { plan: 'ShortsForge plan', time: 'Time range', hook: 'Hook (first 3 seconds)', script: 'Script', edit: 'Editing note',
-          copy: 'Copy', copied: 'Copied', fail: 'Copy failed', platform: 'Platform', link: 'Link', date: 'Date' }
+    en: {
+      plan: 'ShortsForge Blueprint',
+      time: 'Timestamp range',
+      hook: '3-Second Hook',
+      script: 'Script & Voiceover',
+      edit: 'Editing & Pacing Note',
+      copy: 'Copy',
+      copied: 'Copied',
+      fail: 'Copy failed',
+      platform: 'Platform',
+      link: 'Link',
+      date: 'Date',
+      renderBtn: 'Render 9:16 Clip',
+      noTime: 'Could not parse timestamp range',
+      rendering: 'Rendering clip in browser — keep this tab open...',
+      downloadClip: 'Download Clip'
+    },
+    az: {
+      plan: 'ShortsForge planı',
+      time: 'Vaxt aralığı',
+      hook: 'Hook (ilk 3 saniyə)',
+      script: 'Ssenari',
+      edit: 'Montaj qeydi',
+      copy: 'Kopyala',
+      copied: 'Kopyalandı',
+      fail: 'Kopyalanmadı',
+      platform: 'Platforma',
+      link: 'Link',
+      date: 'Tarix',
+      renderBtn: '9:16 Klipi Hazırla',
+      noTime: 'Vaxt aralığı oxunmadı',
+      rendering: 'Klip brauzerdə hazırlanır, vərəqi açıq saxlayın...',
+      downloadClip: 'Klipi Yüklə'
+    }
   };
 
   var $ = function (id) { return document.getElementById(id); };
@@ -177,7 +420,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 
   var shorts = [];
   var videoFile = null, videoURL = '', cardRefs = [], busy = false;
-  var meta = { lang: 'az', platform: '', url: '' };
+  var meta = { lang: 'en', platform: '', url: '' };
 
   function setStatus(msg, type) {
     var s = $('status');
@@ -189,8 +432,67 @@ button:disabled{opacity:.55;cursor:not-allowed}
     try {
       if (get) return localStorage.getItem(key);
       localStorage.setItem(key, val);
-    } catch (e) { console.error('localStorage xətası:', e); }
+    } catch (e) { console.error('Storage error:', e); }
     return null;
+  }
+
+  function getUsedCount() {
+    var n = Number(store(true, USED_STORE) || 0);
+    return Number.isFinite(n) && n >= 0 ? Math.min(FREE_LIMIT, Math.floor(n)) : 0;
+  }
+
+  function setUsedCount(n) {
+    store(false, USED_STORE, String(Math.max(0, Math.floor(n))));
+  }
+
+  function isPro() {
+    return store(true, PRO_STORE) === '1';
+  }
+
+  function setPro(v) {
+    store(false, PRO_STORE, v ? '1' : '0');
+  }
+
+  function canGenerate() {
+    return isPro() || getUsedCount() < FREE_LIMIT;
+  }
+
+  function updateQuotaUI() {
+    var pro = isPro();
+    var used = getUsedCount();
+    var left = Math.max(0, FREE_LIMIT - used);
+    var badge = $('planBadge');
+    var title = $('quotaTitle');
+    var detail = $('quotaDetail');
+    var bar = $('quotaBar');
+    var meter = $('quotaMeter');
+    var openBtn = $('openPricing');
+
+    if (pro) {
+      badge.textContent = 'PRO • $3.99/MO';
+      title.textContent = 'ShortsForge Pro Active ($3.99/month)';
+      detail.textContent = 'Unlimited generation enabled after your 3 free starter runs.';
+      bar.style.width = '100%';
+      meter.classList.add('pro');
+      openBtn.textContent = 'Pro Active ($3.99/mo)';
+    } else {
+      badge.textContent = 'FREE STARTER';
+      title.textContent = 'First 3 generations free • $3.99/month after';
+      detail.textContent = left > 0
+        ? (left + ' of ' + FREE_LIMIT + ' free generations remaining (' + used + '/' + FREE_LIMIT + ' used).')
+        : ('Free limit reached (' + FREE_LIMIT + '/' + FREE_LIMIT + ' used). Upgrade to $3.99/month to continue.');
+      bar.style.width = Math.round((left / FREE_LIMIT) * 100) + '%';
+      meter.classList.remove('pro');
+      openBtn.textContent = 'Upgrade • $3.99/mo';
+    }
+  }
+
+  function openPaywall() {
+    $('paywallModal').hidden = false;
+  }
+
+  function closePaywall() {
+    $('paywallModal').hidden = true;
   }
 
   function detectPlatform(raw) {
@@ -198,13 +500,13 @@ button:disabled{opacity:.55;cursor:not-allowed}
     if (!raw) return null;
     var host;
     try { host = new URL(/^https?:\/\//i.test(raw) ? raw : 'https://' + raw).hostname.toLowerCase(); }
-    catch (e) { return 'Digər'; }
+    catch (e) { return 'Other'; }
     if (/(^|\.)(youtube\.com|youtu\.be)$/.test(host)) return 'YouTube';
     if (/(^|\.)tiktok\.com$/.test(host)) return 'TikTok';
     if (/(^|\.)(instagram\.com|instagr\.am)$/.test(host)) return 'Instagram';
     if (/(^|\.)(x\.com|twitter\.com|t\.co)$/.test(host)) return 'X';
     if (/(^|\.)(facebook\.com|fb\.watch|fb\.com)$/.test(host)) return 'Facebook';
-    return 'Digər';
+    return 'Other';
   }
 
   function effectivePlatform() {
@@ -214,9 +516,9 @@ button:disabled{opacity:.55;cursor:not-allowed}
 
   function updateHint() {
     var sel = $('platform').value, hint = $('platformHint');
-    if (sel !== 'auto') { hint.textContent = 'Platforma əl ilə seçilib: ' + sel; return; }
+    if (sel !== 'auto') { hint.textContent = 'Selected manually: ' + sel; return; }
     var d = detectPlatform($('url').value);
-    hint.textContent = d ? 'Aşkarlandı: ' + d : 'Platforma linkdən avtomatik aşkarlanır.';
+    hint.textContent = d ? 'Detected platform: ' + d : 'Platform is detected automatically from the URL.';
   }
 
   function buildPrompt(o) {
@@ -238,7 +540,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
       '- Optimize for the platform: ' + (o.platform || 'general short-form video') + '.',
       '- Write all values in ' + outLang + '. Keep the JSON keys in English exactly as given.',
       '',
-      'Output: ONLY a JSON array, no markdown, no commentary, in this shape:',
+      'Output: ONLY a valid JSON array, no markdown fences, no extra text, in this exact shape:',
       '[{"number":1,"title":"...","time_range":"...","hook":"...","script":"...","editing_note":"..."}]',
       '',
       'Video link: ' + (o.url || '(not provided)'),
@@ -251,14 +553,14 @@ button:disabled{opacity:.55;cursor:not-allowed}
 
   function extractText(data) {
     if (data && data.promptFeedback && data.promptFeedback.blockReason) {
-      throw new Error('Sorğu model tərəfindən bloklandı (' + data.promptFeedback.blockReason + ').');
+      throw new Error('Request blocked by model (' + data.promptFeedback.blockReason + ').');
     }
     var c = data && data.candidates && data.candidates[0];
-    if (!c) throw new Error('Modeldən cavab gəlmədi.');
+    if (!c) throw new Error('No response returned by model.');
     var parts = (c.content && c.content.parts) || [];
     var text = parts.filter(function (p) { return typeof p.text === 'string' && !p.thought; })
                     .map(function (p) { return p.text; }).join('').trim();
-    if (!text) throw new Error('Model boş cavab qaytardı.');
+    if (!text) throw new Error('Model returned an empty response.');
     return text;
   }
 
@@ -269,6 +571,32 @@ button:disabled{opacity:.55;cursor:not-allowed}
     if (Array.isArray(v)) return v.map(str).join('\n');
     if (typeof v === 'object') return JSON.stringify(v);
     return String(v).trim();
+  }
+
+  function extractCompleteObjects(raw) {
+    var out = [];
+    var depth = 0, start = -1, inStr = false, esc = false;
+    for (var i = 0; i < raw.length; i++) {
+      var ch = raw[i];
+      if (esc) { esc = false; continue; }
+      if (ch === '\\' && inStr) { esc = true; continue; }
+      if (ch === '"') { inStr = !inStr; continue; }
+      if (inStr) continue;
+      if (ch === '{') {
+        if (depth === 0) start = i;
+        depth++;
+      } else if (ch === '}') {
+        depth--;
+        if (depth === 0 && start >= 0) {
+          var parsed = tryParse(raw.slice(start, i + 1));
+          if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+            out.push(parsed);
+          }
+          start = -1;
+        }
+      }
+    }
+    return out;
   }
 
   function parseShorts(text) {
@@ -282,13 +610,25 @@ button:disabled{opacity:.55;cursor:not-allowed}
       var i = s.indexOf('{'), j = s.lastIndexOf('}');
       if (i >= 0 && j > i) obj = tryParse(s.slice(i, j + 1));
     }
-    if (obj === undefined) throw new Error('Cavabı JSON kimi oxumaq mümkün olmadı.');
-    var arr = Array.isArray(obj) ? obj : (obj.shorts || obj.clips || obj.items || Object.keys(obj).map(function (k) { return obj[k]; }).find(Array.isArray));
-    if (!Array.isArray(arr) || !arr.length) throw new Error('JSON-da Shorts siyahısı tapılmadı.');
-    return arr.slice(0, 6).map(function (x, i) {
+
+    var arr = null;
+    if (obj !== undefined) {
+      arr = Array.isArray(obj)
+        ? obj
+        : (obj.shorts || obj.clips || obj.items || Object.keys(obj).map(function (k) { return obj[k]; }).find(Array.isArray));
+    }
+    if (!Array.isArray(arr) || !arr.length) {
+      var recovered = extractCompleteObjects(s);
+      if (recovered.length) arr = recovered;
+    }
+    if (!Array.isArray(arr) || !arr.length) {
+      throw new Error('Could not parse response as JSON.');
+    }
+
+    return arr.slice(0, 6).map(function (x, idx) {
       x = x || {};
       return {
-        number: Number(x.number) || i + 1,
+        number: Number(x.number) || idx + 1,
         title: str(x.title),
         time_range: str(x.time_range),
         hook: str(x.hook),
@@ -320,7 +660,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
     document.body.appendChild(ta);
     ta.select();
     var ok = false;
-    try { ok = document.execCommand('copy'); } catch (e) { console.error('Kopyalama xətası:', e); }
+    try { ok = document.execCommand('copy'); } catch (e) { console.error('Copy error:', e); }
     document.body.removeChild(ta);
     return ok;
   }
@@ -346,7 +686,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
   }
 
   function render() {
-    var box = $('results'), L = LBL[meta.lang];
+    var box = $('results'), L = LBL[meta.lang] || LBL.en;
     box.textContent = '';
     $('empty').hidden = shorts.length > 0;
     $('download').disabled = shorts.length === 0;
@@ -366,10 +706,10 @@ button:disabled{opacity:.55;cursor:not-allowed}
       var cp = el('button', '', L.copy);
       cp.type = 'button';
       cp.addEventListener('click', function () { copyText(fmt(s, L), cp, L); });
-      var mk = el('button', '', 'Videonu hazırla');
+      var mk = el('button', '', L.renderBtn);
       mk.type = 'button';
       mk.disabled = !videoFile || busy;
-      mk.title = videoFile ? '' : 'Əvvəlcə video faylı seçin';
+      mk.title = videoFile ? '' : 'Select a video file first';
       var clip = el('div', 'clip');
       var ref = { s: s, mk: mk, clip: clip };
       cardRefs.push(ref);
@@ -384,7 +724,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 
   function downloadPlan() {
     if (!shorts.length) return;
-    var L = LBL[meta.lang], d = new Date();
+    var L = LBL[meta.lang] || LBL.en, d = new Date();
     var head = [
       L.plan,
       L.platform + ': ' + (meta.platform || '—'),
@@ -408,6 +748,11 @@ button:disabled{opacity:.55;cursor:not-allowed}
   async function generate() {
     var btn = $('generate');
     try {
+      if (!canGenerate()) {
+        openPaywall();
+        throw new Error('Free limit reached (3/3 used). Upgrade to $3.99/month to continue.');
+      }
+
       var url = $('url').value.trim();
       var context = $('context').value.trim();
       var transcript = $('transcript').value.trim();
@@ -415,12 +760,12 @@ button:disabled{opacity:.55;cursor:not-allowed}
       var platform = effectivePlatform();
 
       if (!url && !transcript && !context) {
-        throw new Error('Video linki, mətni və ya kontekst daxil edin.');
+        throw new Error('Please enter a video link, transcript/notes, or creative direction.');
       }
       if (transcript.length > MAX_INPUT) transcript = transcript.slice(0, MAX_INPUT);
 
       btn.disabled = true;
-      setStatus('Sorğu göndərilir...', 'info');
+      setStatus('Generating Shorts blueprint...', 'info');
 
       var promptText = buildPrompt({ lang: lang, platform: platform, url: url, context: context, transcript: transcript });
       var res = await fetch(ENDPOINT, {
@@ -436,24 +781,30 @@ button:disabled{opacity:.55;cursor:not-allowed}
       var data = tryParse(raw);
       if (!res.ok) {
         var msg = (data && data.error && data.error.message) || (data && data.error) || raw.slice(0, 300) || res.statusText;
-        throw new Error('Server xətası (' + res.status + '): ' + msg);
+        throw new Error('Server error (' + res.status + '): ' + msg);
       }
-      if (data === undefined) throw new Error('Server cavabı oxuna bilmədi.');
+      if (data === undefined) throw new Error('Could not parse server response.');
 
       var list = parseShorts(extractText(data));
       shorts = list;
       meta = { lang: lang, platform: platform, url: url };
+
+      if (!isPro()) {
+        setUsedCount(getUsedCount() + 1);
+        updateQuotaUI();
+      }
+
       render();
-      setStatus(list.length + ' Shorts ideyası hazırdır.', 'ok');
+      setStatus(list.length + ' Shorts concepts ready.', 'ok');
     } catch (err) {
-      console.error('ShortsForge xətası:', err);
-      setStatus('Xəta: ' + ((err && err.message) || String(err)), 'error');
+      console.error('ShortsForge error:', err);
+      setStatus('Error: ' + ((err && err.message) || String(err)), 'error');
     } finally {
       btn.disabled = false;
     }
   }
 
-  /* ---------- Klip render (brauzerdə: canvas + MediaRecorder) ---------- */
+  /* ---------- Browser 9:16 Clip Renderer ---------- */
   function toSec(t) { return t.split(':').reduce(function (a, b) { return a * 60 + Number(b); }, 0); }
 
   function parseRanges(t) {
@@ -479,7 +830,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
     var vw = v.videoWidth, vh = v.videoHeight;
     if (!vw || !vh) return;
     var cover = Math.max(W / vw, H / vh);
-    ctx.fillStyle = '#000';
+    ctx.fillStyle = '#07132A';
     ctx.fillRect(0, 0, W, H);
     if (mode === 'crop') {
       ctx.drawImage(v, (W - vw * cover) / 2, (H - vh * cover) / 2, vw * cover, vh * cover);
@@ -492,11 +843,11 @@ button:disabled{opacity:.55;cursor:not-allowed}
       ctx.drawImage(v, (W - vw * f) / 2, (H - vh * f) / 2, vw * f, vh * f);
     }
     if (hook && t < 3) {
-      ctx.font = '800 46px system-ui, "Segoe UI", Arial, sans-serif';
+      ctx.font = '800 44px system-ui, "Segoe UI", Arial, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'top';
-      var lines = wrapLines(ctx, hook, W - 120).slice(0, 4), lh = 58, y = 150;
-      ctx.fillStyle = 'rgba(20,24,43,.78)';
+      var lines = wrapLines(ctx, hook, W - 120).slice(0, 4), lh = 56, y = 150;
+      ctx.fillStyle = 'rgba(7,19,42,.82)';
       ctx.fillRect(40, y, W - 80, lines.length * lh + 36);
       ctx.fillStyle = '#fff';
       lines.forEach(function (ln, i) { ctx.fillText(ln, W / 2, y + 18 + i * lh); });
@@ -508,11 +859,11 @@ button:disabled{opacity:.55;cursor:not-allowed}
     v.src = src; v.playsInline = true; v.preload = 'auto';
     await new Promise(function (ok, bad) {
       v.onloadedmetadata = ok;
-      v.onerror = function () { bad(new Error('Video faylı açıla bilmədi.')); };
+      v.onerror = function () { bad(new Error('Could not open video file.')); };
     });
     var segs = ranges.map(function (r) { return { start: r.start, end: Math.min(r.end, v.duration) }; })
       .filter(function (r) { return r.start < v.duration && r.end > r.start; });
-    if (!segs.length) throw new Error('Vaxt aralıqları video müddətindən kənardadır.');
+    if (!segs.length) throw new Error('Timestamps are outside the video duration.');
     var total = segs.reduce(function (a, r) { return a + (r.end - r.start); }, 0);
     var seek = function (t) {
       return new Promise(function (ok) {
@@ -534,7 +885,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
     dest.stream.getAudioTracks().forEach(function (t) { stream.addTrack(t); });
     var mime = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm']
       .find(function (m) { return window.MediaRecorder && MediaRecorder.isTypeSupported(m); });
-    if (!mime) throw new Error('Brauzer video yazmağı dəstəkləmir.');
+    if (!mime) throw new Error('MediaRecorder is not supported in this browser.');
 
     var rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 5000000 }), chunks = [];
     rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
@@ -568,29 +919,30 @@ button:disabled{opacity:.55;cursor:not-allowed}
   }
 
   async function makeClip(ref) {
+    var L = LBL[meta.lang] || LBL.en;
     var s = ref.s, clip = ref.clip;
     clip.textContent = '';
     var ranges = parseRanges(s.time_range);
     if (!ranges.length) {
-      clip.appendChild(el('p', 'msg', 'Vaxt aralığı oxunmadı (' + (s.time_range || 'boş') + ').'));
+      clip.appendChild(el('p', 'msg', L.noTime + ' (' + (s.time_range || 'empty') + ').'));
       return;
     }
     var bar = document.createElement('progress');
     bar.max = 1; bar.value = 0;
     clip.appendChild(bar);
-    clip.appendChild(el('p', 'msg', 'Klip hazırlanır, tabı açıq saxlayın...'));
+    clip.appendChild(el('p', 'msg', L.rendering));
     try {
       var out = await renderClip(videoURL, ranges, s.hook, $('frameMode').value, function (p) { bar.value = p; });
       var url = URL.createObjectURL(out.blob);
       clip.textContent = '';
       var pv = document.createElement('video');
       pv.src = url; pv.controls = true; pv.playsInline = true;
-      var a = el('a', '', 'Klipi yüklə (' + out.ext + ')');
+      var a = el('a', '', L.downloadClip + ' (.' + out.ext + ')');
       a.href = url; a.download = 'short-' + s.number + '.' + out.ext;
       clip.appendChild(pv); clip.appendChild(a);
     } catch (err) {
       clip.textContent = '';
-      clip.appendChild(el('p', 'msg', 'Xəta: ' + ((err && err.message) || err)));
+      clip.appendChild(el('p', 'msg', 'Error: ' + ((err && err.message) || err)));
     }
   }
 
@@ -611,12 +963,12 @@ button:disabled{opacity:.55;cursor:not-allowed}
     setBusy(true);
     try {
       for (var i = 0; i < cardRefs.length; i++) {
-        setStatus('Klip ' + (i + 1) + '/' + cardRefs.length + ' hazırlanır...', 'info');
+        setStatus('Rendering clip ' + (i + 1) + ' of ' + cardRefs.length + '...', 'info');
         await makeClip(cardRefs[i]);
       }
-      setStatus('Klipləri hazırlama bitdi.', 'ok');
+      setStatus('All clips rendered.', 'ok');
     } catch (err) {
-      setStatus('Xəta: ' + ((err && err.message) || err), 'error');
+      setStatus('Error: ' + ((err && err.message) || err), 'error');
     } finally {
       setBusy(false);
     }
@@ -625,20 +977,46 @@ button:disabled{opacity:.55;cursor:not-allowed}
   var savedLang = store(true, LANG_STORE);
   if (savedLang && LBL[savedLang]) $('lang').value = savedLang;
 
-  $('lang').addEventListener('change', function () { store(false, LANG_STORE, this.value); });
+  $('lang').addEventListener('change', function () {
+    store(false, LANG_STORE, this.value);
+    if (shorts.length) {
+      meta.lang = this.value;
+      render();
+    }
+  });
   $('url').addEventListener('input', updateHint);
   $('platform').addEventListener('change', updateHint);
   $('generate').addEventListener('click', generate);
   $('download').addEventListener('click', downloadPlan);
   $('renderAll').addEventListener('click', runAll);
+
+  $('openPricing').addEventListener('click', openPaywall);
+  $('closeModal').addEventListener('click', closePaywall);
+  $('paywallModal').addEventListener('click', function (e) {
+    if (e.target === $('paywallModal')) closePaywall();
+  });
+  $('activatePro').addEventListener('click', function () {
+    setPro(true);
+    updateQuotaUI();
+    closePaywall();
+    setStatus('ShortsForge Pro ($3.99/month) activated.', 'ok');
+  });
+  $('resetDemoQuota').addEventListener('click', function () {
+    setUsedCount(0);
+    setPro(false);
+    updateQuotaUI();
+    setStatus('Starter allowance reset: 3 free generations available.', 'info');
+  });
+
   $('videoFile').addEventListener('change', function () {
     if (videoURL) URL.revokeObjectURL(videoURL);
     videoFile = (this.files && this.files[0]) || null;
     videoURL = videoFile ? URL.createObjectURL(videoFile) : '';
     setBusy(busy);
-    if (videoFile) setStatus('Video seçildi: ' + videoFile.name, 'ok');
+    if (videoFile) setStatus('Video loaded: ' + videoFile.name, 'ok');
   });
 
+  updateQuotaUI();
   updateHint();
   render();
 })();
