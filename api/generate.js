@@ -7,14 +7,16 @@ const DEFAULT_GEMINI_MODEL = 'gemini-3.5-flash-lite';
 const FALLBACK_GEMINI_MODEL = 'gemini-omni-1.2-flash';
 const GEMINI_API_BASE = 'https://generativelanguage.googleapis.com/v1beta/models';
 
-const IMAGE_MODELS = [
+const GEMINI_IMAGE_MODELS = [
   'gemini-2.5-flash-image',
   'gemini-2.0-flash-exp-image-generation'
 ];
 
+const IMAGEN_MODEL = 'imagen-3.0-generate-002';
+
 function wantsImageGeneration(promptText) {
   const t = String(promptText || '').toLowerCase();
-  return /\b(şəkil\s*(hazırla|çək|yarat|ver|düzəlt|dəyiş)|foto\s*(hazırla|çək|yarat|ver|dəyiş)|draw|generate\s*(an?\s*)?image|create\s*(an?\s*)?image|make\s*(an?\s*)?image|picture|illustration|art|restyle\s*image|edit\s*image)\b/i.test(
+  return /(şəkil|sekil|foto|rəsm|resm|çək|cek|yarat|hazırla.*şəkil|hazirla.*sekil|draw|generate\s*(an?\s*)?image|create\s*(an?\s*)?image|make\s*(an?\s*)?image|picture|illustration|art|restyle\s*image|edit\s*image)/i.test(
     t
   );
 }
@@ -24,7 +26,9 @@ function extractUserRequestText(cleanContents) {
     const parts = cleanContents[i]?.parts || [];
     for (let j = 0; j < parts.length; j++) {
       if (typeof parts[j]?.text === 'string') {
-        const match = parts[j].text.match(/User request:\s*([\s\S]*?)(\nSelected file:|\nNotes \/ context:|$)/i);
+        const match = parts[j].text.match(
+          /User request:\s*([\s\S]*?)(\nSelected file:|\nNotes \/ context:|$)/i
+        );
         if (match && match[1] && match[1].trim()) {
           return match[1].trim();
         }
@@ -89,7 +93,10 @@ async function verifySupabaseUser(token, supabaseUrl, serviceOrAnonKey) {
   }
 
   if (!res.ok || !data || !data.id) {
-    return { user: null, error: data?.msg || data?.error_description || 'Invalid session token.' };
+    return {
+      user: null,
+      error: data?.msg || data?.error_description || 'Invalid session token.'
+    };
   }
 
   return { user: data, error: null };
@@ -210,9 +217,48 @@ function extractInlineImageFromResponse(geminiData) {
   return null;
 }
 
+async function tryImagenPredict(promptText, apiKey) {
+  const res = await fetch(
+    `${GEMINI_API_BASE}/${encodeURIComponent(IMAGEN_MODEL)}:predict?key=${encodeURIComponent(apiKey)}`,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        instances: [{ prompt: promptText }],
+        parameters: { sampleCount: 1 }
+      })
+    }
+  );
+
+  const raw = await res.text();
+  let parsed = null;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    parsed = null;
+  }
+
+  if (!res.ok) {
+    throw new Error(parsed?.error?.message || raw || `Imagen HTTP ${res.status}`);
+  }
+
+  const pred = parsed?.predictions?.[0];
+  const b64 = pred?.bytesBase64Encoded || pred?.b64_json || '';
+  if (!b64) {
+    throw new Error('Imagen returned no image bytes.');
+  }
+
+  return {
+    mimeType: pred?.mimeType || 'image/png',
+    base64: b64,
+    imageModel: IMAGEN_MODEL
+  };
+}
+
 async function tryGenerateImage(cleanContents, apiKey) {
   const userRequest = extractUserRequestText(cleanContents);
   const imageParts = [];
+  const errors = [];
 
   if (userRequest) {
     imageParts.push({ text: userRequest });
@@ -221,16 +267,21 @@ async function tryGenerateImage(cleanContents, apiKey) {
   for (let i = 0; i < cleanContents.length; i++) {
     const parts = cleanContents[i]?.parts || [];
     for (let j = 0; j < parts.length; j++) {
-      if (parts[j]?.inlineData?.data && String(parts[j].inlineData.mimeType || '').startsWith('image/')) {
+      if (
+        parts[j]?.inlineData?.data &&
+        String(parts[j].inlineData.mimeType || '').startsWith('image/')
+      ) {
         imageParts.push({ inlineData: parts[j].inlineData });
       }
     }
   }
 
-  if (!imageParts.length) return null;
+  if (!imageParts.length) {
+    return { image: null, error: 'No image prompt found.' };
+  }
 
-  for (let i = 0; i < IMAGE_MODELS.length; i++) {
-    const modelName = IMAGE_MODELS[i];
+  for (let i = 0; i < GEMINI_IMAGE_MODELS.length; i++) {
+    const modelName = GEMINI_IMAGE_MODELS[i];
     try {
       const imgRes = await fetch(
         `${GEMINI_API_BASE}/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(apiKey)}`,
@@ -246,18 +297,40 @@ async function tryGenerateImage(cleanContents, apiKey) {
         }
       );
 
-      if (!imgRes.ok) continue;
-      const imgData = await imgRes.json();
+      const raw = await imgRes.text();
+      let imgData = null;
+      try {
+        imgData = JSON.parse(raw);
+      } catch {
+        imgData = null;
+      }
+
+      if (!imgRes.ok) {
+        errors.push(`${modelName}: ${imgData?.error?.message || raw || imgRes.status}`);
+        continue;
+      }
+
       const found = extractInlineImageFromResponse(imgData);
       if (found) {
-        return { ...found, imageModel: modelName };
+        return { image: { ...found, imageModel: modelName }, error: null };
       }
-    } catch {
-      // Try next image model
+
+      errors.push(`${modelName}: no image part returned`);
+    } catch (e) {
+      errors.push(`${modelName}: ${e?.message || 'request error'}`);
     }
   }
 
-  return null;
+  if (userRequest) {
+    try {
+      const imagenRes = await tryImagenPredict(userRequest, apiKey);
+      return { image: imagenRes, error: null };
+    } catch (e) {
+      errors.push(`${IMAGEN_MODEL}: ${e?.message || 'predict error'}`);
+    }
+  }
+
+  return { image: null, error: errors.join(' | ') };
 }
 
 export default async function handler(req, res) {
@@ -342,8 +415,11 @@ export default async function handler(req, res) {
 
     const userReq = extractUserRequestText(cleanContents) || String(body.editInstruction || '');
     let generatedImage = null;
+    let imageError = null;
     if (wantsImageGeneration(userReq)) {
-      generatedImage = await tryGenerateImage(cleanContents, geminiKey);
+      const imgResult = await tryGenerateImage(cleanContents, geminiKey);
+      generatedImage = imgResult.image;
+      imageError = imgResult.error;
     }
 
     const requestedModel = typeof body.model === 'string' ? body.model.trim() : '';
@@ -361,6 +437,7 @@ export default async function handler(req, res) {
     return res.status(200).json({
       ...geminiData,
       generatedImage: generatedImage,
+      imageError: imageError,
       usage: usagePayload,
       modelUsed
     });
