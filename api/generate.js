@@ -4,6 +4,7 @@ const ALLOWED_GEMINI_MODELS = new Set([
 ]);
 
 const DEFAULT_GEMINI_MODEL = 'gemini-3.5-flash-lite';
+const FALLBACK_GEMINI_MODEL = 'gemini-omni-1.2-flash';
 const OPENAI_MODEL = 'gpt-4o-mini';
 const GEMINI_API_BASE = 'https://generativelanguage.googleapis.com/v1beta/models';
 const OPENAI_CHAT_URL = 'https://api.openai.com/v1/chat/completions';
@@ -31,32 +32,32 @@ function detectIntent(payload) {
       intent: 'speed_adjustment',
       provider: 'gemini',
       selectedModel: DEFAULT_GEMINI_MODEL,
-      executionEngine: 'browser_canvas_playback',
+      executionEngine: 'gemini_and_browser_canvas',
       suggestedSpeed: wantsSpeed ? 1.75 : wantsSlow ? 0.65 : 1.0,
       reason:
-        'Detected playback speed modification request; routing to structured plan + browser frame/speed engine.'
+        'Gemini tailored the plan for your request and prepared browser speed/frame settings.'
     };
   }
 
   if (wantsVisualAiEdit || payload.mode === 'video_editor') {
     return {
       intent: 'ai_video_edit',
-      provider: 'openai',
-      selectedModel: OPENAI_MODEL,
-      executionEngine: 'ai_visual_director',
+      provider: 'gemini',
+      selectedModel: DEFAULT_GEMINI_MODEL,
+      executionEngine: 'gemini_director',
       suggestedSpeed: 1.0,
       reason:
-        'Detected visual/scene editing request; routing to OpenAI editing director with Gemini fallback.'
+        'Gemini generated editing & creative direction tailored to your request.'
     };
   }
 
   return {
-    intent: 'shorts_blueprint',
+    intent: 'tailored_ai_task',
     provider: 'gemini',
     selectedModel: DEFAULT_GEMINI_MODEL,
-    executionEngine: 'shorts_planner',
+    executionEngine: 'gemini_workspace',
     suggestedSpeed: 1.0,
-    reason: 'Detected Shorts planning/script request; routing to Shorts blueprint model.'
+    reason: 'Gemini tailored the response specifically to your request and notes.'
   };
 }
 
@@ -185,7 +186,13 @@ async function callOpenAI(promptText, apiKey) {
   };
 }
 
-async function callGemini(model, body, apiKey) {
+function isTransientDemandError(message) {
+  return /high demand|overloaded|temporarily unavailable|try again later|503|429/i.test(
+    String(message || '')
+  );
+}
+
+async function callGeminiOnce(model, body, apiKey) {
   const upstreamPayload = {
     contents: body.contents || [],
     generationConfig: body.generationConfig || {
@@ -216,6 +223,28 @@ async function callGemini(model, body, apiKey) {
   }
 
   return parsed;
+}
+
+async function callGeminiWithFallback(primaryModel, body, apiKey) {
+  const modelsToTry = [primaryModel];
+  if (FALLBACK_GEMINI_MODEL !== primaryModel) {
+    modelsToTry.push(FALLBACK_GEMINI_MODEL);
+  }
+
+  let lastErr = null;
+  for (let i = 0; i < modelsToTry.length; i++) {
+    const m = modelsToTry[i];
+    try {
+      const data = await callGeminiOnce(m, body, apiKey);
+      return { data, modelUsed: m };
+    } catch (err) {
+      lastErr = err;
+      if (!isTransientDemandError(err?.message) || i === modelsToTry.length - 1) {
+        throw err;
+      }
+    }
+  }
+  throw lastErr || new Error('Gemini request failed');
 }
 
 export default async function handler(req, res) {
@@ -296,49 +325,54 @@ export default async function handler(req, res) {
       isSubscribed: Boolean(credit.is_sub)
     };
 
-    if (routing.provider === 'openai' && openaiKey && promptText) {
+    if (geminiKey) {
       try {
+        const requestedModel = typeof body.model === 'string' ? body.model.trim() : '';
+        const primaryGeminiModel = ALLOWED_GEMINI_MODELS.has(requestedModel)
+          ? requestedModel
+          : DEFAULT_GEMINI_MODEL;
+
+        const { data: geminiData, modelUsed } = await callGeminiWithFallback(
+          primaryGeminiModel,
+          body,
+          geminiKey
+        );
+        return res.status(200).json({
+          ...geminiData,
+          usage: usagePayload,
+          routing: {
+            ...routing,
+            providerUsed: 'gemini',
+            selectedModel: modelUsed
+          }
+        });
+      } catch (geminiErr) {
+        if (!openaiKey || !promptText) {
+          throw geminiErr;
+        }
         const openaiData = await callOpenAI(promptText, openaiKey);
         return res.status(200).json({
           ...openaiData,
           usage: usagePayload,
           routing: {
             ...routing,
-            providerUsed: 'openai'
+            providerUsed: 'openai',
+            selectedModel: OPENAI_MODEL,
+            reason:
+              'Gemini was temporarily busy, so OpenAI generated your tailored response.'
           }
         });
-      } catch (openaiErr) {
-        if (!geminiKey) {
-          return res.status(502).json({
-            error: openaiErr?.message || 'OpenAI request failed',
-            usage: usagePayload,
-            routing
-          });
-        }
-        routing.reason =
-          'OpenAI request fell back to Gemini: ' + (openaiErr?.message || 'upstream error');
       }
     }
 
-    if (!geminiKey) {
-      return res.status(500).json({
-        error: 'Server configuration error: GEMINI_API_KEY is missing for fallback.'
-      });
-    }
-
-    const requestedModel = typeof body.model === 'string' ? body.model.trim() : '';
-    const geminiModel = ALLOWED_GEMINI_MODELS.has(requestedModel)
-      ? requestedModel
-      : DEFAULT_GEMINI_MODEL;
-
-    const geminiData = await callGemini(geminiModel, body, geminiKey);
+    const openaiData = await callOpenAI(promptText, openaiKey);
     return res.status(200).json({
-      ...geminiData,
+      ...openaiData,
       usage: usagePayload,
       routing: {
         ...routing,
-        providerUsed: 'gemini',
-        selectedModel: geminiModel
+        providerUsed: 'openai',
+        selectedModel: OPENAI_MODEL
       }
     });
   } catch (err) {

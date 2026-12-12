@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ShortsForge – Viral Shorts &amp; AI Video Editor</title>
+<title>ShortsForge – Gemini AI Workspace &amp; Video Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -113,7 +113,7 @@ header{display:flex;align-items:center;gap:16px;margin-bottom:22px;color:#fff}
 }
 h1{font:800 clamp(28px,4vw,42px)/1.06 var(--head);margin:0;letter-spacing:-.02em;color:#fff}
 h1 span{color:#7AD6FF}
-header p{margin:5px 0 0;color:#D2E4FF;max-width:66ch;font-size:15px}
+header p{margin:5px 0 0;color:#D2E4FF;max-width:72ch;font-size:15px}
 
 /* Grid */
 .layout{display:grid;gap:22px;grid-template-columns:1fr}
@@ -138,8 +138,8 @@ input,select,textarea{
   padding:10.5px 13px;
 }
 textarea{resize:vertical;min-height:84px}
-#editPrompt{min-height:92px}
-#transcript{min-height:155px}
+#editPrompt{min-height:102px}
+#transcript{min-height:145px}
 input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{
   outline:3px solid rgba(25,181,254,0.65);
   border-color:var(--blue);
@@ -359,37 +359,37 @@ button:disabled{opacity:.5;cursor:not-allowed}
     </div>
     <div>
       <h1>Shorts<span>Forge</span></h1>
-      <p>Generate viral vertical Shorts plans or describe what you want done to your uploaded video—the backend automatically routes your request to the right AI &amp; editing engine.</p>
+      <p>Gemini-powered workspace for any AI task—study plans, scripts, summaries, ideas, or video editing blueprints—tailored directly to what the user asks for.</p>
     </div>
   </header>
 
   <div class="layout">
     <section class="panel" aria-label="Studio controls">
       <div class="field">
-        <label for="workflowMode">Workflow</label>
+        <label for="workflowMode">AI task focus</label>
         <select id="workflowMode">
-          <option value="auto">Auto-detect from description (Shorts + Video Edit)</option>
-          <option value="shorts">Shorts Blueprint &amp; Clips</option>
-          <option value="video_editor">AI Video Editor (Speed, Restyle, Scene Edit)</option>
+          <option value="auto">Any AI Task (Gemini adapts to your request)</option>
+          <option value="shorts">Shorts Blueprint &amp; Video Clips</option>
+          <option value="video_editor">Video Edit &amp; Speed Direction</option>
         </select>
       </div>
 
       <div class="field">
         <label for="lang">Output language &amp; style</label>
         <select id="lang">
-          <option value="en">English – punchy, high-retention style</option>
-          <option value="az">Azerbaijani – dynamic, energetic style</option>
+          <option value="en">English – clear, structured, helpful style</option>
+          <option value="az">Azerbaijani – aydın, strukturlu, tələbəyə uyğun üslub</option>
         </select>
       </div>
 
       <div class="field">
-        <label for="editPrompt">What do you want to do with the video?</label>
-        <textarea id="editPrompt" placeholder="Example: Speed up this 15s clip to 1.75x and keep it punchy, OR restyle the scene with dramatic lighting and hooks."></textarea>
-        <p class="note">Backend router checks your instructions (e.g., speed up, restyle/edit, or Shorts plan) and selects the matching model/engine.</p>
+        <label for="editPrompt">What do you want AI to do?</label>
+        <textarea id="editPrompt" placeholder="Write any AI request: study/presentation outline, script, summary, Q&A, brainstorm, or video edit plan tailored to your needs..."></textarea>
+        <p class="note">Powered by Gemini: describe any task you want AI to do, and it will generate output tailored to your prompt.</p>
       </div>
 
       <div class="field">
-        <label for="url">Video link &amp; platform</label>
+        <label for="url">Reference link &amp; platform (optional)</label>
         <div class="two">
           <input id="url" type="url" inputmode="url" placeholder="https://..." autocomplete="off">
           <select id="platform" aria-label="Platform">
@@ -406,14 +406,14 @@ button:disabled{opacity:.5;cursor:not-allowed}
       </div>
 
       <div class="field">
-        <label for="transcript">Transcript or scene notes</label>
-        <textarea id="transcript" placeholder="Paste transcript with timestamps or describe what happens in your video (e.g. 00:00-00:15 running/gameplay/demo)."></textarea>
+        <label for="transcript">Notes, topic details, or transcript</label>
+        <textarea id="transcript" placeholder="Paste lecture notes, topic details, timestamps, or context so Gemini tailors the answer to your exact request."></textarea>
       </div>
 
       <div class="field">
-        <label for="videoFile">Upload video file</label>
+        <label for="videoFile">Optional video file (for browser clip/speed render)</label>
         <input id="videoFile" type="file" accept="video/*">
-        <p class="note">Upload a video (e.g., a 15s clip) to render 9:16 output or apply playback speed changes in the browser.</p>
+        <p class="note">Optional: attach a video if you also want to render 9:16 clips or adjust speed in the browser.</p>
         <div class="two" style="margin-top:10px">
           <div>
             <label for="frameMode">Framing mode</label>
@@ -435,27 +435,27 @@ button:disabled{opacity:.5;cursor:not-allowed}
         </div>
       </div>
 
-      <button id="runAction" type="button">Run AI Studio</button>
+      <button id="runAction" type="button">Run Gemini AI</button>
       <div id="status" role="status" aria-live="polite"></div>
     </section>
 
     <section aria-label="Output workspace">
       <div class="router-box" id="routerBox">
         <div class="router-copy">
-          <span class="router-tag" id="routerIntent">Router: Ready</span>
-          <strong id="routerModel" style="margin-left:8px">Awaiting prompt</strong>
-          <div id="routerReason" style="margin-top:4px">Enter a video description or notes to see how the backend routes your edit/Shorts request.</div>
+          <span class="router-tag" id="routerIntent">Gemini AI: Ready</span>
+          <strong id="routerModel" style="margin-left:8px">Awaiting your request</strong>
+          <div id="routerReason" style="margin-top:4px">Write any AI task you need—Gemini will structure the output specifically for your request.</div>
         </div>
       </div>
 
       <div class="toolbar">
-        <h2>Output Blueprint</h2>
+        <h2>AI Output</h2>
         <div class="row">
           <button id="renderAll" type="button" disabled>Render All Clips</button>
-          <button id="download" type="button" disabled>Download Plan (.txt)</button>
+          <button id="download" type="button" disabled>Download Output (.txt)</button>
         </div>
       </div>
-      <div class="empty" id="empty">No output yet. Sign in, add your instructions or notes, and click “Run AI Studio”.</div>
+      <div class="empty" id="empty">No output yet. Sign in, write what you want AI to do, and click “Run Gemini AI”.</div>
       <div id="results"></div>
     </section>
   </div>
@@ -474,15 +474,15 @@ button:disabled{opacity:.5;cursor:not-allowed}
     <div class="legal-grid">
       <article class="policy-box" id="pricing">
         <h3>Pricing</h3>
-        <p>Verified accounts receive 3 free AI generations enforced server-side to prevent abuse. Continued access is offered through the monthly subscription plan ($3.99/month or the price displayed at checkout), processed via Paddle as Merchant of Record.</p>
+        <p>Verified accounts receive 3 free Gemini AI generations enforced server-side to prevent abuse. Continued access is offered through the monthly subscription plan ($3.99/month or the price displayed at checkout), processed via Paddle as Merchant of Record.</p>
       </article>
       <article class="policy-box" id="terms">
         <h3>Terms of Service</h3>
-        <p>ShortsForge assists creators with short-form video blueprints, hooks, scripts, and browser-based clip/speed rendering. You confirm you have rights to any links, notes, transcripts, or media you use, and you review outputs before publishing. Subscriptions renew monthly unless canceled beforehand.</p>
+        <p>ShortsForge provides Gemini-assisted generation for user requests, notes, blueprints, and optional browser-based clip/speed rendering. You confirm you have rights to any links, notes, transcripts, or media you use, and you review outputs before using or publishing them. Subscriptions renew monthly unless canceled beforehand.</p>
       </article>
       <article class="policy-box" id="privacy">
         <h3>Privacy Policy</h3>
-        <p>Account authentication, usage counts, prompts, transcripts, and links are processed to provide your account and generate blueprints. Uploaded videos and rendered clips are handled in your browser. Checkout and tax details are managed by Paddle.</p>
+        <p>Account authentication, usage counts, prompts, notes, transcripts, and links are processed to provide your account and generate AI responses. Uploaded videos and rendered clips are handled in your browser. Checkout and tax details are managed by Paddle.</p>
       </article>
       <article class="policy-box" id="refund">
         <h3>Refund Policy</h3>
@@ -496,7 +496,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <div class="modal-backdrop" id="authModal" hidden role="dialog" aria-modal="true" aria-labelledby="authTitle">
   <div class="modal">
     <h3 id="authTitle">Sign in to ShortsForge</h3>
-    <p>Sign in with Google or create an account with email verification to claim your 3 free server-tracked generations.</p>
+    <p>Sign in with Google or create an account with email verification to claim your 3 free server-tracked Gemini generations.</p>
 
     <button type="button" class="google-btn" id="googleSignInBtn">Continue with Google</button>
 
@@ -527,13 +527,13 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <div class="modal-backdrop" id="subModal" hidden role="dialog" aria-modal="true" aria-labelledby="subTitle">
   <div class="modal">
     <h3 id="subTitle">Upgrade your subscription</h3>
-    <p id="subDesc">Each verified account includes 3 free generations. Upgrade your subscription to continue generating Shorts plans and AI video edits.</p>
+    <p id="subDesc">Each verified account includes 3 free generations. Upgrade your subscription to continue using Gemini AI on ShortsForge.</p>
     <div class="plan-card">
       <div class="plan-price">$3.99 <span>/ month</span></div>
       <ul>
         <li>3 free generations per account tracked on server</li>
-        <li>Shorts planning + AI video editing routing</li>
-        <li>Browser 9:16 clip &amp; speed rendering + .txt export</li>
+        <li>Gemini AI tailored to your custom prompt &amp; notes</li>
+        <li>Optional browser 9:16 clip &amp; speed rendering + .txt export</li>
       </ul>
     </div>
     <div class="modal-actions">
@@ -560,11 +560,11 @@ button:disabled{opacity:.5;cursor:not-allowed}
 
   var LBL = {
     en: {
-      plan: 'ShortsForge Blueprint',
-      time: 'Timestamp range',
-      hook: '3-Second Hook & Edit Goal',
-      script: 'Script / Edit Breakdown',
-      edit: 'AI & Montaging Direction',
+      plan: 'ShortsForge Gemini Output',
+      time: 'Scope / Timeframe',
+      hook: 'Key Focus / Summary',
+      script: 'Tailored AI Response',
+      edit: 'Action & Next Steps',
       copy: 'Copy',
       copied: 'Copied',
       fail: 'Copy failed',
@@ -577,11 +577,11 @@ button:disabled{opacity:.5;cursor:not-allowed}
       downloadClip: 'Download Clip'
     },
     az: {
-      plan: 'ShortsForge planı',
-      time: 'Vaxt aralığı',
-      hook: 'Hook və redaktə hədəfi',
-      script: 'Ssenari / Redaktə planı',
-      edit: 'AI və montaj təlimatı',
+      plan: 'ShortsForge Gemini nəticəsi',
+      time: 'Bölmə / Vaxt aralığı',
+      hook: 'Əsas məğz / Qısa xülasə',
+      script: 'Tələbə uyğun AI cavabı',
+      edit: 'Tətbiq və növbəti addımlar',
       copy: 'Kopyala',
       copied: 'Kopyalandı',
       fail: 'Kopyalanmadı',
@@ -638,7 +638,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
     if (usageState.isSubscribed) {
       $('limitBadge').textContent = 'PLAN: PRO ACTIVE';
       $('limitTitle').textContent = user.email || 'Signed in';
-      $('limitSub').textContent = 'Subscription active • Unlimited AI generations.';
+      $('limitSub').textContent = 'Subscription active • Unlimited Gemini AI generations.';
       $('limitBar').style.width = '100%';
       return;
     }
@@ -808,7 +808,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 
   function applyRoutingBanner(routing) {
     if (!routing) return;
-    $('routerIntent').textContent = 'Intent: ' + (routing.intent || 'shorts_blueprint');
+    $('routerIntent').textContent = 'Gemini Mode: ' + (routing.intent || 'general_ai_task');
     $('routerModel').textContent = 'Model: ' + (routing.selectedModel || 'gemini-3.5-flash-lite') +
       (routing.suggestedSpeed && routing.suggestedSpeed !== 1 ? (' • Speed: ' + routing.suggestedSpeed + 'x') : '');
     $('routerReason').textContent = routing.reason || '';
@@ -823,30 +823,31 @@ button:disabled{opacity:.5;cursor:not-allowed}
 
   function buildPrompt(o) {
     var outLang = o.lang === 'az'
-      ? 'Azerbaijani (clear, energetic, natural)'
-      : 'English (clear, punchy, energetic)';
+      ? 'Azerbaijani (clear, well-structured, accurate, natural)'
+      : 'English (clear, well-structured, helpful, natural)';
     return [
-      'You are an AI short-form video strategist and video editor.',
-      'Analyze the user edit/Shorts instructions and source notes, then produce a structured plan of 1 to 6 items.',
-      'If the user asks to edit/speed up/restyle a video (such as a short clip), adapt the plan to those exact editing instructions.',
-      'If the user wants viral Shorts from longer material, create distinct clips with timestamps.',
+      'You are Gemini, a versatile AI assistant on ShortsForge.',
+      'The user can ask for ANY AI task (such as study/presentation outlines, scripts, summaries, explanations, ideas, plans, or video editing blueprints).',
+      'Always tailor the response directly to what the user requested and the notes/context provided.',
+      'Produce 1 to 6 structured parts/sections that directly fulfill the user request.',
       '',
       'Rules:',
-      '- Use ONLY facts/timestamps present in the notes/transcript. Never invent quotes or timestamps.',
-      '- time_range: use mm:ss-mm:ss if timestamps are given; if none are given for a short clip, use e.g. 00:00-00:15 or describe the segment clearly.',
-      '- hook: opening line or visual focus.',
-      '- script: voiceover / dialogue / action sequence.',
-      '- editing_note: concrete speed, framing, cuts, captions, color/style or AI video edit instructions.',
+      '- Follow the user request accurately and use facts/timestamps from the notes when provided.',
+      '- Do not invent fake quotes or fake timestamps.',
+      '- time_range: use mm:ss-mm:ss if timestamps are relevant, or a short section/step label (e.g., "Part 1", "Overview", "00:00-00:15").',
+      '- hook: concise summary or core point for this section.',
+      '- script: main tailored answer, explanation, script, or content for this section.',
+      '- editing_note: practical tips, formatting, or video/execution notes if applicable.',
       '- Write all values in ' + outLang + '. Keep JSON keys exact.',
       '',
       'Output ONLY a valid JSON array in this exact shape:',
       '[{"number":1,"title":"...","time_range":"...","hook":"...","script":"...","editing_note":"..."}]',
       '',
-      'Workflow mode: ' + o.workflowMode,
-      'Edit / creative instruction: ' + (o.editPrompt || '(none)'),
-      'Platform: ' + (o.platform || 'general'),
-      'Video link: ' + (o.url || '(not provided)'),
-      'Transcript / notes:',
+      'Selected task focus: ' + o.workflowMode,
+      'User AI request: ' + (o.editPrompt || 'Create a helpful, structured response based on the provided notes.'),
+      'Platform context: ' + (o.platform || 'general'),
+      'Reference link: ' + (o.url || '(not provided)'),
+      'Notes / context / transcript:',
       o.transcript || '(not provided)'
     ].join('\n');
   }
@@ -912,14 +913,21 @@ button:disabled{opacity:.5;cursor:not-allowed}
     if (obj !== undefined) {
       arr = Array.isArray(obj)
         ? obj
-        : (obj.shorts || obj.clips || obj.items || Object.keys(obj).map(function (k) { return obj[k]; }).find(Array.isArray));
+        : (obj.shorts || obj.clips || obj.items || obj.sections || Object.keys(obj).map(function (k) { return obj[k]; }).find(Array.isArray));
     }
     if (!Array.isArray(arr) || !arr.length) {
       var recovered = extractCompleteObjects(s);
       if (recovered.length) arr = recovered;
     }
     if (!Array.isArray(arr) || !arr.length) {
-      throw new Error('Could not parse response as JSON.');
+      return [{
+        number: 1,
+        title: meta.lang === 'az' ? 'Gemini Cavabı' : 'Gemini Response',
+        time_range: '',
+        hook: '',
+        script: s,
+        editing_note: ''
+      }];
     }
     return arr.slice(0, 6).map(function (x, idx) {
       x = x || {};
@@ -937,15 +945,11 @@ button:disabled{opacity:.5;cursor:not-allowed}
   function fmt(s, L) {
     return [
       '#' + s.number + ' – ' + (s.title || ''),
-      L.time + ': ' + s.time_range,
-      '',
-      L.hook + ': ' + s.hook,
-      '',
-      L.script + ':',
-      s.script,
-      '',
-      L.edit + ': ' + s.editing_note
-    ].join('\n');
+      s.time_range ? (L.time + ': ' + s.time_range) : '',
+      s.hook ? (L.hook + ': ' + s.hook) : '',
+      s.script ? (L.script + ':\n' + s.script) : '',
+      s.editing_note ? (L.edit + ': ' + s.editing_note) : ''
+    ].filter(Boolean).join('\n\n');
   }
 
   function fallbackCopy(t) {
@@ -993,9 +997,9 @@ button:disabled{opacity:.5;cursor:not-allowed}
       head.appendChild(el('h3', '', s.title || '—'));
       card.appendChild(head);
       if (s.time_range) card.appendChild(el('span', 'chip', s.time_range));
-      card.appendChild(section('hook', L.hook, s.hook));
-      card.appendChild(section('blk', L.script, s.script));
-      card.appendChild(section('blk', L.edit, s.editing_note));
+      if (s.hook) card.appendChild(section('hook', L.hook, s.hook));
+      if (s.script) card.appendChild(section('blk', L.script, s.script));
+      if (s.editing_note) card.appendChild(section('blk', L.edit, s.editing_note));
       var act = el('div', 'actions');
       var cp = el('button', '', L.copy);
       cp.type = 'button';
@@ -1028,7 +1032,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
     var body = shorts.map(function (s) { return fmt(s, L); }).join('\n\n' + '-'.repeat(40) + '\n\n');
     var blob = new Blob(['\uFEFF' + head + '\n\n' + body + '\n'], { type: 'text/plain;charset=utf-8' });
     var p = function (n) { return String(n).padStart(2, '0'); };
-    var name = 'shortsforge-plan-' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '-' + p(d.getHours()) + p(d.getMinutes()) + '.txt';
+    var name = 'shortsforge-gemini-' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '-' + p(d.getHours()) + p(d.getMinutes()) + '.txt';
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
     a.download = name;
@@ -1059,12 +1063,12 @@ button:disabled{opacity:.5;cursor:not-allowed}
       var platform = effectivePlatform();
 
       if (!editPrompt && !url && !transcript && !videoFile) {
-        throw new Error('Please enter an edit instruction, video link, transcript/notes, or select a video file.');
+        throw new Error('Please describe what you want Gemini to do, or add notes/context.');
       }
       if (transcript.length > MAX_INPUT) transcript = transcript.slice(0, MAX_INPUT);
 
       btn.disabled = true;
-      setStatus('Verifying account credit & generating plan...', 'info');
+      setStatus('Verifying account credit & asking Gemini...', 'info');
 
       var promptText = buildPrompt({
         workflowMode: workflowMode,
@@ -1120,7 +1124,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
       meta = { lang: lang, platform: platform, url: url };
 
       render();
-      setStatus(list.length + ' item(s) generated.', 'ok');
+      setStatus(list.length + ' section(s) generated by Gemini.', 'ok');
     } catch (err) {
       setStatus('Error: ' + ((err && err.message) || String(err)), 'error');
     } finally {
