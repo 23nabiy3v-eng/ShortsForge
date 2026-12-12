@@ -3,23 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ShortsForge – Gemini AI Studio</title>
+<title>ShortsForge – Gemini &amp; fal.ai Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{
-  --bg-1:#081A3D;
-  --bg-2:#0D2E6E;
-  --bg-3:#13429E;
+  --bg-1:#071736;
+  --bg-2:#0C2A66;
+  --bg-3:#123E94;
   --card:#FFFFFF;
-  --soft:#EFF5FF;
+  --soft:#EEF4FF;
   --ink:#0A1938;
-  --muted:#49608A;
+  --muted:#4A608A;
   --line:#C5DAFA;
   --blue:#1664FF;
-  --blue-dark:#0F49C4;
+  --blue-dark:#0E47BC;
   --cyan:#19B5FE;
   --coral:#F43F6E;
   --coral-soft:#FFF1F5;
@@ -27,7 +27,7 @@
   --err:#C61E3C;
   --r-sm:12px;
   --r-md:16px;
-  --r-lg:20px;
+  --r-lg:22px;
   --r-pill:999px;
   --head:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
   --body:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
@@ -38,17 +38,18 @@ html{color-scheme:light;scroll-behavior:smooth}
 body{
   margin:0;
   min-height:100vh;
-  background:linear-gradient(155deg,var(--bg-1) 0%,var(--bg-2) 52%,var(--bg-3) 100%);
+  background:radial-gradient(circle at 15% 0%, #1749A8 0%, var(--bg-1) 55%, #051128 100%);
   color:var(--ink);
   font:15.5px/1.58 var(--body);
 }
-.wrap{max-width:1240px;margin:0 auto;padding:24px 20px 64px}
+.wrap{max-width:1260px;margin:0 auto;padding:22px 20px 64px}
 
 /* Top Limit & Auth Bar */
 .top-bar{
   display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
-  background:rgba(255,255,255,0.11);
-  border:1px solid rgba(186,216,255,0.32);
+  background:rgba(255,255,255,0.1);
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(186,216,255,0.28);
   border-radius:var(--r-lg);
   padding:14px 18px;
   color:#fff;
@@ -62,7 +63,6 @@ body{
   font-size:12.5px;
   padding:6px 12px;
   border-radius:var(--r-pill);
-  letter-spacing:.02em;
 }
 .top-copy strong{display:block;font-size:15px;color:#fff}
 .top-copy span{font-size:13px;color:#CFE2FF}
@@ -80,7 +80,7 @@ body{
   transition:width .25s ease;
 }
 .auth-btn{
-  background:rgba(255,255,255,0.16);
+  background:rgba(255,255,255,0.15);
   color:#fff;
   border:1px solid rgba(255,255,255,0.35);
   border-radius:var(--r-sm);
@@ -105,20 +105,20 @@ body{
 /* Header */
 header{display:flex;align-items:center;gap:16px;margin-bottom:22px;color:#fff}
 .brand-mark{
-  width:52px;height:52px;
+  width:54px;height:54px;
   border-radius:var(--r-md);
-  background:var(--blue);
-  border:1px solid rgba(255,255,255,0.25);
+  background:linear-gradient(135deg,var(--blue),var(--cyan));
+  border:1px solid rgba(255,255,255,0.28);
   display:grid;place-items:center;flex:none;
 }
 h1{font:800 clamp(28px,4vw,42px)/1.06 var(--head);margin:0;letter-spacing:-.02em;color:#fff}
 h1 span{color:#7AD6FF}
-header p{margin:5px 0 0;color:#D2E4FF;max-width:74ch;font-size:15px}
+header p{margin:5px 0 0;color:#D2E4FF;max-width:76ch;font-size:15px}
 
 /* Grid */
 .layout{display:grid;gap:22px;grid-template-columns:1fr}
 @media(min-width:990px){
-  .layout{grid-template-columns:435px 1fr;align-items:start}
+  .layout{grid-template-columns:450px 1fr;align-items:start}
   .panel{position:sticky;top:18px}
 }
 .panel,.card,.empty,.legal-section{
@@ -129,7 +129,39 @@ header p{margin:5px 0 0;color:#D2E4FF;max-width:74ch;font-size:15px}
 .panel{padding:22px}
 .field{margin-bottom:16px}
 label{display:block;font-weight:700;font-size:13.5px;margin-bottom:6px;color:var(--ink)}
-.note{font-size:12.5px;color:var(--muted);margin:5px 0 0}
+.note{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+
+/* Mode Selector Pills */
+.mode-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+}
+@media(max-width:480px){
+  .mode-grid{grid-template-columns:repeat(2,1fr)}
+}
+.mode-btn{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:2px;
+  padding:10px 11px;
+  border-radius:var(--r-sm);
+  border:1.5px solid var(--line);
+  background:var(--soft);
+  color:var(--ink);
+  text-align:left;
+  font-size:13px;
+}
+.mode-btn strong{font-size:13px;font-weight:700;display:block}
+.mode-btn small{font-size:11px;color:var(--muted);font-weight:500}
+.mode-btn.active{
+  background:var(--blue);
+  border-color:var(--blue);
+  color:#fff;
+}
+.mode-btn.active small{color:#D9EAFF}
+
 input,select,textarea{
   width:100%;font:inherit;color:var(--ink);
   background:var(--soft);
@@ -138,15 +170,15 @@ input,select,textarea{
   padding:10.5px 13px;
 }
 textarea{resize:vertical;min-height:84px}
-#editPrompt{min-height:110px}
-#transcript{min-height:130px}
+#editPrompt{min-height:105px}
+#transcript{min-height:110px}
 input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{
   outline:3px solid rgba(25,181,254,0.65);
   border-color:var(--blue);
   outline-offset:1px;
   background:#fff;
 }
-.row{display:flex;gap:8px;flex-wrap:wrap}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 
 button{
   font:inherit;cursor:pointer;
@@ -172,7 +204,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 #status.ok{color:var(--ok)}
 #status.error{color:var(--err)}
 
-/* Attachment & Generated Image Preview */
+/* Attachment & Generated Media */
 .file-preview{
   margin-top:10px;
   background:var(--soft);
@@ -189,30 +221,43 @@ button:disabled{opacity:.5;cursor:not-allowed}
   border-radius:10px;
   margin-top:8px;
 }
-.gen-img-box{
-  margin-top:14px;
-  background:var(--soft);
+.media-card{
+  background:var(--card);
   border:1px solid var(--line);
-  border-radius:var(--r-md);
-  padding:14px;
+  border-radius:var(--r-lg);
+  padding:18px;
 }
-.gen-img-box img{
+.media-card h3{
+  font:800 18px/1.2 var(--head);
+  margin:0 0 10px;
+  color:var(--ink);
+}
+.media-card img{
   display:block;
   max-width:100%;
-  max-height:460px;
-  border-radius:var(--r-sm);
-  margin-bottom:10px;
+  max-height:480px;
+  border-radius:var(--r-md);
+  margin-bottom:12px;
 }
-.gen-img-box a{
+.media-card video{
+  display:block;
+  width:100%;
+  max-width:540px;
+  border-radius:var(--r-md);
+  background:#000;
+  margin-bottom:12px;
+}
+.dl-link{
   display:inline-block;
   text-decoration:none;
   background:var(--blue);
   color:#fff;
-  padding:8px 14px;
+  padding:9px 15px;
   border-radius:var(--r-sm);
   font-weight:700;
   font-size:13.5px;
 }
+.dl-link:hover{background:var(--blue-dark)}
 
 /* Results */
 .toolbar{
@@ -220,6 +265,15 @@ button:disabled{opacity:.5;cursor:not-allowed}
   gap:12px;flex-wrap:wrap;margin-bottom:14px;
 }
 .toolbar h2{font:800 23px/1.15 var(--head);margin:0;color:#fff}
+.provider-badge{
+  background:rgba(255,255,255,0.16);
+  color:#E3F0FF;
+  border:1px solid rgba(197,218,250,0.35);
+  border-radius:var(--r-pill);
+  padding:5px 12px;
+  font-size:12.5px;
+  font-weight:700;
+}
 .empty{padding:42px 24px;color:var(--muted);text-align:center}
 #results{display:grid;gap:16px}
 .card{padding:20px}
@@ -250,31 +304,14 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .actions button{padding:7px 14px;font-size:13.5px}
 .actions button.done{border-color:var(--ok);color:var(--ok);background:#ECFDF5}
 
-.clip:empty{display:none}
-.clip{margin-top:12px}
-.clip progress{width:100%;height:8px;accent-color:var(--blue)}
-.clip .msg{font-size:13px;color:var(--muted);margin:5px 0}
-.clip video{display:block;width:100%;max-width:270px;aspect-ratio:9/16;background:#000;border-radius:var(--r-md);margin:10px 0}
-.clip a{display:inline-block;font-weight:700;color:var(--blue);text-decoration:none}
-.clip a:hover{text-decoration:underline}
-
 /* Pricing & Legal Sections */
-.legal-section{
-  margin-top:28px;
-  padding:24px;
-}
+.legal-section{margin-top:28px;padding:24px}
 .legal-header{
   display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
   margin-bottom:18px;
 }
-.legal-header h2{
-  font:800 24px/1.15 var(--head);
-  margin:0;
-  color:var(--ink);
-}
-.legal-nav{
-  display:flex;gap:8px;flex-wrap:wrap;
-}
+.legal-header h2{font:800 24px/1.15 var(--head);margin:0;color:var(--ink)}
+.legal-nav{display:flex;gap:8px;flex-wrap:wrap}
 .legal-nav a{
   text-decoration:none;
   background:var(--soft);
@@ -285,35 +322,17 @@ button:disabled{opacity:.5;cursor:not-allowed}
   font-size:13px;
   font-weight:700;
 }
-.legal-nav a:hover{
-  background:var(--blue);
-  color:#fff;
-  border-color:var(--blue);
-}
-.legal-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:16px;
-}
-@media(max-width:760px){
-  .legal-grid{grid-template-columns:1fr}
-}
+.legal-nav a:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+.legal-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.legal-grid{grid-template-columns:1fr}}
 .policy-box{
   background:var(--soft);
   border:1px solid var(--line);
   border-radius:var(--r-md);
   padding:16px;
 }
-.policy-box h3{
-  font:800 18px/1.2 var(--head);
-  margin:0 0 8px;
-  color:var(--ink);
-}
-.policy-box p{
-  margin:0;
-  font-size:14px;
-  color:var(--muted);
-}
+.policy-box h3{font:800 18px/1.2 var(--head);margin:0 0 8px;color:var(--ink)}
+.policy-box p{margin:0;font-size:14px;color:var(--muted)}
 
 /* Modals */
 .modal-backdrop{
@@ -333,12 +352,8 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .auth-msg.ok{color:var(--ok)}
 .auth-msg.err{color:var(--err)}
 .google-btn{
-  width:100%;
-  background:#fff;
-  border:1.5px solid var(--line);
-  color:var(--ink);
-  padding:10px 14px;
-  margin-bottom:12px;
+  width:100%;background:#fff;border:1.5px solid var(--line);color:var(--ink);
+  padding:10px 14px;margin-bottom:12px;
 }
 .google-btn:hover{border-color:var(--blue);color:var(--blue)}
 .plan-card{
@@ -379,54 +394,82 @@ button:disabled{opacity:.5;cursor:not-allowed}
       </svg>
     </div>
     <div>
-      <h1>Shorts<span>Forge</span></h1>
-      <p>Gemini AI assistant for any task—attach images, PDFs, text files, or notes and get tailored answers, study guides, summaries, plans, or images.</p>
+      <h1>Shorts<span>Forge</span> AI</h1>
+      <p>Universal AI assistant: choose what you want to create—image, video, PDF/document summary, image analysis, or text—and let the right engine handle it automatically.</p>
     </div>
   </header>
 
   <div class="layout">
     <section class="panel" aria-label="AI request controls">
       <div class="field">
+        <label>What do you want to prepare?</label>
+        <div class="mode-grid" id="modeGrid" role="group" aria-label="Generation mode">
+          <button type="button" class="mode-btn active" data-mode="auto">
+            <strong>Auto AI</strong>
+            <small>Smart match</small>
+          </button>
+          <button type="button" class="mode-btn" data-mode="image">
+            <strong>Image</strong>
+            <small>fal.ai / Visual</small>
+          </button>
+          <button type="button" class="mode-btn" data-mode="video">
+            <strong>Video</strong>
+            <small>fal.ai / Clip</small>
+          </button>
+          <button type="button" class="mode-btn" data-mode="pdf">
+            <strong>PDF / Doc</strong>
+            <small>Read &amp; outline</small>
+          </button>
+          <button type="button" class="mode-btn" data-mode="vision">
+            <strong>Image Read</strong>
+            <small>Analyze photo</small>
+          </button>
+          <button type="button" class="mode-btn" data-mode="text">
+            <strong>Text / Plan</strong>
+            <small>Answers &amp; notes</small>
+          </button>
+        </div>
+      </div>
+
+      <div class="field">
         <label for="lang">Language &amp; response style</label>
         <select id="lang">
-          <option value="az">Azerbaijani – aydın, tələbəyə uyğun və ətraflı</option>
-          <option value="en">English – clear, structured, helpful &amp; tailored</option>
+          <option value="az">Azerbaijani – aydın, səliqəli və faydalı</option>
+          <option value="en">English – clear, structured &amp; helpful</option>
         </select>
       </div>
 
       <div class="field">
-        <label for="editPrompt">What should Gemini prepare for you?</label>
-        <textarea id="editPrompt" placeholder="Write what you need: explain this image/PDF, create a study outline, summarize notes, generate an image, or prepare a tailored response..."></textarea>
-        <p class="note">Gemini adapts to whatever you ask—not limited to video or Shorts.</p>
+        <label for="editPrompt">Your request / prompt</label>
+        <textarea id="editPrompt" placeholder="Example: Create a futuristic city image, generate a calm ocean video, summarize this PDF into study notes, or explain this image..."></textarea>
       </div>
 
       <div class="field">
-        <label for="mediaFile">Select file (Image, PDF, Text, or Video)</label>
-        <input id="mediaFile" type="file" accept="image/*,application/pdf,text/*,.md,.csv,.json,.txt,.mp4,.webm,.mov">
-        <p class="note">Supports images, PDFs, text files, and videos. Images &amp; PDFs are sent directly to Gemini for analysis.</p>
+        <label for="mediaFile">Attach file (Image, PDF, or Text)</label>
+        <input id="mediaFile" type="file" accept="image/*,application/pdf,text/*,.md,.csv,.json,.txt">
+        <p class="note">Attach an image or PDF for Gemini analysis, or a text file for notes/summaries.</p>
         <div class="file-preview" id="filePreview" hidden></div>
       </div>
 
       <div class="field">
-        <label for="transcript">Additional notes or context (optional)</label>
-        <textarea id="transcript" placeholder="Paste lecture notes, topic details, questions, or extra context..."></textarea>
+        <label for="transcript">Extra notes or instructions (optional)</label>
+        <textarea id="transcript" placeholder="Paste lecture notes, style details, questions, or extra context..."></textarea>
       </div>
 
-      <button id="runAction" type="button">Ask Gemini AI</button>
+      <button id="runAction" type="button">Run AI Assistant</button>
       <div id="status" role="status" aria-live="polite"></div>
     </section>
 
-    <section aria-label="Gemini output workspace">
+    <section aria-label="AI output workspace">
       <div class="toolbar">
-        <h2>Gemini AI Response</h2>
         <div class="row">
-          <button id="renderClipBtn" type="button" hidden>Render 9:16 Video Clip</button>
-          <button id="download" type="button" disabled>Download (.txt)</button>
+          <h2>AI Output</h2>
+          <span class="provider-badge" id="providerBadge">Ready</span>
         </div>
+        <button id="download" type="button" disabled>Download (.txt)</button>
       </div>
-      <div class="empty" id="empty">No response yet. Sign in, attach a file or notes if needed, write your request, and click “Ask Gemini AI”.</div>
+      <div class="empty" id="empty">No output yet. Sign in, choose what you want to prepare, write your prompt or attach a file, and click “Run AI Assistant”.</div>
       <div id="results"></div>
-      <div class="clip" id="videoClipBox"></div>
     </section>
   </div>
 
@@ -444,15 +487,15 @@ button:disabled{opacity:.5;cursor:not-allowed}
     <div class="legal-grid">
       <article class="policy-box" id="pricing">
         <h3>Pricing</h3>
-        <p>Verified accounts receive 3 free Gemini AI generations enforced server-side to prevent abuse. Continued access is offered through the monthly subscription plan ($3.99/month or the price displayed at checkout), processed via Paddle as Merchant of Record.</p>
+        <p>Verified accounts receive 3 free AI generations enforced server-side. Continued access is offered through the monthly subscription plan ($3.99/month or the price displayed at checkout), processed via Paddle as Merchant of Record.</p>
       </article>
       <article class="policy-box" id="terms">
         <h3>Terms of Service</h3>
-        <p>ShortsForge provides Gemini-assisted generation for user prompts, attached files, and notes. You confirm you have rights to any files or text you submit, and you review outputs before using them. Subscriptions renew monthly unless canceled beforehand.</p>
+        <p>ShortsForge provides AI-assisted generation across text, files, images, and video requests. You confirm you have rights to any files or text you submit and review outputs before use. Subscriptions renew monthly unless canceled beforehand.</p>
       </article>
       <article class="policy-box" id="privacy">
         <h3>Privacy Policy</h3>
-        <p>Account authentication, usage counts, prompts, notes, and attached files are processed to provide your account and generate AI responses. Checkout and tax details are managed by Paddle.</p>
+        <p>Account authentication, usage counts, prompts, notes, and attached files are processed to provide your account and generate responses. Checkout and tax details are managed by Paddle.</p>
       </article>
       <article class="policy-box" id="refund">
         <h3>Refund Policy</h3>
@@ -466,7 +509,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <div class="modal-backdrop" id="authModal" hidden role="dialog" aria-modal="true" aria-labelledby="authTitle">
   <div class="modal">
     <h3 id="authTitle">Sign in to ShortsForge</h3>
-    <p>Sign in with Google or create an account with email verification to claim your 3 free server-tracked Gemini generations.</p>
+    <p>Sign in with Google or create an account with email verification to claim your 3 free server-tracked generations.</p>
 
     <button type="button" class="google-btn" id="googleSignInBtn">Continue with Google</button>
 
@@ -497,13 +540,13 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <div class="modal-backdrop" id="subModal" hidden role="dialog" aria-modal="true" aria-labelledby="subTitle">
   <div class="modal">
     <h3 id="subTitle">Upgrade your subscription</h3>
-    <p id="subDesc">Each verified account includes 3 free generations. Upgrade your subscription to continue using Gemini AI on ShortsForge.</p>
+    <p id="subDesc">Each verified account includes 3 free generations. Upgrade your subscription to continue using ShortsForge AI.</p>
     <div class="plan-card">
       <div class="plan-price">$3.99 <span>/ month</span></div>
       <ul>
         <li>3 free generations per account tracked on server</li>
-        <li>Gemini AI with image, PDF, text &amp; note support</li>
-        <li>Tailored responses + one-click copy &amp; .txt export</li>
+        <li>Smart routing for text, PDF, image analysis, image &amp; video</li>
+        <li>One-click copy &amp; .txt export</li>
       </ul>
     </div>
     <div class="modal-actions">
@@ -533,24 +576,27 @@ button:disabled{opacity:.5;cursor:not-allowed}
 
   var LBL = {
     az: {
-      plan: 'ShortsForge Gemini Cavabı',
+      plan: 'ShortsForge AI Cavabı',
       label: 'Bölmə',
-      hook: 'Əsas fikir / Qısa nəticə',
-      script: 'Hazırlanmış cavab',
-      edit: 'Əlavə qeyd / Tətbiq',
+      hook: 'Əsas fikir / Qısa xülasə',
+      script: 'Hazırlanmış nəticə',
+      edit: 'Əlavə qeyd / İpucu',
       copy: 'Kopyala',
       copied: 'Kopyalandı',
       fail: 'Kopyalanmadı',
       file: 'Fayl',
       date: 'Tarix',
       downloadImg: 'Şəkli Yüklə',
-      imgErrTitle: 'Şəkil Yaradılmadı — API Cavabı'
+      downloadVid: 'Videonu Yüklə',
+      imgTitle: 'Yaradılan Şəkil',
+      vidTitle: 'Yaradılan Video',
+      noticeTitle: 'Sistem Qeydi'
     },
     en: {
-      plan: 'ShortsForge Gemini Output',
+      plan: 'ShortsForge AI Output',
       label: 'Section',
       hook: 'Key takeaway',
-      script: 'Prepared response',
+      script: 'Prepared result',
       edit: 'Additional note',
       copy: 'Copy',
       copied: 'Copied',
@@ -558,7 +604,10 @@ button:disabled{opacity:.5;cursor:not-allowed}
       file: 'File',
       date: 'Date',
       downloadImg: 'Download Image',
-      imgErrTitle: 'Image Not Generated — API Response'
+      downloadVid: 'Download Video',
+      imgTitle: 'Generated Image',
+      vidTitle: 'Generated Video',
+      noticeTitle: 'System Note'
     }
   };
 
@@ -570,13 +619,14 @@ button:disabled{opacity:.5;cursor:not-allowed}
     return n;
   };
 
+  var selectedMode = 'auto';
   var sections = [];
   var generatedImage = null;
-  var lastImageError = '';
+  var generatedVideoUrl = '';
+  var lastMediaNotice = '';
   var selectedFile = null;
   var extractedFileText = '';
   var inlineAttachment = null;
-  var videoURL = '';
   var meta = { lang: 'az', fileName: '' };
   var session = null;
   var usageState = { used: 0, limit: 3, remaining: 0, isSubscribed: false, loaded: false };
@@ -610,7 +660,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
     if (usageState.isSubscribed) {
       $('limitBadge').textContent = 'PLAN: PRO ACTIVE';
       $('limitTitle').textContent = user.email || 'Signed in';
-      $('limitSub').textContent = 'Subscription active • Unlimited Gemini AI generations.';
+      $('limitSub').textContent = 'Subscription active • Unlimited AI generations.';
       $('limitBar').style.width = '100%';
       return;
     }
@@ -735,13 +785,8 @@ button:disabled{opacity:.5;cursor:not-allowed}
     setStatus('Signed out.', 'info');
   }
 
-  function openUpgradeModal() {
-    $('subModal').hidden = false;
-  }
-
-  function closeUpgradeModal() {
-    $('subModal').hidden = true;
-  }
+  function openUpgradeModal() { $('subModal').hidden = false; }
+  function closeUpgradeModal() { $('subModal').hidden = true; }
 
   function goToPaymentPage() {
     if (PAYMENT_CHECKOUT_URL) {
@@ -771,14 +816,9 @@ button:disabled{opacity:.5;cursor:not-allowed}
   }
 
   async function handleFileSelection(file) {
-    if (videoURL) {
-      URL.revokeObjectURL(videoURL);
-      videoURL = '';
-    }
     selectedFile = file || null;
     extractedFileText = '';
     inlineAttachment = null;
-    $('renderClipBtn').hidden = true;
 
     var prev = $('filePreview');
     prev.textContent = '';
@@ -796,7 +836,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
     var lowerName = file.name.toLowerCase();
     var isImage = mime.startsWith('image/') || /\.(png|jpe?g|webp|gif)$/i.test(lowerName);
     var isPdf = mime === 'application/pdf' || /\.pdf$/i.test(lowerName);
-    var isVideo = mime.startsWith('video/') || /\.(mp4|webm|mov|m4v)$/i.test(lowerName);
     var isText = mime.startsWith('text/') || /\.(txt|md|csv|json|log)$/i.test(lowerName);
 
     if (isImage) {
@@ -815,7 +854,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
       img.src = dataUrl;
       img.alt = file.name;
       prev.appendChild(img);
-      setStatus('Image ready for Gemini: ' + file.name, 'ok');
+      setStatus('Image attached: ' + file.name, 'ok');
       return;
     }
 
@@ -831,7 +870,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
         dataBase64: pdfBase64,
         name: file.name
       };
-      setStatus('PDF ready for Gemini: ' + file.name, 'ok');
+      setStatus('PDF attached: ' + file.name, 'ok');
       return;
     }
 
@@ -841,14 +880,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
         return;
       }
       extractedFileText = (await readAsText(file)).slice(0, MAX_INPUT);
-      setStatus('Text content loaded from ' + file.name, 'ok');
-      return;
-    }
-
-    if (isVideo) {
-      videoURL = URL.createObjectURL(file);
-      $('renderClipBtn').hidden = false;
-      setStatus('Video selected: ' + file.name, 'ok');
+      setStatus('Text file loaded: ' + file.name, 'ok');
       return;
     }
 
@@ -866,17 +898,20 @@ button:disabled{opacity:.5;cursor:not-allowed}
       .slice(0, MAX_INPUT);
 
     return [
-      'You are Gemini, a helpful AI assistant.',
-      'Fulfill the user request thoroughly and tailor your response directly to what the user asked for, any attached file (image/PDF), and any provided notes.',
-      'Return 1 to 6 clear sections that directly answer the request.',
+      'You are a versatile AI assistant.',
+      'Selected mode: ' + o.mode,
+      'Fulfill the user request thoroughly based on the selected mode, prompt, any attached image/PDF, and notes.',
+      'If mode is "image" or "video", also include a clear visual prompt/concept in your response.',
+      'If mode is "pdf" or "vision", thoroughly analyze the attached file/image and answer the user request.',
+      'Return 1 to 6 clear sections.',
       '',
       'Rules:',
-      '- Be directly useful and accurate to the user request and attached/provided materials.',
-      '- Do not invent fake facts, fake quotes, or fake timestamps.',
-      '- time_range: short section/topic tag (e.g., "Overview", "Key Points", "Step 1"). Leave empty if not needed.',
-      '- hook: concise summary or core takeaway for that section.',
-      '- script: main detailed answer, explanation, outline, summary, or draft.',
-      '- editing_note: helpful follow-up tip or next step if relevant. Leave empty if not needed.',
+      '- Be directly useful and accurate.',
+      '- Do not invent fake facts or fake timestamps.',
+      '- time_range: short topic/section tag (e.g., "Summary", "Visual Prompt", "Key Points"). Leave empty if not needed.',
+      '- hook: concise summary or core takeaway.',
+      '- script: main detailed answer, explanation, summary, or prompt.',
+      '- editing_note: helpful follow-up tip or next step. Leave empty if not needed.',
       '- Write all values in ' + outLang + '. Keep JSON keys exact.',
       '',
       'Output ONLY a valid JSON array in this exact shape:',
@@ -894,17 +929,18 @@ button:disabled{opacity:.5;cursor:not-allowed}
       throw new Error('Request blocked by model (' + data.promptFeedback.blockReason + ').');
     }
     var c = data && data.candidates && data.candidates[0];
-    if (!c) throw new Error('No response returned by model.');
-    var parts = (c.content && c.content.parts) || [];
+    var parts = (c && c.content && c.content.parts) || [];
     var text = parts.filter(function (p) { return typeof p.text === 'string' && !p.thought; })
                     .map(function (p) { return p.text; }).join('').trim();
-    if (!text && data && data.generatedImage) {
+    if (!text && (data.generatedImage || data.generatedVideoUrl)) {
       return JSON.stringify([{
         number: 1,
-        title: meta.lang === 'az' ? 'Hazırlanmış Şəkil' : 'Generated Image',
-        time_range: 'Image',
-        hook: meta.lang === 'az' ? 'Sorğuna uyğun şəkil yaradıldı.' : 'Image generated for your request.',
-        script: meta.lang === 'az' ? 'Şəkil aşağıda göstərilib və yükləyə bilərsən.' : 'Your image is shown below and ready to download.',
+        title: data.generatedVideoUrl
+          ? (meta.lang === 'az' ? 'Hazırlanmış Video' : 'Generated Video')
+          : (meta.lang === 'az' ? 'Hazırlanmış Şəkil' : 'Generated Image'),
+        time_range: data.routedProvider || 'AI',
+        hook: meta.lang === 'az' ? 'Sorğuna uyğun nəticə yaradıldı.' : 'Result generated for your request.',
+        script: meta.lang === 'az' ? 'Media faylı yuxarıdakı blokda göstərilib.' : 'Media output is displayed in the media block above.',
         editing_note: ''
       }]);
     }
@@ -969,7 +1005,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
     if (!Array.isArray(arr) || !arr.length) {
       return [{
         number: 1,
-        title: meta.lang === 'az' ? 'Gemini Cavabı' : 'Gemini Response',
+        title: meta.lang === 'az' ? 'AI Cavabı' : 'AI Response',
         time_range: '',
         hook: '',
         script: s,
@@ -1033,26 +1069,50 @@ button:disabled{opacity:.5;cursor:not-allowed}
   function render() {
     var box = $('results'), L = LBL[meta.lang] || LBL.az;
     box.textContent = '';
-    $('empty').hidden = sections.length > 0 || Boolean(generatedImage) || Boolean(lastImageError);
+    var hasAnything = sections.length > 0 || Boolean(generatedImage) || Boolean(generatedVideoUrl) || Boolean(lastMediaNotice);
+    $('empty').hidden = hasAnything;
     $('download').disabled = sections.length === 0;
 
     if (generatedImage && generatedImage.base64) {
-      var imgBox = el('div', 'gen-img-box');
+      var imgCard = el('div', 'media-card');
+      imgCard.appendChild(el('h3', '', L.imgTitle + (generatedImage.provider ? (' (' + generatedImage.provider + ')') : '')));
       var src = 'data:' + (generatedImage.mimeType || 'image/png') + ';base64,' + generatedImage.base64;
       var img = document.createElement('img');
       img.src = src;
-      img.alt = 'Gemini Generated Image';
-      var dl = document.createElement('a');
-      dl.href = src;
-      dl.download = 'gemini-image.' + ((generatedImage.mimeType || '').indexOf('jpeg') >= 0 ? 'jpg' : 'png');
-      dl.textContent = L.downloadImg;
-      imgBox.appendChild(img);
-      imgBox.appendChild(dl);
-      box.appendChild(imgBox);
-    } else if (lastImageError) {
-      var errCard = el('article', 'card');
-      errCard.appendChild(blockBox('blk', L.imgErrTitle, lastImageError));
-      box.appendChild(errCard);
+      img.alt = L.imgTitle;
+      var dlImg = document.createElement('a');
+      dlImg.className = 'dl-link';
+      dlImg.href = src;
+      dlImg.download = 'generated-image.' + ((generatedImage.mimeType || '').indexOf('jpeg') >= 0 ? 'jpg' : 'png');
+      dlImg.textContent = L.downloadImg;
+      imgCard.appendChild(img);
+      imgCard.appendChild(dlImg);
+      box.appendChild(imgCard);
+    }
+
+    if (generatedVideoUrl) {
+      var vidCard = el('div', 'media-card');
+      vidCard.appendChild(el('h3', '', L.vidTitle));
+      var vid = document.createElement('video');
+      vid.src = generatedVideoUrl;
+      vid.controls = true;
+      vid.playsInline = true;
+      var dlVid = document.createElement('a');
+      dlVid.className = 'dl-link';
+      dlVid.href = generatedVideoUrl;
+      dlVid.target = '_blank';
+      dlVid.rel = 'noopener noreferrer';
+      dlVid.download = 'generated-video.mp4';
+      dlVid.textContent = L.downloadVid;
+      vidCard.appendChild(vid);
+      vidCard.appendChild(dlVid);
+      box.appendChild(vidCard);
+    }
+
+    if (lastMediaNotice && !generatedImage && !generatedVideoUrl) {
+      var noteCard = el('article', 'card');
+      noteCard.appendChild(blockBox('blk', L.noticeTitle, lastMediaNotice));
+      box.appendChild(noteCard);
     }
 
     sections.forEach(function (sec) {
@@ -1087,7 +1147,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
     var body = sections.map(function (sec) { return fmt(sec, L); }).join('\n\n' + '-'.repeat(40) + '\n\n');
     var blob = new Blob(['\uFEFF' + head + '\n\n' + body + '\n'], { type: 'text/plain;charset=utf-8' });
     var p = function (n) { return String(n).padStart(2, '0'); };
-    var name = 'gemini-output-' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '-' + p(d.getHours()) + p(d.getMinutes()) + '.txt';
+    var name = 'ai-output-' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '-' + p(d.getHours()) + p(d.getMinutes()) + '.txt';
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
     a.download = name;
@@ -1116,14 +1176,15 @@ button:disabled{opacity:.5;cursor:not-allowed}
       var fileName = selectedFile ? selectedFile.name : '';
 
       if (!editPrompt && !transcript && !inlineAttachment && !extractedFileText && !selectedFile) {
-        throw new Error('Write what you want Gemini to do, or select an image, PDF, text file, or notes.');
+        throw new Error('Write what you want to create or ask, or attach a file/notes.');
       }
       if (transcript.length > MAX_INPUT) transcript = transcript.slice(0, MAX_INPUT);
 
       btn.disabled = true;
-      setStatus('Checking account credit & asking Gemini...', 'info');
+      setStatus('Routing request & processing...', 'info');
 
       var promptText = buildPrompt({
+        mode: selectedMode,
         editPrompt: editPrompt,
         lang: lang,
         fileName: fileName,
@@ -1148,6 +1209,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
           'Authorization': 'Bearer ' + session.access_token
         },
         body: JSON.stringify({
+          mode: selectedMode,
           editInstruction: editPrompt,
           contents: [{ role: 'user', parts: parts }],
           generationConfig: { temperature: 0.75, maxOutputTokens: 8192, responseMimeType: 'application/json' }
@@ -1179,13 +1241,16 @@ button:disabled{opacity:.5;cursor:not-allowed}
       }
 
       generatedImage = data.generatedImage || null;
-      lastImageError = data.imageError || '';
+      generatedVideoUrl = data.generatedVideoUrl || '';
+      lastMediaNotice = data.imageError || '';
+      $('providerBadge').textContent = data.routedProvider || (data.modelUsed || 'AI');
+
       var list = parseSections(extractText(data));
       sections = list;
       meta = { lang: lang, fileName: fileName };
 
       render();
-      setStatus(generatedImage ? 'Generated response + image.' : ('Done (' + list.length + ' section(s)).'), 'ok');
+      setStatus('Done (' + (data.routedProvider || 'AI') + ').', 'ok');
     } catch (err) {
       setStatus('Error: ' + ((err && err.message) || String(err)), 'error');
     } finally {
@@ -1193,78 +1258,18 @@ button:disabled{opacity:.5;cursor:not-allowed}
     }
   }
 
-  async function renderOptionalVideoClip() {
-    if (!videoURL) return;
-    var box = $('videoClipBox');
-    box.textContent = '';
-    var bar = document.createElement('progress');
-    bar.max = 1; bar.value = 0;
-    box.appendChild(bar);
-    box.appendChild(el('p', 'msg', 'Rendering 9:16 video in browser...'));
-
-    try {
-      var v = document.createElement('video');
-      v.src = videoURL; v.playsInline = true; v.preload = 'auto';
-      await new Promise(function (ok, bad) {
-        v.onloadedmetadata = ok;
-        v.onerror = function () { bad(new Error('Could not open video file.')); };
-      });
-      var dur = Math.min(v.duration || 15, 30);
-      var W = 720, H = 1280, cv = document.createElement('canvas');
-      cv.width = W; cv.height = H;
-      var ctx = cv.getContext('2d');
-
-      var stream = cv.captureStream(30);
-      var mime = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm']
-        .find(function (m) { return window.MediaRecorder && MediaRecorder.isTypeSupported(m); });
-      if (!mime) throw new Error('MediaRecorder is not supported in this browser.');
-
-      var rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 4000000 }), chunks = [];
-      rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
-      var stopped = new Promise(function (ok) { rec.onstop = ok; });
-
-      rec.start(400);
-      await v.play();
-      await new Promise(function (ok) {
-        (function tick() {
-          var vw = v.videoWidth || 1280, vh = v.videoHeight || 720;
-          var cover = Math.max(W / vw, H / vh);
-          ctx.fillStyle = '#081A3D';
-          ctx.fillRect(0, 0, W, H);
-          ctx.save();
-          ctx.filter = 'blur(20px) brightness(.55)';
-          ctx.drawImage(v, (W - vw * cover) / 2, (H - vh * cover) / 2, vw * cover, vh * cover);
-          ctx.restore();
-          var f = Math.min(W / vw, H / vh);
-          ctx.drawImage(v, (W - vw * f) / 2, (H - vh * f) / 2, vw * f, vh * f);
-          bar.value = Math.min(1, v.currentTime / dur);
-          if (v.currentTime >= dur || v.ended) return ok();
-          requestAnimationFrame(tick);
-        })();
-      });
-      v.pause();
-      rec.stop();
-      await stopped;
-      v.removeAttribute('src'); v.load();
-
-      var blob = new Blob(chunks, { type: mime.split(';')[0] });
-      var url = URL.createObjectURL(blob);
-      var ext = mime.indexOf('mp4') >= 0 ? 'mp4' : 'webm';
-      box.textContent = '';
-      var pv = document.createElement('video');
-      pv.src = url; pv.controls = true; pv.playsInline = true;
-      var a = el('a', '', 'Download 9:16 Video (.' + ext + ')');
-      a.href = url; a.download = 'output-9x16.' + ext;
-      box.appendChild(pv); box.appendChild(a);
-    } catch (err) {
-      box.textContent = '';
-      box.appendChild(el('p', 'msg', 'Video error: ' + ((err && err.message) || err)));
+  $('modeGrid').addEventListener('click', function (e) {
+    var btn = e.target.closest('.mode-btn');
+    if (!btn) return;
+    selectedMode = btn.getAttribute('data-mode') || 'auto';
+    var all = $('modeGrid').querySelectorAll('.mode-btn');
+    for (var i = 0; i < all.length; i++) {
+      all[i].classList.toggle('active', all[i] === btn);
     }
-  }
+  });
 
   $('runAction').addEventListener('click', runStudio);
   $('download').addEventListener('click', downloadOutput);
-  $('renderClipBtn').addEventListener('click', renderOptionalVideoClip);
 
   $('mediaFile').addEventListener('change', function () {
     var f = (this.files && this.files[0]) || null;
