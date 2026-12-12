@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ShortsForge – Gemini AI Workspace &amp; Video Studio</title>
+<title>ShortsForge – Gemini AI Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -113,7 +113,7 @@ header{display:flex;align-items:center;gap:16px;margin-bottom:22px;color:#fff}
 }
 h1{font:800 clamp(28px,4vw,42px)/1.06 var(--head);margin:0;letter-spacing:-.02em;color:#fff}
 h1 span{color:#7AD6FF}
-header p{margin:5px 0 0;color:#D2E4FF;max-width:72ch;font-size:15px}
+header p{margin:5px 0 0;color:#D2E4FF;max-width:74ch;font-size:15px}
 
 /* Grid */
 .layout{display:grid;gap:22px;grid-template-columns:1fr}
@@ -121,7 +121,7 @@ header p{margin:5px 0 0;color:#D2E4FF;max-width:72ch;font-size:15px}
   .layout{grid-template-columns:435px 1fr;align-items:start}
   .panel{position:sticky;top:18px}
 }
-.panel,.card,.empty,.router-box,.legal-section{
+.panel,.card,.empty,.legal-section{
   background:var(--card);
   border:1px solid var(--line);
   border-radius:var(--r-lg);
@@ -138,8 +138,8 @@ input,select,textarea{
   padding:10.5px 13px;
 }
 textarea{resize:vertical;min-height:84px}
-#editPrompt{min-height:102px}
-#transcript{min-height:145px}
+#editPrompt{min-height:110px}
+#transcript{min-height:130px}
 input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{
   outline:3px solid rgba(25,181,254,0.65);
   border-color:var(--blue);
@@ -147,8 +147,6 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
   background:#fff;
 }
 .row{display:flex;gap:8px;flex-wrap:wrap}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media(max-width:520px){.two{grid-template-columns:1fr}}
 
 button{
   font:inherit;cursor:pointer;
@@ -174,24 +172,23 @@ button:disabled{opacity:.5;cursor:not-allowed}
 #status.ok{color:var(--ok)}
 #status.error{color:var(--err)}
 
-/* Router Banner */
-.router-box{
-  padding:14px 18px;
-  margin-bottom:16px;
-  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
-}
-.router-tag{
-  display:inline-block;
+/* Attachment Preview */
+.file-preview{
+  margin-top:10px;
   background:var(--soft);
-  color:var(--blue-dark);
   border:1px solid var(--line);
-  border-radius:var(--r-pill);
-  padding:4px 11px;
-  font-size:12.5px;
-  font-weight:700;
+  border-radius:var(--r-sm);
+  padding:10px 12px;
+  font-size:13px;
+  color:var(--ink);
 }
-.router-copy{font-size:13.5px;color:var(--muted)}
-.router-copy strong{color:var(--ink)}
+.file-preview img{
+  display:block;
+  max-width:100%;
+  max-height:190px;
+  border-radius:10px;
+  margin-top:8px;
+}
 
 /* Results */
 .toolbar{
@@ -359,104 +356,53 @@ button:disabled{opacity:.5;cursor:not-allowed}
     </div>
     <div>
       <h1>Shorts<span>Forge</span></h1>
-      <p>Gemini-powered workspace for any AI task—study plans, scripts, summaries, ideas, or video editing blueprints—tailored directly to what the user asks for.</p>
+      <p>Gemini AI assistant for any task—attach images, PDFs, text files, or notes and get tailored answers, study guides, summaries, plans, or scripts.</p>
     </div>
   </header>
 
   <div class="layout">
-    <section class="panel" aria-label="Studio controls">
+    <section class="panel" aria-label="AI request controls">
       <div class="field">
-        <label for="workflowMode">AI task focus</label>
-        <select id="workflowMode">
-          <option value="auto">Any AI Task (Gemini adapts to your request)</option>
-          <option value="shorts">Shorts Blueprint &amp; Video Clips</option>
-          <option value="video_editor">Video Edit &amp; Speed Direction</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label for="lang">Output language &amp; style</label>
+        <label for="lang">Language &amp; response style</label>
         <select id="lang">
-          <option value="en">English – clear, structured, helpful style</option>
-          <option value="az">Azerbaijani – aydın, strukturlu, tələbəyə uyğun üslub</option>
+          <option value="az">Azerbaijani – aydın, tələbəyə uyğun və ətraflı</option>
+          <option value="en">English – clear, structured, helpful &amp; tailored</option>
         </select>
       </div>
 
       <div class="field">
-        <label for="editPrompt">What do you want AI to do?</label>
-        <textarea id="editPrompt" placeholder="Write any AI request: study/presentation outline, script, summary, Q&A, brainstorm, or video edit plan tailored to your needs..."></textarea>
-        <p class="note">Powered by Gemini: describe any task you want AI to do, and it will generate output tailored to your prompt.</p>
+        <label for="editPrompt">What should Gemini prepare for you?</label>
+        <textarea id="editPrompt" placeholder="Write what you need: explain this image/PDF, create a study outline, summarize notes, write a script or plan tailored to your request..."></textarea>
+        <p class="note">Gemini adapts to whatever you ask—not limited to video or Shorts.</p>
       </div>
 
       <div class="field">
-        <label for="url">Reference link &amp; platform (optional)</label>
-        <div class="two">
-          <input id="url" type="url" inputmode="url" placeholder="https://..." autocomplete="off">
-          <select id="platform" aria-label="Platform">
-            <option value="auto">Auto-detect</option>
-            <option>YouTube</option>
-            <option>TikTok</option>
-            <option>Instagram</option>
-            <option>X</option>
-            <option>Facebook</option>
-            <option>Other</option>
-          </select>
-        </div>
-        <p class="note" id="platformHint">Platform is detected automatically from the URL.</p>
+        <label for="mediaFile">Select file (Image, PDF, Text, or Video)</label>
+        <input id="mediaFile" type="file" accept="image/*,application/pdf,text/*,.md,.csv,.json,.txt,.mp4,.webm,.mov">
+        <p class="note">Supports images, PDFs, text files, and videos. Images &amp; PDFs are sent directly to Gemini for analysis.</p>
+        <div class="file-preview" id="filePreview" hidden></div>
       </div>
 
       <div class="field">
-        <label for="transcript">Notes, topic details, or transcript</label>
-        <textarea id="transcript" placeholder="Paste lecture notes, topic details, timestamps, or context so Gemini tailors the answer to your exact request."></textarea>
+        <label for="transcript">Additional notes or context (optional)</label>
+        <textarea id="transcript" placeholder="Paste lecture notes, topic details, questions, or extra context..."></textarea>
       </div>
 
-      <div class="field">
-        <label for="videoFile">Optional video file (for browser clip/speed render)</label>
-        <input id="videoFile" type="file" accept="video/*">
-        <p class="note">Optional: attach a video if you also want to render 9:16 clips or adjust speed in the browser.</p>
-        <div class="two" style="margin-top:10px">
-          <div>
-            <label for="frameMode">Framing mode</label>
-            <select id="frameMode">
-              <option value="blur">Blurred background (9:16)</option>
-              <option value="crop">Center crop (9:16)</option>
-            </select>
-          </div>
-          <div>
-            <label for="speedRate">Playback speed</label>
-            <select id="speedRate">
-              <option value="1">1.0x (Normal)</option>
-              <option value="1.5">1.5x (Faster)</option>
-              <option value="1.75">1.75x (Fast)</option>
-              <option value="2">2.0x (Double speed)</option>
-              <option value="0.75">0.75x (Slower)</option>
-            </select>
-          </div>
-        </div>
-      </div>
-
-      <button id="runAction" type="button">Run Gemini AI</button>
+      <button id="runAction" type="button">Ask Gemini AI</button>
       <div id="status" role="status" aria-live="polite"></div>
     </section>
 
-    <section aria-label="Output workspace">
-      <div class="router-box" id="routerBox">
-        <div class="router-copy">
-          <span class="router-tag" id="routerIntent">Gemini AI: Ready</span>
-          <strong id="routerModel" style="margin-left:8px">Awaiting your request</strong>
-          <div id="routerReason" style="margin-top:4px">Write any AI task you need—Gemini will structure the output specifically for your request.</div>
-        </div>
-      </div>
-
+    <section aria-label="Gemini output workspace">
       <div class="toolbar">
-        <h2>AI Output</h2>
+        <h2>Gemini AI Response</h2>
         <div class="row">
-          <button id="renderAll" type="button" disabled>Render All Clips</button>
-          <button id="download" type="button" disabled>Download Output (.txt)</button>
+          <button id="renderClipBtn" type="button" hidden>Render 9:16 Video Clip</button>
+          <button id="download" type="button" disabled>Download (.txt)</button>
         </div>
       </div>
-      <div class="empty" id="empty">No output yet. Sign in, write what you want AI to do, and click “Run Gemini AI”.</div>
+      <div class="empty" id="empty">No response yet. Sign in, attach a file or notes if needed, write your request, and click “Ask Gemini AI”.</div>
       <div id="results"></div>
+      <div class="clip" id="videoClipBox"></div>
     </section>
   </div>
 
@@ -478,11 +424,11 @@ button:disabled{opacity:.5;cursor:not-allowed}
       </article>
       <article class="policy-box" id="terms">
         <h3>Terms of Service</h3>
-        <p>ShortsForge provides Gemini-assisted generation for user requests, notes, blueprints, and optional browser-based clip/speed rendering. You confirm you have rights to any links, notes, transcripts, or media you use, and you review outputs before using or publishing them. Subscriptions renew monthly unless canceled beforehand.</p>
+        <p>ShortsForge provides Gemini-assisted generation for user prompts, attached files, and notes. You confirm you have rights to any files or text you submit, and you review outputs before using them. Subscriptions renew monthly unless canceled beforehand.</p>
       </article>
       <article class="policy-box" id="privacy">
         <h3>Privacy Policy</h3>
-        <p>Account authentication, usage counts, prompts, notes, transcripts, and links are processed to provide your account and generate AI responses. Uploaded videos and rendered clips are handled in your browser. Checkout and tax details are managed by Paddle.</p>
+        <p>Account authentication, usage counts, prompts, notes, and attached files are processed to provide your account and generate AI responses. Checkout and tax details are managed by Paddle.</p>
       </article>
       <article class="policy-box" id="refund">
         <h3>Refund Policy</h3>
@@ -532,8 +478,8 @@ button:disabled{opacity:.5;cursor:not-allowed}
       <div class="plan-price">$3.99 <span>/ month</span></div>
       <ul>
         <li>3 free generations per account tracked on server</li>
-        <li>Gemini AI tailored to your custom prompt &amp; notes</li>
-        <li>Optional browser 9:16 clip &amp; speed rendering + .txt export</li>
+        <li>Gemini AI with image, PDF, text &amp; note support</li>
+        <li>Tailored responses + one-click copy &amp; .txt export</li>
       </ul>
     </div>
     <div class="modal-actions">
@@ -554,44 +500,37 @@ button:disabled{opacity:.5;cursor:not-allowed}
   var SUPABASE_ANON_KEY = 'sb_publishable_ytazeIqRBm46kMULWXDrGw_wTIPMdwN';
 
   var MAX_INPUT = 120000;
+  var MAX_INLINE_BYTES = 4.5 * 1024 * 1024;
+  var MAX_TEXT_FILE_BYTES = 1.5 * 1024 * 1024;
+
   var sb = (window.supabase && SUPABASE_URL && SUPABASE_ANON_KEY)
     ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
     : null;
 
   var LBL = {
-    en: {
-      plan: 'ShortsForge Gemini Output',
-      time: 'Scope / Timeframe',
-      hook: 'Key Focus / Summary',
-      script: 'Tailored AI Response',
-      edit: 'Action & Next Steps',
-      copy: 'Copy',
-      copied: 'Copied',
-      fail: 'Copy failed',
-      platform: 'Platform',
-      link: 'Link',
-      date: 'Date',
-      renderBtn: 'Render 9:16 Clip',
-      noTime: 'Could not parse timestamp range',
-      rendering: 'Rendering clip in browser — keep this tab open...',
-      downloadClip: 'Download Clip'
-    },
     az: {
-      plan: 'ShortsForge Gemini nəticəsi',
-      time: 'Bölmə / Vaxt aralığı',
-      hook: 'Əsas məğz / Qısa xülasə',
-      script: 'Tələbə uyğun AI cavabı',
-      edit: 'Tətbiq və növbəti addımlar',
+      plan: 'ShortsForge Gemini Cavabı',
+      label: 'Bölmə',
+      hook: 'Əsas fikir / Qısa nəticə',
+      script: 'Hazırlanmış cavab',
+      edit: 'Əlavə qeyd / Tətbiq',
       copy: 'Kopyala',
       copied: 'Kopyalandı',
       fail: 'Kopyalanmadı',
-      platform: 'Platforma',
-      link: 'Link',
-      date: 'Tarix',
-      renderBtn: '9:16 Klipi Hazırla',
-      noTime: 'Vaxt aralığı oxunmadı',
-      rendering: 'Klip brauzerdə hazırlanır, vərəqi açıq saxlayın...',
-      downloadClip: 'Klipi Yüklə'
+      file: 'Fayl',
+      date: 'Tarix'
+    },
+    en: {
+      plan: 'ShortsForge Gemini Output',
+      label: 'Section',
+      hook: 'Key takeaway',
+      script: 'Prepared response',
+      edit: 'Additional note',
+      copy: 'Copy',
+      copied: 'Copied',
+      fail: 'Copy failed',
+      file: 'File',
+      date: 'Date'
     }
   };
 
@@ -603,9 +542,12 @@ button:disabled{opacity:.5;cursor:not-allowed}
     return n;
   };
 
-  var shorts = [];
-  var videoFile = null, videoURL = '', cardRefs = [], busy = false;
-  var meta = { lang: 'en', platform: '', url: '' };
+  var sections = [];
+  var selectedFile = null;
+  var extractedFileText = '';
+  var inlineAttachment = null; // { mimeType, dataBase64, name }
+  var videoURL = '';
+  var meta = { lang: 'az', fileName: '' };
   var session = null;
   var usageState = { used: 0, limit: 3, remaining: 0, isSubscribed: false, loaded: false };
   var authMode = 'signin';
@@ -780,75 +722,140 @@ button:disabled{opacity:.5;cursor:not-allowed}
     closeUpgradeModal();
   }
 
-  function detectPlatform(raw) {
-    raw = (raw || '').trim();
-    if (!raw) return null;
-    var host;
-    try { host = new URL(/^https?:\/\//i.test(raw) ? raw : 'https://' + raw).hostname.toLowerCase(); }
-    catch (e) { return 'Other'; }
-    if (/(^|\.)(youtube\.com|youtu\.be)$/.test(host)) return 'YouTube';
-    if (/(^|\.)tiktok\.com$/.test(host)) return 'TikTok';
-    if (/(^|\.)(instagram\.com|instagr\.am)$/.test(host)) return 'Instagram';
-    if (/(^|\.)(x\.com|twitter\.com|t\.co)$/.test(host)) return 'X';
-    if (/(^|\.)(facebook\.com|fb\.watch|fb\.com)$/.test(host)) return 'Facebook';
-    return 'Other';
+  function readAsDataURL(file) {
+    return new Promise(function (resolve, reject) {
+      var reader = new FileReader();
+      reader.onload = function () { resolve(String(reader.result || '')); };
+      reader.onerror = function () { reject(new Error('Could not read selected file.')); };
+      reader.readAsDataURL(file);
+    });
   }
 
-  function effectivePlatform() {
-    var sel = $('platform').value;
-    return sel === 'auto' ? (detectPlatform($('url').value) || '') : sel;
+  function readAsText(file) {
+    return new Promise(function (resolve, reject) {
+      var reader = new FileReader();
+      reader.onload = function () { resolve(String(reader.result || '')); };
+      reader.onerror = function () { reject(new Error('Could not read text file.')); };
+      reader.readAsText(file);
+    });
   }
 
-  function updateHint() {
-    var sel = $('platform').value, hint = $('platformHint');
-    if (sel !== 'auto') { hint.textContent = 'Selected manually: ' + sel; return; }
-    var d = detectPlatform($('url').value);
-    hint.textContent = d ? 'Detected platform: ' + d : 'Platform is detected automatically from the URL.';
-  }
-
-  function applyRoutingBanner(routing) {
-    if (!routing) return;
-    $('routerIntent').textContent = 'Gemini Mode: ' + (routing.intent || 'general_ai_task');
-    $('routerModel').textContent = 'Model: ' + (routing.selectedModel || 'gemini-3.5-flash-lite') +
-      (routing.suggestedSpeed && routing.suggestedSpeed !== 1 ? (' • Speed: ' + routing.suggestedSpeed + 'x') : '');
-    $('routerReason').textContent = routing.reason || '';
-    if (routing.suggestedSpeed && routing.suggestedSpeed !== 1 && $('speedRate')) {
-      var opts = Array.prototype.slice.call($('speedRate').options);
-      var closest = opts.reduce(function (best, opt) {
-        return Math.abs(Number(opt.value) - routing.suggestedSpeed) < Math.abs(Number(best.value) - routing.suggestedSpeed) ? opt : best;
-      }, opts[0]);
-      if (closest) $('speedRate').value = closest.value;
+  async function handleFileSelection(file) {
+    if (videoURL) {
+      URL.revokeObjectURL(videoURL);
+      videoURL = '';
     }
+    selectedFile = file || null;
+    extractedFileText = '';
+    inlineAttachment = null;
+    $('renderClipBtn').hidden = true;
+
+    var prev = $('filePreview');
+    prev.textContent = '';
+
+    if (!file) {
+      prev.hidden = true;
+      return;
+    }
+
+    prev.hidden = false;
+    var sizeKb = Math.round(file.size / 1024);
+    prev.appendChild(el('div', '', 'Selected: ' + file.name + ' (' + sizeKb + ' KB)'));
+
+    var mime = file.type || '';
+    var lowerName = file.name.toLowerCase();
+    var isImage = mime.startsWith('image/') || /\.(png|jpe?g|webp|gif)$/i.test(lowerName);
+    var isPdf = mime === 'application/pdf' || /\.pdf$/i.test(lowerName);
+    var isVideo = mime.startsWith('video/') || /\.(mp4|webm|mov|m4v)$/i.test(lowerName);
+    var isText = mime.startsWith('text/') || /\.(txt|md|csv|json|log)$/i.test(lowerName);
+
+    if (isImage) {
+      if (file.size > MAX_INLINE_BYTES) {
+        setStatus('Image is too large (max ~4.5 MB). Choose a smaller image.', 'error');
+        return;
+      }
+      var dataUrl = await readAsDataURL(file);
+      var base64 = dataUrl.split(',')[1] || '';
+      inlineAttachment = {
+        mimeType: mime || 'image/jpeg',
+        dataBase64: base64,
+        name: file.name
+      };
+      var img = document.createElement('img');
+      img.src = dataUrl;
+      img.alt = file.name;
+      prev.appendChild(img);
+      setStatus('Image ready for Gemini: ' + file.name, 'ok');
+      return;
+    }
+
+    if (isPdf) {
+      if (file.size > MAX_INLINE_BYTES) {
+        setStatus('PDF is too large for direct upload (max ~4.5 MB). Choose a smaller PDF.', 'error');
+        return;
+      }
+      var pdfUrl = await readAsDataURL(file);
+      var pdfBase64 = pdfUrl.split(',')[1] || '';
+      inlineAttachment = {
+        mimeType: 'application/pdf',
+        dataBase64: pdfBase64,
+        name: file.name
+      };
+      setStatus('PDF ready for Gemini: ' + file.name, 'ok');
+      return;
+    }
+
+    if (isText) {
+      if (file.size > MAX_TEXT_FILE_BYTES) {
+        setStatus('Text file is too large (max ~1.5 MB).', 'error');
+        return;
+      }
+      extractedFileText = (await readAsText(file)).slice(0, MAX_INPUT);
+      setStatus('Text content loaded from ' + file.name, 'ok');
+      return;
+    }
+
+    if (isVideo) {
+      videoURL = URL.createObjectURL(file);
+      $('renderClipBtn').hidden = false;
+      setStatus('Video selected: ' + file.name + ' (Gemini can analyze your prompt/notes, and you can also render a 9:16 clip).', 'ok');
+      return;
+    }
+
+    setStatus('File selected: ' + file.name, 'info');
   }
 
   function buildPrompt(o) {
     var outLang = o.lang === 'az'
       ? 'Azerbaijani (clear, well-structured, accurate, natural)'
       : 'English (clear, well-structured, helpful, natural)';
+
+    var combinedNotes = [o.transcript, o.extractedFileText ? ('[Attached file text: ' + o.fileName + ']\n' + o.extractedFileText) : '']
+      .filter(Boolean)
+      .join('\n\n')
+      .slice(0, MAX_INPUT);
+
     return [
-      'You are Gemini, a versatile AI assistant on ShortsForge.',
-      'The user can ask for ANY AI task (such as study/presentation outlines, scripts, summaries, explanations, ideas, plans, or video editing blueprints).',
-      'Always tailor the response directly to what the user requested and the notes/context provided.',
-      'Produce 1 to 6 structured parts/sections that directly fulfill the user request.',
+      'You are Gemini, a helpful AI assistant.',
+      'Fulfill the user request thoroughly and tailor your response directly to what the user asked for, any attached file (image/PDF), and any provided notes.',
+      'Return 1 to 6 clear sections that directly answer the request.',
       '',
       'Rules:',
-      '- Follow the user request accurately and use facts/timestamps from the notes when provided.',
-      '- Do not invent fake quotes or fake timestamps.',
-      '- time_range: use mm:ss-mm:ss if timestamps are relevant, or a short section/step label (e.g., "Part 1", "Overview", "00:00-00:15").',
-      '- hook: concise summary or core point for this section.',
-      '- script: main tailored answer, explanation, script, or content for this section.',
-      '- editing_note: practical tips, formatting, or video/execution notes if applicable.',
+      '- Be directly useful and accurate to the user request and attached/provided materials.',
+      '- Do not invent fake facts, fake quotes, or fake timestamps.',
+      '- time_range: short section/topic tag (e.g., "Overview", "Key Points", "Step 1", or "00:00-00:15" if relevant). Leave empty if not needed.',
+      '- hook: concise summary or core takeaway for that section.',
+      '- script: main detailed answer, explanation, outline, summary, or draft.',
+      '- editing_note: helpful follow-up tip or next step if relevant. Leave empty if not needed.',
       '- Write all values in ' + outLang + '. Keep JSON keys exact.',
       '',
       'Output ONLY a valid JSON array in this exact shape:',
       '[{"number":1,"title":"...","time_range":"...","hook":"...","script":"...","editing_note":"..."}]',
       '',
-      'Selected task focus: ' + o.workflowMode,
-      'User AI request: ' + (o.editPrompt || 'Create a helpful, structured response based on the provided notes.'),
-      'Platform context: ' + (o.platform || 'general'),
-      'Reference link: ' + (o.url || '(not provided)'),
-      'Notes / context / transcript:',
-      o.transcript || '(not provided)'
+      'User request: ' + (o.editPrompt || 'Analyze the attached file or notes and provide a clear, helpful response.'),
+      'Selected file: ' + (o.fileName || '(none)'),
+      'Notes / context:',
+      combinedNotes || '(none)'
     ].join('\n');
   }
 
@@ -898,7 +905,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
     return out;
   }
 
-  function parseShorts(text) {
+  function parseSections(text) {
     var s = text.replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/, '').trim();
     var obj = tryParse(s);
     if (obj === undefined) {
@@ -913,7 +920,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
     if (obj !== undefined) {
       arr = Array.isArray(obj)
         ? obj
-        : (obj.shorts || obj.clips || obj.items || obj.sections || Object.keys(obj).map(function (k) { return obj[k]; }).find(Array.isArray));
+        : (obj.sections || obj.items || obj.shorts || obj.clips || Object.keys(obj).map(function (k) { return obj[k]; }).find(Array.isArray));
     }
     if (!Array.isArray(arr) || !arr.length) {
       var recovered = extractCompleteObjects(s);
@@ -942,13 +949,13 @@ button:disabled{opacity:.5;cursor:not-allowed}
     });
   }
 
-  function fmt(s, L) {
+  function fmt(sec, L) {
     return [
-      '#' + s.number + ' – ' + (s.title || ''),
-      s.time_range ? (L.time + ': ' + s.time_range) : '',
-      s.hook ? (L.hook + ': ' + s.hook) : '',
-      s.script ? (L.script + ':\n' + s.script) : '',
-      s.editing_note ? (L.edit + ': ' + s.editing_note) : ''
+      '#' + sec.number + ' – ' + (sec.title || ''),
+      sec.time_range ? (L.label + ': ' + sec.time_range) : '',
+      sec.hook ? (L.hook + ': ' + sec.hook) : '',
+      sec.script ? (L.script + ':\n' + sec.script) : '',
+      sec.editing_note ? (L.edit + ': ' + sec.editing_note) : ''
     ].filter(Boolean).join('\n\n');
   }
 
@@ -976,7 +983,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
     setTimeout(function () { btn.textContent = L.copy; btn.classList.remove('done'); }, 1600);
   }
 
-  function section(cls, label, text) {
+  function blockBox(cls, label, text) {
     var d = el('div', cls);
     d.appendChild(el('b', '', label));
     d.appendChild(el('div', 'txt', text || '—'));
@@ -984,55 +991,43 @@ button:disabled{opacity:.5;cursor:not-allowed}
   }
 
   function render() {
-    var box = $('results'), L = LBL[meta.lang] || LBL.en;
+    var box = $('results'), L = LBL[meta.lang] || LBL.az;
     box.textContent = '';
-    $('empty').hidden = shorts.length > 0;
-    $('download').disabled = shorts.length === 0;
-    $('renderAll').disabled = !shorts.length || !videoFile || busy;
-    cardRefs = [];
-    shorts.forEach(function (s) {
+    $('empty').hidden = sections.length > 0;
+    $('download').disabled = sections.length === 0;
+    sections.forEach(function (sec) {
       var card = el('article', 'card');
       var head = el('div', 'card-head');
-      head.appendChild(el('span', 'num', String(s.number)));
-      head.appendChild(el('h3', '', s.title || '—'));
+      head.appendChild(el('span', 'num', String(sec.number)));
+      head.appendChild(el('h3', '', sec.title || '—'));
       card.appendChild(head);
-      if (s.time_range) card.appendChild(el('span', 'chip', s.time_range));
-      if (s.hook) card.appendChild(section('hook', L.hook, s.hook));
-      if (s.script) card.appendChild(section('blk', L.script, s.script));
-      if (s.editing_note) card.appendChild(section('blk', L.edit, s.editing_note));
+      if (sec.time_range) card.appendChild(el('span', 'chip', sec.time_range));
+      if (sec.hook) card.appendChild(blockBox('hook', L.hook, sec.hook));
+      if (sec.script) card.appendChild(blockBox('blk', L.script, sec.script));
+      if (sec.editing_note) card.appendChild(blockBox('blk', L.edit, sec.editing_note));
       var act = el('div', 'actions');
       var cp = el('button', '', L.copy);
       cp.type = 'button';
-      cp.addEventListener('click', function () { copyText(fmt(s, L), cp, L); });
-      var mk = el('button', '', L.renderBtn);
-      mk.type = 'button';
-      mk.disabled = !videoFile || busy;
-      var clip = el('div', 'clip');
-      var ref = { s: s, mk: mk, clip: clip };
-      cardRefs.push(ref);
-      mk.addEventListener('click', function () { runOne(ref); });
-      act.appendChild(mk);
+      cp.addEventListener('click', function () { copyText(fmt(sec, L), cp, L); });
       act.appendChild(cp);
       card.appendChild(act);
-      card.appendChild(clip);
       box.appendChild(card);
     });
   }
 
-  function downloadPlan() {
-    if (!shorts.length) return;
-    var L = LBL[meta.lang] || LBL.en, d = new Date();
+  function downloadOutput() {
+    if (!sections.length) return;
+    var L = LBL[meta.lang] || LBL.az, d = new Date();
     var head = [
       L.plan,
-      L.platform + ': ' + (meta.platform || '—'),
-      L.link + ': ' + (meta.url || '—'),
+      L.file + ': ' + (meta.fileName || '—'),
       L.date + ': ' + d.toLocaleString(),
       '='.repeat(40)
     ].join('\n');
-    var body = shorts.map(function (s) { return fmt(s, L); }).join('\n\n' + '-'.repeat(40) + '\n\n');
+    var body = sections.map(function (sec) { return fmt(sec, L); }).join('\n\n' + '-'.repeat(40) + '\n\n');
     var blob = new Blob(['\uFEFF' + head + '\n\n' + body + '\n'], { type: 'text/plain;charset=utf-8' });
     var p = function (n) { return String(n).padStart(2, '0'); };
-    var name = 'shortsforge-gemini-' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '-' + p(d.getHours()) + p(d.getMinutes()) + '.txt';
+    var name = 'gemini-output-' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '-' + p(d.getHours()) + p(d.getMinutes()) + '.txt';
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
     a.download = name;
@@ -1055,29 +1050,36 @@ button:disabled{opacity:.5;cursor:not-allowed}
         throw new Error('Free limit of ' + usageState.limit + ' reached for this account. Upgrade your subscription to continue.');
       }
 
-      var workflowMode = $('workflowMode').value;
       var editPrompt = $('editPrompt').value.trim();
-      var url = $('url').value.trim();
       var transcript = $('transcript').value.trim();
       var lang = $('lang').value;
-      var platform = effectivePlatform();
+      var fileName = selectedFile ? selectedFile.name : '';
 
-      if (!editPrompt && !url && !transcript && !videoFile) {
-        throw new Error('Please describe what you want Gemini to do, or add notes/context.');
+      if (!editPrompt && !transcript && !inlineAttachment && !extractedFileText && !selectedFile) {
+        throw new Error('Write what you want Gemini to do, or select an image, PDF, text file, or notes.');
       }
       if (transcript.length > MAX_INPUT) transcript = transcript.slice(0, MAX_INPUT);
 
       btn.disabled = true;
-      setStatus('Verifying account credit & asking Gemini...', 'info');
+      setStatus('Checking account credit & asking Gemini...', 'info');
 
       var promptText = buildPrompt({
-        workflowMode: workflowMode,
         editPrompt: editPrompt,
         lang: lang,
-        platform: platform,
-        url: url,
-        transcript: transcript
+        fileName: fileName,
+        transcript: transcript,
+        extractedFileText: extractedFileText
       });
+
+      var parts = [{ text: promptText }];
+      if (inlineAttachment && inlineAttachment.dataBase64) {
+        parts.push({
+          inlineData: {
+            mimeType: inlineAttachment.mimeType,
+            data: inlineAttachment.dataBase64
+          }
+        });
+      }
 
       var res = await fetch(ENDPOINT, {
         method: 'POST',
@@ -1086,10 +1088,9 @@ button:disabled{opacity:.5;cursor:not-allowed}
           'Authorization': 'Bearer ' + session.access_token
         },
         body: JSON.stringify({
-          mode: workflowMode,
           editInstruction: editPrompt,
-          contents: [{ role: 'user', parts: [{ text: promptText }] }],
-          generationConfig: { temperature: 0.85, maxOutputTokens: 8192, responseMimeType: 'application/json' }
+          contents: [{ role: 'user', parts: parts }],
+          generationConfig: { temperature: 0.75, maxOutputTokens: 8192, responseMimeType: 'application/json' }
         })
       });
 
@@ -1117,14 +1118,12 @@ button:disabled{opacity:.5;cursor:not-allowed}
         syncUsageUI();
       }
 
-      if (data.routing) applyRoutingBanner(data.routing);
-
-      var list = parseShorts(extractText(data));
-      shorts = list;
-      meta = { lang: lang, platform: platform, url: url };
+      var list = parseSections(extractText(data));
+      sections = list;
+      meta = { lang: lang, fileName: fileName };
 
       render();
-      setStatus(list.length + ' section(s) generated by Gemini.', 'ok');
+      setStatus('Done (' + list.length + ' section(s)).', 'ok');
     } catch (err) {
       setStatus('Error: ' + ((err && err.message) || String(err)), 'error');
     } finally {
@@ -1132,183 +1131,85 @@ button:disabled{opacity:.5;cursor:not-allowed}
     }
   }
 
-  function toSec(t) { return t.split(':').reduce(function (a, b) { return a * 60 + Number(b); }, 0); }
+  async function renderOptionalVideoClip() {
+    if (!videoURL) return;
+    var box = $('videoClipBox');
+    box.textContent = '';
+    var bar = document.createElement('progress');
+    bar.max = 1; bar.value = 0;
+    box.appendChild(bar);
+    box.appendChild(el('p', 'msg', 'Rendering 9:16 video in browser...'));
 
-  function parseRanges(t) {
-    var re = /(\d{1,2}(?::\d{2}){1,2})\s*(?:-|–|—|to)\s*(\d{1,2}(?::\d{2}){1,2})/gi, m, out = [], src = String(t || '');
-    while ((m = re.exec(src)) !== null) {
-      var a = toSec(m[1]), b = toSec(m[2]);
-      if (b > a) out.push({ start: a, end: b });
-    }
-    return out;
-  }
-
-  function wrapLines(ctx, text, maxW) {
-    var words = text.split(/\s+/), lines = [], cur = '';
-    words.forEach(function (w) {
-      var t = cur ? cur + ' ' + w : w;
-      if (ctx.measureText(t).width > maxW && cur) { lines.push(cur); cur = w; } else cur = t;
-    });
-    if (cur) lines.push(cur);
-    return lines;
-  }
-
-  function drawFrame(ctx, v, W, H, mode, hook, t) {
-    var vw = v.videoWidth, vh = v.videoHeight;
-    if (!vw || !vh) return;
-    var cover = Math.max(W / vw, H / vh);
-    ctx.fillStyle = '#081A3D';
-    ctx.fillRect(0, 0, W, H);
-    if (mode === 'crop') {
-      ctx.drawImage(v, (W - vw * cover) / 2, (H - vh * cover) / 2, vw * cover, vh * cover);
-    } else {
-      ctx.save();
-      ctx.filter = 'blur(24px) brightness(.55)';
-      ctx.drawImage(v, (W - vw * cover) / 2, (H - vh * cover) / 2, vw * cover, vh * cover);
-      ctx.restore();
-      var f = Math.min(W / vw, H / vh);
-      ctx.drawImage(v, (W - vw * f) / 2, (H - vh * f) / 2, vw * f, vh * f);
-    }
-    if (hook && t < 3) {
-      ctx.font = '800 42px system-ui, "Segoe UI", Arial, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'top';
-      var lines = wrapLines(ctx, hook, W - 120).slice(0, 4), lh = 54, y = 140;
-      ctx.fillStyle = 'rgba(8,26,61,.84)';
-      ctx.fillRect(40, y, W - 80, lines.length * lh + 34);
-      ctx.fillStyle = '#fff';
-      lines.forEach(function (ln, i) { ctx.fillText(ln, W / 2, y + 17 + i * lh); });
-    }
-  }
-
-  async function renderClip(src, ranges, hook, mode, rate, onProgress) {
-    var v = document.createElement('video');
-    v.src = src; v.playsInline = true; v.preload = 'auto';
-    await new Promise(function (ok, bad) {
-      v.onloadedmetadata = ok;
-      v.onerror = function () { bad(new Error('Could not open video file.')); };
-    });
-    var segs = ranges.map(function (r) { return { start: r.start, end: Math.min(r.end, v.duration) }; })
-      .filter(function (r) { return r.start < v.duration && r.end > r.start; });
-    if (!segs.length) throw new Error('Timestamps are outside the video duration.');
-    var total = segs.reduce(function (a, r) { return a + (r.end - r.start); }, 0);
-    var seek = function (t) {
-      return new Promise(function (ok) {
-        if (Math.abs(v.currentTime - t) < 0.05) return ok();
-        v.onseeked = ok; v.currentTime = t;
+    try {
+      var v = document.createElement('video');
+      v.src = videoURL; v.playsInline = true; v.preload = 'auto';
+      await new Promise(function (ok, bad) {
+        v.onloadedmetadata = ok;
+        v.onerror = function () { bad(new Error('Could not open video file.')); };
       });
-    };
-    await seek(segs[0].start);
+      var dur = Math.min(v.duration || 15, 30);
+      var W = 720, H = 1280, cv = document.createElement('canvas');
+      cv.width = W; cv.height = H;
+      var ctx = cv.getContext('2d');
 
-    var W = 720, H = 1280, cv = document.createElement('canvas');
-    cv.width = W; cv.height = H;
-    var ctx = cv.getContext('2d');
-    var AC = window.AudioContext || window.webkitAudioContext;
-    var ac = new AC(), dest = ac.createMediaStreamDestination();
-    ac.createMediaElementSource(v).connect(dest);
-    await ac.resume();
+      var stream = cv.captureStream(30);
+      var mime = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm']
+        .find(function (m) { return window.MediaRecorder && MediaRecorder.isTypeSupported(m); });
+      if (!mime) throw new Error('MediaRecorder is not supported in this browser.');
 
-    var stream = cv.captureStream(30);
-    dest.stream.getAudioTracks().forEach(function (t) { stream.addTrack(t); });
-    var mime = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm']
-      .find(function (m) { return window.MediaRecorder && MediaRecorder.isTypeSupported(m); });
-    if (!mime) throw new Error('MediaRecorder is not supported in this browser.');
+      var rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 4000000 }), chunks = [];
+      rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+      var stopped = new Promise(function (ok) { rec.onstop = ok; });
 
-    var rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 5000000 }), chunks = [];
-    rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
-    var stopped = new Promise(function (ok) { rec.onstop = ok; });
-
-    v.playbackRate = rate || 1;
-    drawFrame(ctx, v, W, H, mode, hook, 0);
-    rec.start(500);
-    var done = 0;
-    for (var i = 0; i < segs.length; i++) {
-      var sg = segs[i];
-      await seek(sg.start);
-      v.playbackRate = rate || 1;
-      drawFrame(ctx, v, W, H, mode, hook, done);
+      rec.start(400);
       await v.play();
       await new Promise(function (ok) {
         (function tick() {
-          var elapsed = done + Math.max(0, v.currentTime - sg.start);
-          drawFrame(ctx, v, W, H, mode, hook, elapsed);
-          onProgress(Math.min(1, elapsed / total));
-          if (v.currentTime >= sg.end || v.ended) return ok();
+          var vw = v.videoWidth || 1280, vh = v.videoHeight || 720;
+          var cover = Math.max(W / vw, H / vh);
+          ctx.fillStyle = '#081A3D';
+          ctx.fillRect(0, 0, W, H);
+          ctx.save();
+          ctx.filter = 'blur(20px) brightness(.55)';
+          ctx.drawImage(v, (W - vw * cover) / 2, (H - vh * cover) / 2, vw * cover, vh * cover);
+          ctx.restore();
+          var f = Math.min(W / vw, H / vh);
+          ctx.drawImage(v, (W - vw * f) / 2, (H - vh * f) / 2, vw * f, vh * f);
+          bar.value = Math.min(1, v.currentTime / dur);
+          if (v.currentTime >= dur || v.ended) return ok();
           requestAnimationFrame(tick);
         })();
       });
       v.pause();
-      done += sg.end - sg.start;
-    }
-    rec.stop();
-    await stopped;
-    ac.close();
-    v.removeAttribute('src'); v.load();
-    return { blob: new Blob(chunks, { type: mime.split(';')[0] }), ext: mime.indexOf('mp4') >= 0 ? 'mp4' : 'webm' };
-  }
+      rec.stop();
+      await stopped;
+      v.removeAttribute('src'); v.load();
 
-  async function makeClip(ref) {
-    var L = LBL[meta.lang] || LBL.en;
-    var s = ref.s, clip = ref.clip;
-    clip.textContent = '';
-    var ranges = parseRanges(s.time_range);
-    if (!ranges.length) {
-      clip.appendChild(el('p', 'msg', L.noTime + ' (' + (s.time_range || 'empty') + ').'));
-      return;
-    }
-    var bar = document.createElement('progress');
-    bar.max = 1; bar.value = 0;
-    clip.appendChild(bar);
-    clip.appendChild(el('p', 'msg', L.rendering));
-    try {
-      var rate = Number($('speedRate').value) || 1;
-      var out = await renderClip(videoURL, ranges, s.hook, $('frameMode').value, rate, function (p) { bar.value = p; });
-      var url = URL.createObjectURL(out.blob);
-      clip.textContent = '';
+      var blob = new Blob(chunks, { type: mime.split(';')[0] });
+      var url = URL.createObjectURL(blob);
+      var ext = mime.indexOf('mp4') >= 0 ? 'mp4' : 'webm';
+      box.textContent = '';
       var pv = document.createElement('video');
       pv.src = url; pv.controls = true; pv.playsInline = true;
-      var a = el('a', '', L.downloadClip + ' (.' + out.ext + ')');
-      a.href = url; a.download = 'short-' + s.number + '.' + out.ext;
-      clip.appendChild(pv); clip.appendChild(a);
+      var a = el('a', '', 'Download 9:16 Video (.' + ext + ')');
+      a.href = url; a.download = 'output-9x16.' + ext;
+      box.appendChild(pv); box.appendChild(a);
     } catch (err) {
-      clip.textContent = '';
-      clip.appendChild(el('p', 'msg', 'Error: ' + ((err && err.message) || err)));
+      box.textContent = '';
+      box.appendChild(el('p', 'msg', 'Video error: ' + ((err && err.message) || err)));
     }
   }
 
-  function setBusy(b) {
-    busy = b;
-    cardRefs.forEach(function (r) { r.mk.disabled = b || !videoFile; });
-    $('renderAll').disabled = b || !videoFile || !shorts.length;
-  }
-
-  async function runOne(ref) {
-    if (busy) return;
-    setBusy(true);
-    try { await makeClip(ref); } finally { setBusy(false); }
-  }
-
-  async function runAll() {
-    if (busy) return;
-    setBusy(true);
-    try {
-      for (var i = 0; i < cardRefs.length; i++) {
-        setStatus('Rendering clip ' + (i + 1) + ' of ' + cardRefs.length + '...', 'info');
-        await makeClip(cardRefs[i]);
-      }
-      setStatus('All clips rendered.', 'ok');
-    } catch (err) {
-      setStatus('Error: ' + ((err && err.message) || err), 'error');
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  $('url').addEventListener('input', updateHint);
-  $('platform').addEventListener('change', updateHint);
   $('runAction').addEventListener('click', runStudio);
-  $('download').addEventListener('click', downloadPlan);
-  $('renderAll').addEventListener('click', runAll);
+  $('download').addEventListener('click', downloadOutput);
+  $('renderClipBtn').addEventListener('click', renderOptionalVideoClip);
+
+  $('mediaFile').addEventListener('change', function () {
+    var f = (this.files && this.files[0]) || null;
+    handleFileSelection(f).catch(function (err) {
+      setStatus('Error: ' + ((err && err.message) || err), 'error');
+    });
+  });
 
   $('openAuthBtn').addEventListener('click', openAuthModal);
   $('closeAuthBtn').addEventListener('click', closeAuthModal);
@@ -1328,14 +1229,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
     if (e.target === $('subModal')) closeUpgradeModal();
   });
 
-  $('videoFile').addEventListener('change', function () {
-    if (videoURL) URL.revokeObjectURL(videoURL);
-    videoFile = (this.files && this.files[0]) || null;
-    videoURL = videoFile ? URL.createObjectURL(videoFile) : '';
-    setBusy(busy);
-    if (videoFile) setStatus('Video loaded: ' + videoFile.name, 'ok');
-  });
-
   if (sb) {
     sb.auth.getSession().then(function (r) {
       session = (r && r.data && r.data.session) || null;
@@ -1348,7 +1241,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
   }
 
   syncUsageUI();
-  updateHint();
   render();
 })();
 </script>
