@@ -1,5 +1,3 @@
-import { createClient } from '@supabase/supabase-js';
-
 const ALLOWED_GEMINI_MODELS = new Set([
   'gemini-3.5-flash-lite',
   'gemini-omni-1.2-flash'
@@ -76,6 +74,62 @@ function getPromptFromGeminiContents(contents) {
     })
     .join('\n')
     .trim();
+}
+
+async function verifySupabaseUser(token, supabaseUrl, serviceOrAnonKey) {
+  const res = await fetch(`${supabaseUrl}/auth/v1/user`, {
+    method: 'GET',
+    headers: {
+      Authorization: 'Bearer ' + token,
+      apikey: serviceOrAnonKey
+    }
+  });
+
+  const text = await res.text();
+  let data = null;
+  try {
+    data = JSON.parse(text);
+  } catch {
+    data = null;
+  }
+
+  if (!res.ok || !data || !data.id) {
+    return { user: null, error: data?.msg || data?.error_description || 'Invalid session token.' };
+  }
+
+  return { user: data, error: null };
+}
+
+async function consumeSupabaseCredit(supabaseUrl, serviceKey, userId, email) {
+  const res = await fetch(`${supabaseUrl}/rest/v1/rpc/consume_generation_credit`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + serviceKey,
+      apikey: serviceKey
+    },
+    body: JSON.stringify({
+      p_user_id: userId,
+      p_email: email || null
+    })
+  });
+
+  const text = await res.text();
+  let parsed = null;
+  try {
+    parsed = JSON.parse(text);
+  } catch {
+    parsed = null;
+  }
+
+  if (!res.ok) {
+    return {
+      error: (parsed && (parsed.message || parsed.error)) || text || 'RPC credit check failed'
+    };
+  }
+
+  const row = Array.isArray(parsed) ? parsed[0] : parsed;
+  return { credit: row || null, error: null };
 }
 
 async function callOpenAI(promptText, apiKey) {
@@ -169,79 +223,76 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed. Use POST.' });
   }
 
-  const supabaseUrl = process.env.SUPABASE_URL;
-  const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!supabaseUrl || !supabaseServiceKey) {
+  const supabaseUrl = String(process.env.SUPABASE_URL || '').trim().replace(/\/+$/, '');
+  const supabaseServiceKey = String(process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
+  const supabaseAnonKey = String(process.env.SUPABASE_ANON_KEY || '').trim();
+  const authApiKey = supabaseServiceKey || supabaseAnonKey;
+
+  if (!supabaseUrl || !supabaseServiceKey || !authApiKey) {
     return res.status(500).json({
-      error: 'Server auth configuration error: SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY missing.'
+      error:
+        'Server auth configuration error: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, or SUPABASE_ANON_KEY is missing.'
     });
   }
 
-  const authHeader = req.headers.authorization || req.headers.Authorization || '';
-  const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
+  const rawAuth = req.headers.authorization || req.headers.Authorization || '';
+  const token = rawAuth.startsWith('Bearer ') ? rawAuth.slice(7).trim() : '';
   if (!token) {
     return res.status(401).json({
       error: 'Authentication required. Please sign in to use AI generation.'
     });
   }
 
-  const supabaseAdmin = createClient(supabaseUrl, supabaseServiceKey, {
-    auth: { persistSession: false, autoRefreshToken: false }
-  });
-
-  const { data: userData, error: userErr } = await supabaseAdmin.auth.getUser(token);
-  const user = userData?.user;
-  if (userErr || !user) {
-    return res.status(401).json({
-      error: 'Invalid or expired session. Please sign in again.'
-    });
-  }
-
-  const { data: creditRows, error: rpcErr } = await supabaseAdmin.rpc(
-    'consume_generation_credit',
-    {
-      p_user_id: user.id,
-      p_email: user.email || null
-    }
-  );
-
-  if (rpcErr) {
-    return res.status(500).json({
-      error: 'Usage check failed: ' + rpcErr.message
-    });
-  }
-
-  const credit = Array.isArray(creditRows) ? creditRows[0] : creditRows;
-  if (!credit || !credit.allowed) {
-    return res.status(402).json({
-      error: 'Free limit of 3 generations reached. Upgrade your subscription to continue.',
-      usage: {
-        used: credit?.used_count ?? 3,
-        limit: credit?.limit_count ?? 3,
-        remaining: 0,
-        isSubscribed: Boolean(credit?.is_sub)
-      }
-    });
-  }
-
-  const geminiKey = process.env.GEMINI_API_KEY;
-  const openaiKey = process.env.OPENAI_API_KEY;
-
-  if (!geminiKey && !openaiKey) {
-    return res.status(500).json({
-      error: 'Server configuration error: neither GEMINI_API_KEY nor OPENAI_API_KEY is configured.'
-    });
-  }
-
   try {
+    const { user, error: userErr } = await verifySupabaseUser(token, supabaseUrl, authApiKey);
+    if (userErr || !user) {
+      return res.status(401).json({
+        error: 'Invalid or expired session: ' + (userErr || 'Please sign in again.')
+      });
+    }
+
+    const { credit, error: rpcErr } = await consumeSupabaseCredit(
+      supabaseUrl,
+      supabaseServiceKey,
+      user.id,
+      user.email || null
+    );
+
+    if (rpcErr) {
+      return res.status(500).json({
+        error: 'Usage check failed: ' + rpcErr
+      });
+    }
+
+    if (!credit || !credit.allowed) {
+      return res.status(402).json({
+        error: 'Free limit of 3 generations reached. Upgrade your subscription to continue.',
+        usage: {
+          used: credit?.used_count ?? 3,
+          limit: credit?.limit_count ?? 3,
+          remaining: 0,
+          isSubscribed: Boolean(credit?.is_sub)
+        }
+      });
+    }
+
+    const geminiKey = String(process.env.GEMINI_API_KEY || '').trim();
+    const openaiKey = String(process.env.OPENAI_API_KEY || '').trim();
+
+    if (!geminiKey && !openaiKey) {
+      return res.status(500).json({
+        error: 'Server configuration error: neither GEMINI_API_KEY nor OPENAI_API_KEY is configured.'
+      });
+    }
+
     const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
     const routing = detectIntent(body);
     const promptText = getPromptFromGeminiContents(body.contents);
 
     const usagePayload = {
-      used: credit.used_count,
-      limit: credit.limit_count,
-      remaining: Math.max(0, credit.limit_count - credit.used_count),
+      used: Number(credit.used_count) || 0,
+      limit: Number(credit.limit_count) || 3,
+      remaining: Math.max(0, (Number(credit.limit_count) || 3) - (Number(credit.used_count) || 0)),
       isSubscribed: Boolean(credit.is_sub)
     };
 
