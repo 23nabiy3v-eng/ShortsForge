@@ -7,6 +7,33 @@ const DEFAULT_GEMINI_MODEL = 'gemini-3.5-flash-lite';
 const FALLBACK_GEMINI_MODEL = 'gemini-omni-1.2-flash';
 const GEMINI_API_BASE = 'https://generativelanguage.googleapis.com/v1beta/models';
 
+const IMAGE_MODELS = [
+  'gemini-2.5-flash-image',
+  'gemini-2.0-flash-exp-image-generation'
+];
+
+function wantsImageGeneration(promptText) {
+  const t = String(promptText || '').toLowerCase();
+  return /\b(şəkil\s*(hazırla|çək|yarat|ver|düzəlt|dəyiş)|foto\s*(hazırla|çək|yarat|ver|dəyiş)|draw|generate\s*(an?\s*)?image|create\s*(an?\s*)?image|make\s*(an?\s*)?image|picture|illustration|art|restyle\s*image|edit\s*image)\b/i.test(
+    t
+  );
+}
+
+function extractUserRequestText(cleanContents) {
+  for (let i = cleanContents.length - 1; i >= 0; i--) {
+    const parts = cleanContents[i]?.parts || [];
+    for (let j = 0; j < parts.length; j++) {
+      if (typeof parts[j]?.text === 'string') {
+        const match = parts[j].text.match(/User request:\s*([\s\S]*?)(\nSelected file:|\nNotes \/ context:|$)/i);
+        if (match && match[1] && match[1].trim()) {
+          return match[1].trim();
+        }
+      }
+    }
+  }
+  return '';
+}
+
 function sanitizeContents(contents) {
   if (!Array.isArray(contents)) return [];
   return contents
@@ -161,6 +188,78 @@ async function callGeminiWithFallback(primaryModel, cleanContents, generationCon
   throw lastErr || new Error('Gemini request failed');
 }
 
+function extractInlineImageFromResponse(geminiData) {
+  const candidates = geminiData?.candidates || [];
+  for (let i = 0; i < candidates.length; i++) {
+    const parts = candidates[i]?.content?.parts || [];
+    for (let j = 0; j < parts.length; j++) {
+      const inline = parts[j]?.inlineData || parts[j]?.inline_data;
+      if (
+        inline &&
+        typeof inline.data === 'string' &&
+        inline.data.length > 0 &&
+        String(inline.mimeType || inline.mime_type || '').startsWith('image/')
+      ) {
+        return {
+          mimeType: inline.mimeType || inline.mime_type,
+          base64: inline.data
+        };
+      }
+    }
+  }
+  return null;
+}
+
+async function tryGenerateImage(cleanContents, apiKey) {
+  const userRequest = extractUserRequestText(cleanContents);
+  const imageParts = [];
+
+  if (userRequest) {
+    imageParts.push({ text: userRequest });
+  }
+
+  for (let i = 0; i < cleanContents.length; i++) {
+    const parts = cleanContents[i]?.parts || [];
+    for (let j = 0; j < parts.length; j++) {
+      if (parts[j]?.inlineData?.data && String(parts[j].inlineData.mimeType || '').startsWith('image/')) {
+        imageParts.push({ inlineData: parts[j].inlineData });
+      }
+    }
+  }
+
+  if (!imageParts.length) return null;
+
+  for (let i = 0; i < IMAGE_MODELS.length; i++) {
+    const modelName = IMAGE_MODELS[i];
+    try {
+      const imgRes = await fetch(
+        `${GEMINI_API_BASE}/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(apiKey)}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ role: 'user', parts: imageParts }],
+            generationConfig: {
+              responseModalities: ['TEXT', 'IMAGE']
+            }
+          })
+        }
+      );
+
+      if (!imgRes.ok) continue;
+      const imgData = await imgRes.json();
+      const found = extractInlineImageFromResponse(imgData);
+      if (found) {
+        return { ...found, imageModel: modelName };
+      }
+    } catch {
+      // Try next image model
+    }
+  }
+
+  return null;
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed. Use POST.' });
@@ -234,6 +333,19 @@ export default async function handler(req, res) {
       });
     }
 
+    const usagePayload = {
+      used: Number(credit.used_count) || 0,
+      limit: Number(credit.limit_count) || 3,
+      remaining: Math.max(0, (Number(credit.limit_count) || 3) - (Number(credit.used_count) || 0)),
+      isSubscribed: Boolean(credit.is_sub)
+    };
+
+    const userReq = extractUserRequestText(cleanContents) || String(body.editInstruction || '');
+    let generatedImage = null;
+    if (wantsImageGeneration(userReq)) {
+      generatedImage = await tryGenerateImage(cleanContents, geminiKey);
+    }
+
     const requestedModel = typeof body.model === 'string' ? body.model.trim() : '';
     const primaryGeminiModel = ALLOWED_GEMINI_MODELS.has(requestedModel)
       ? requestedModel
@@ -246,15 +358,9 @@ export default async function handler(req, res) {
       geminiKey
     );
 
-    const usagePayload = {
-      used: Number(credit.used_count) || 0,
-      limit: Number(credit.limit_count) || 3,
-      remaining: Math.max(0, (Number(credit.limit_count) || 3) - (Number(credit.used_count) || 0)),
-      isSubscribed: Boolean(credit.is_sub)
-    };
-
     return res.status(200).json({
       ...geminiData,
+      generatedImage: generatedImage,
       usage: usagePayload,
       modelUsed
     });

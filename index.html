@@ -172,7 +172,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 #status.ok{color:var(--ok)}
 #status.error{color:var(--err)}
 
-/* Attachment Preview */
+/* Attachment & Generated Image Preview */
 .file-preview{
   margin-top:10px;
   background:var(--soft);
@@ -188,6 +188,30 @@ button:disabled{opacity:.5;cursor:not-allowed}
   max-height:190px;
   border-radius:10px;
   margin-top:8px;
+}
+.gen-img-box{
+  margin-top:14px;
+  background:var(--soft);
+  border:1px solid var(--line);
+  border-radius:var(--r-md);
+  padding:14px;
+}
+.gen-img-box img{
+  display:block;
+  max-width:100%;
+  max-height:460px;
+  border-radius:var(--r-sm);
+  margin-bottom:10px;
+}
+.gen-img-box a{
+  display:inline-block;
+  text-decoration:none;
+  background:var(--blue);
+  color:#fff;
+  padding:8px 14px;
+  border-radius:var(--r-sm);
+  font-weight:700;
+  font-size:13.5px;
 }
 
 /* Results */
@@ -356,7 +380,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
     </div>
     <div>
       <h1>Shorts<span>Forge</span></h1>
-      <p>Gemini AI assistant for any task—attach images, PDFs, text files, or notes and get tailored answers, study guides, summaries, plans, or scripts.</p>
+      <p>Gemini AI assistant for any task—attach images, PDFs, text files, or notes and get tailored answers, study guides, summaries, plans, or images.</p>
     </div>
   </header>
 
@@ -372,7 +396,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 
       <div class="field">
         <label for="editPrompt">What should Gemini prepare for you?</label>
-        <textarea id="editPrompt" placeholder="Write what you need: explain this image/PDF, create a study outline, summarize notes, write a script or plan tailored to your request..."></textarea>
+        <textarea id="editPrompt" placeholder="Write what you need: explain this image/PDF, create a study outline, summarize notes, generate an image, or prepare a tailored response..."></textarea>
         <p class="note">Gemini adapts to whatever you ask—not limited to video or Shorts.</p>
       </div>
 
@@ -518,7 +542,8 @@ button:disabled{opacity:.5;cursor:not-allowed}
       copied: 'Kopyalandı',
       fail: 'Kopyalanmadı',
       file: 'Fayl',
-      date: 'Tarix'
+      date: 'Tarix',
+      downloadImg: 'Şəkli Yüklə'
     },
     en: {
       plan: 'ShortsForge Gemini Output',
@@ -530,7 +555,8 @@ button:disabled{opacity:.5;cursor:not-allowed}
       copied: 'Copied',
       fail: 'Copy failed',
       file: 'File',
-      date: 'Date'
+      date: 'Date',
+      downloadImg: 'Download Image'
     }
   };
 
@@ -543,9 +569,10 @@ button:disabled{opacity:.5;cursor:not-allowed}
   };
 
   var sections = [];
+  var generatedImage = null; // { mimeType, base64 }
   var selectedFile = null;
   var extractedFileText = '';
-  var inlineAttachment = null; // { mimeType, dataBase64, name }
+  var inlineAttachment = null;
   var videoURL = '';
   var meta = { lang: 'az', fileName: '' };
   var session = null;
@@ -818,7 +845,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
     if (isVideo) {
       videoURL = URL.createObjectURL(file);
       $('renderClipBtn').hidden = false;
-      setStatus('Video selected: ' + file.name + ' (Gemini can analyze your prompt/notes, and you can also render a 9:16 clip).', 'ok');
+      setStatus('Video selected: ' + file.name, 'ok');
       return;
     }
 
@@ -838,12 +865,13 @@ button:disabled{opacity:.5;cursor:not-allowed}
     return [
       'You are Gemini, a helpful AI assistant.',
       'Fulfill the user request thoroughly and tailor your response directly to what the user asked for, any attached file (image/PDF), and any provided notes.',
+      'If the user asks for an image/visual, describe the visual concept/prompt and any helpful details clearly without claiming you have no visual capability when an image is generated.',
       'Return 1 to 6 clear sections that directly answer the request.',
       '',
       'Rules:',
       '- Be directly useful and accurate to the user request and attached/provided materials.',
       '- Do not invent fake facts, fake quotes, or fake timestamps.',
-      '- time_range: short section/topic tag (e.g., "Overview", "Key Points", "Step 1", or "00:00-00:15" if relevant). Leave empty if not needed.',
+      '- time_range: short section/topic tag (e.g., "Overview", "Key Points", "Step 1"). Leave empty if not needed.',
       '- hook: concise summary or core takeaway for that section.',
       '- script: main detailed answer, explanation, outline, summary, or draft.',
       '- editing_note: helpful follow-up tip or next step if relevant. Leave empty if not needed.',
@@ -868,6 +896,16 @@ button:disabled{opacity:.5;cursor:not-allowed}
     var parts = (c.content && c.content.parts) || [];
     var text = parts.filter(function (p) { return typeof p.text === 'string' && !p.thought; })
                     .map(function (p) { return p.text; }).join('').trim();
+    if (!text && data && data.generatedImage) {
+      return JSON.stringify([{
+        number: 1,
+        title: meta.lang === 'az' ? 'Hazırlanmış Şəkil' : 'Generated Image',
+        time_range: 'Image',
+        hook: meta.lang === 'az' ? 'Sorğuna uyğun şəkil yaradıldı.' : 'Image generated for your request.',
+        script: meta.lang === 'az' ? 'Şəkil aşağıda göstərilib və yükləyə bilərsən.' : 'Your image is shown below and ready to download.',
+        editing_note: ''
+      }]);
+    }
     if (!text) throw new Error('Model returned an empty response.');
     return text;
   }
@@ -993,8 +1031,24 @@ button:disabled{opacity:.5;cursor:not-allowed}
   function render() {
     var box = $('results'), L = LBL[meta.lang] || LBL.az;
     box.textContent = '';
-    $('empty').hidden = sections.length > 0;
+    $('empty').hidden = sections.length > 0 && !generatedImage;
     $('download').disabled = sections.length === 0;
+
+    if (generatedImage && generatedImage.base64) {
+      var imgBox = el('div', 'gen-img-box');
+      var src = 'data:' + (generatedImage.mimeType || 'image/png') + ';base64,' + generatedImage.base64;
+      var img = document.createElement('img');
+      img.src = src;
+      img.alt = 'Gemini Generated Image';
+      var dl = document.createElement('a');
+      dl.href = src;
+      dl.download = 'gemini-image.' + ((generatedImage.mimeType || '').indexOf('jpeg') >= 0 ? 'jpg' : 'png');
+      dl.textContent = L.downloadImg;
+      imgBox.appendChild(img);
+      imgBox.appendChild(dl);
+      box.appendChild(imgBox);
+    }
+
     sections.forEach(function (sec) {
       var card = el('article', 'card');
       var head = el('div', 'card-head');
@@ -1118,12 +1172,13 @@ button:disabled{opacity:.5;cursor:not-allowed}
         syncUsageUI();
       }
 
+      generatedImage = data.generatedImage || null;
       var list = parseSections(extractText(data));
       sections = list;
       meta = { lang: lang, fileName: fileName };
 
       render();
-      setStatus('Done (' + list.length + ' section(s)).', 'ok');
+      setStatus(generatedImage ? 'Generated response + image.' : ('Done (' + list.length + ' section(s)).'), 'ok');
     } catch (err) {
       setStatus('Error: ' + ((err && err.message) || String(err)), 'error');
     } finally {
